@@ -4,9 +4,9 @@
       "since": "2026-11-28",
       "reason": "discovery failed: Provider gemini discovery failed: Gemini API pricing contains no models with free standard-tier inference"
     },
-    "vercel": {
-      "since": "2026-11-27",
-      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"chat\",\n      \"image\",\n      \"embedding\",\n      \"transcription\",\n      \"realtime\",\n      \"reranking\",\n      \"speech\",\n      \"tool\",\n      \"decision\",\n      \"video\"\n    ],\n    \"path\": [\n      247,\n      \"type\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"chat\\\"|\\\"image\\\"|\\\"embedding\\\"|\\\"transcription\\\"|\\\"realtime\\\"|\\\"reranking\\\"|\\\"speech\\\"|\\\"tool\\\"|\\\"decision\\\"|\\\"video\\\"\"\n  }\n]"
+    "onomeo": {
+      "since": "2026-11-30",
+      "reason": "2 of 4 offers removed"
     }
   }
 }
