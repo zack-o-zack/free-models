@@ -1221,6 +1221,10 @@
       "name": "nemotron-3.5-embed-8b"
     },
     {
+      "id": "nvidia/nemotron-3_5-rerank-1b",
+      "name": "nemotron-3.5-rerank-1b"
+    },
+    {
       "id": "nvidia/nemotron-3_5-rerank-8b",
       "name": "nemotron-3.5-rerank-8b"
     },
@@ -1759,6 +1763,10 @@
     {
       "id": "scaledown/summarize-1",
       "name": "ScaleDown: Summarize-1"
+    },
+    {
+      "id": "scaledown/toolcall",
+      "name": "ScaleDown: Toolcall"
     },
     {
       "id": "stealth:big-pickle",

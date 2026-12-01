@@ -9,35 +9,6 @@
   },
   "offers": [
     {
-      "model_id": "beam-free",
-      "name": "Beam Free",
-      "connection": {
-        "ai_sdk_package": "@ai-sdk/openai-compatible",
-        "auth": {
-          "env": [
-            "OPENCODE_API_KEY"
-          ]
-        },
-        "base_url": "https://opencode.ai/inference/openai/v1",
-        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "200 req / day"
-        ]
-      },
-      "compliance": {
-        "zdr": false,
-        "no_training": false,
-        "data_retention": true,
-        "countries": [
-          "US"
-        ],
-        "description": "Preview model retains prompts and outputs"
-      }
-    },
-    {
       "model_id": "big-pickle",
       "name": "Big Pickle",
       "connection": {
@@ -123,6 +94,26 @@
           "US"
         ],
         "description": "Preview model retains prompts and outputs"
+      }
+    },
+    {
+      "model_id": "hy4-flash-free",
+      "name": "Hy4 flash Free",
+      "connection": {
+        "ai_sdk_package": "@ai-sdk/openai-compatible",
+        "auth": {
+          "env": [
+            "OPENCODE_API_KEY"
+          ]
+        },
+        "base_url": "https://opencode.ai/inference/openai/v1",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "200 req / day"
+        ]
       }
     },
     {

@@ -25,6 +25,7 @@
     "poolside/laguna-xs-2.1:free": "poolside/laguna-xs-2.1",
     "recursive/flint-v1.0:free": "recursive/flint-v1.0",
     "reflection/beam-free": "reflection/beam-1.0-501b-a23b",
+    "scaledown/toolcall:free": "scaledown/toolcall",
     "stealth/crouton-alpha": "stealth:crouton-alpha",
     "stealth/glyph-cluster": "stealth:glyph-cluster",
     "stepfun/step-3.7-flash:free": "stepfun/step-3.7-flash",

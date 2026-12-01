@@ -35,6 +35,7 @@
     "nvidia/magpie-tts-zeroshot": "nvidia/magpie-tts-zeroshot",
     "nvidia/nemotron-3_5-embed-1b": "nvidia/nemotron-3_5-embed-1b",
     "nvidia/nemotron-3_5-embed-8b": "nvidia/nemotron-3_5-embed-8b",
+    "nvidia/nemotron-3_5-rerank-1b": "nvidia/nemotron-3_5-rerank-1b",
     "nvidia/nemotron-3_5-rerank-8b": "nvidia/nemotron-3_5-rerank-8b",
     "nvidia/nemotron-3-embed-1b": "nvidia/nemotron-3-embed-1b",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
