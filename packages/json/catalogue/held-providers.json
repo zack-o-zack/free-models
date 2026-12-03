@@ -1,16 +1,20 @@
 {
   "providers": {
+    "gemini": {
+      "since": "2026-12-03",
+      "reason": "discovery failed: Provider gemini discovery failed: Gemini API pricing contains no models with free standard-tier inference"
+    },
+    "kilo": {
+      "since": "2026-12-03",
+      "reason": "3 of 11 offers removed"
+    },
     "nous": {
       "since": "2026-12-01",
       "reason": "1 of 3 offers removed"
     },
-    "onomeo": {
-      "since": "2026-11-30",
-      "reason": "1 of 4 offers removed"
-    },
     "vercel": {
       "since": "2026-12-01",
-      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"chat\",\n      \"image\",\n      \"embedding\",\n      \"transcription\",\n      \"realtime\",\n      \"reranking\",\n      \"speech\",\n      \"tool\",\n      \"decision\",\n      \"video\"\n    ],\n    \"path\": [\n      227,\n      \"type\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"chat\\\"|\\\"image\\\"|\\\"embedding\\\"|\\\"transcription\\\"|\\\"realtime\\\"|\\\"reranking\\\"|\\\"speech\\\"|\\\"tool\\\"|\\\"decision\\\"|\\\"video\\\"\"\n  }\n]"
+      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"chat\",\n      \"image\",\n      \"embedding\",\n      \"transcription\",\n      \"realtime\",\n      \"reranking\",\n      \"speech\",\n      \"tool\",\n      \"decision\",\n      \"video\"\n    ],\n    \"path\": [\n      276,\n      \"type\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"chat\\\"|\\\"image\\\"|\\\"embedding\\\"|\\\"transcription\\\"|\\\"realtime\\\"|\\\"reranking\\\"|\\\"speech\\\"|\\\"tool\\\"|\\\"decision\\\"|\\\"video\\\"\"\n  }\n]"
     }
   }
 }

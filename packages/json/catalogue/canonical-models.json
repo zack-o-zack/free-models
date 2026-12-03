@@ -369,6 +369,10 @@
       "name": "Deepgram: Nova-3"
     },
     {
+      "id": "deepseek/deepseek-flash-free",
+      "name": "DeepSeek Flash"
+    },
+    {
       "id": "deepseek/deepseek-r1",
       "name": "DeepSeek R1 0528"
     },
@@ -495,6 +499,14 @@
     {
       "id": "fish-audio/s2.1-pro-free",
       "name": "Fish Audio: S2.1 Pro"
+    },
+    {
+      "id": "fish-audio/s3-pro",
+      "name": "Fish Audio: S3 Pro"
+    },
+    {
+      "id": "fish-audio/transcribe-2-pro",
+      "name": "Fish Audio: Transcribe 2 Pro"
     },
     {
       "id": "google/chirp-3",
@@ -1717,8 +1729,16 @@
       "name": "Recursive: Flint"
     },
     {
+      "id": "recursive/flint-v1.1",
+      "name": "Recursive: Flint 1.1"
+    },
+    {
       "id": "reflection/beam-1.0-501b-a23b",
       "name": "Reflection: Beam 1.0 501B A23B"
+    },
+    {
+      "id": "reflection/beam-contributor",
+      "name": "Beam Contributor"
     },
     {
       "id": "rekaai/reka-edge",

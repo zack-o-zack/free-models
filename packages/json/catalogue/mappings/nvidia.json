@@ -56,6 +56,7 @@
     "openai/gpt-oss-20b": "openai/gpt-oss-20b",
     "poolside/laguna-xs-2.1": "poolside/laguna-xs-2.1",
     "stepfun-ai/step-5-preview": "stepfun/step-5-preview",
+    "thinkingmachines/inkling-2-small": "thinkingmachines/inkling-2-small",
     "z-ai/glm-5-3": "z-ai/glm-5.3",
     "z-ai/glm-5-3-flash": "z-ai/glm-5.3-flash"
   }

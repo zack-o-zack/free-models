@@ -1,10 +1,12 @@
 {
   "provider": "bazaarlink",
   "mappings": {
+    "deepseek/deepseek-flash-free:free": "deepseek/deepseek-flash-free",
     "deepseek/deepseek-v4-flash-0731free:free": "deepseek/deepseek-v4-flash-0731",
     "nvidia/nemotron-3.5-lightning-free:free": "nvidia/nemotron-3.5-lightning",
     "qwen/qwen3.7-flash:free": "qwen/qwen3.7-flash",
     "recursive/flint-v1.0:free": "recursive/flint-v1.0",
+    "reflection/beam-contributor:free": "reflection/beam-contributor",
     "reflection/beam-free:free": "reflection/beam-1.0-501b-a23b",
     "reflection/beam:free": "reflection/beam-1.0-501b-a23b",
     "stealth/glyph-cluster:free": "stealth:glyph-cluster"
