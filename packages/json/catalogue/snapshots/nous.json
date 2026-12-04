@@ -38,37 +38,8 @@
       }
     },
     {
-      "model_id": "tencent/hy4-flash:free",
-      "name": "Tencent: Hy4 flash (free)",
-      "connection": {
-        "auth": {
-          "env": [
-            "NOUS_API_KEY"
-          ]
-        },
-        "base_url": "https://inference-api.nousresearch.com/v1",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "50 req / min",
-          "500k tok / min"
-        ]
-      },
-      "compliance": {
-        "zdr": false,
-        "no_training": false,
-        "data_retention": true,
-        "countries": [],
-        "subprocessors": [
-          "nous"
-        ],
-        "description": "Prompts and completions may be logged and used for training"
-      }
-    },
-    {
-      "model_id": "upstage/solar-mini4:free",
-      "name": "Upstage: Solar Mini 4 (free)",
+      "model_id": "upstage/solar-mini-4-5:free",
+      "name": "Upstage: Solar Mini 4.5 (free)",
       "connection": {
         "auth": {
           "env": [

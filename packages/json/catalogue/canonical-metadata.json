@@ -385,6 +385,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "antdigital-ai/LingDT-Decision-Fast-1.0",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/antdigital/lingdt-decision-fast-1.0-20261126/endpoints"
@@ -613,6 +614,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "BAAI/bge-base-en-v1.5",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/baai/bge-base-en-v1.5-20251117/endpoints"
@@ -659,6 +661,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "BAAI/bge-large-en-v1.5",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/baai/bge-large-en-v1.5-20251117/endpoints"
@@ -705,6 +708,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "BAAI/bge-m3",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/baai/bge-m3-20251117/endpoints"
@@ -790,6 +794,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "baidu/ERNIE-5.5-Flash-Preview",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/baidu/ernie-5.5-flash-preview-20261110/endpoints"
@@ -1315,6 +1320,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "black-forest-labs/FLUX.2-klein-4B",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/black-forest-labs/flux.2-klein-4b/endpoints"
@@ -1917,6 +1923,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/canopylabs/orpheus-3b-0.1-ft/endpoints"
@@ -1969,6 +1976,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Cloudflare/clairic",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cloudflare/clairic-20261029/endpoints"
@@ -2030,6 +2038,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Cloudflare/clef",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cloudflare/clef/endpoints"
@@ -2073,6 +2082,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Cloudflare/clef-flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cloudflare/clef-flash/endpoints"
@@ -2136,6 +2146,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Cloudflare/clef-omni",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cloudflare/clef-omni-20261009/endpoints"
@@ -2265,6 +2276,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "CohereForAI/c4ai-command-a-03-2025",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-08-31",
         "links": {
           "details": "/api/v1/models/cohere/command-a-03-2025/endpoints"
@@ -2342,6 +2354,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "CohereLabs/command-a-plus-05-2026-bf16",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cohere/command-a-plus-05-2026/endpoints"
@@ -2476,6 +2489,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "CohereLabs/c4ai-command-r-08-2024",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-03-31",
         "links": {
           "details": "/api/v1/models/cohere/command-r-08-2024/endpoints"
@@ -2534,6 +2548,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "CohereLabs/c4ai-command-r-plus-08-2024",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-03-31",
         "links": {
           "details": "/api/v1/models/cohere/command-r-plus-08-2024/endpoints"
@@ -2592,6 +2607,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "CohereLabs/c4ai-command-r7b-12-2024",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-08-31",
         "links": {
           "details": "/api/v1/models/cohere/command-r7b-12-2024/endpoints"
@@ -2694,23 +2710,42 @@
       "metadata": {
         "architecture": {
           "input_modalities": [
-            "text",
-            "image"
+            "text"
           ],
+          "instruct_type": null,
+          "modality": "text->embeddings",
           "output_modalities": [
             "embeddings"
-          ]
+          ],
+          "tokenizer": "Cohere"
         },
+        "canonical_slug": "cohere/embed-english-v3.0-20261203",
         "context_length": 512,
-        "embedding_dimensions": [
-          1024
+        "created": 1796337031,
+        "default_parameters": {},
+        "description": "Embed English v3 is Cohere's English-language text embedding model. It returns 1,024-dimension vectors for semantic search, retrieval-augmented generation, classification, and clustering. Each input is limited to 512 tokens, and a...",
+        "endpoints": [
+          "/api/v1/embeddings"
         ],
-        "metadata_source": {
-          "model_id": "embed-english-v3.0",
-          "retrieved_on": "2026-10-17",
-          "url": "https://docs.cohere.com/docs/models"
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/cohere/embed-english-v3.0-20261203/endpoints"
         },
-        "model_type": "embedding"
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0",
+          "prompt": "0.0000001"
+        },
+        "supported_parameters": [],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 512,
+          "is_moderated": true,
+          "max_completion_tokens": 460
+        }
       }
     },
     {
@@ -2786,23 +2821,42 @@
       "metadata": {
         "architecture": {
           "input_modalities": [
-            "text",
-            "image"
+            "text"
           ],
+          "instruct_type": null,
+          "modality": "text->embeddings",
           "output_modalities": [
             "embeddings"
-          ]
+          ],
+          "tokenizer": "Cohere"
         },
+        "canonical_slug": "cohere/embed-multilingual-v3.0-20261203",
         "context_length": 512,
-        "embedding_dimensions": [
-          1024
+        "created": 1796337033,
+        "default_parameters": {},
+        "description": "Embed Multilingual v3 is Cohere's text embedding model for more than 100 languages. It returns 1,024-dimension vectors in a shared space across languages, for multilingual and cross-lingual search, retrieval-augmented generation,...",
+        "endpoints": [
+          "/api/v1/embeddings"
         ],
-        "metadata_source": {
-          "model_id": "embed-multilingual-v3.0",
-          "retrieved_on": "2026-10-17",
-          "url": "https://docs.cohere.com/docs/models"
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/cohere/embed-multilingual-v3.0-20261203/endpoints"
         },
-        "model_type": "embedding"
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0",
+          "prompt": "0.0000001"
+        },
+        "supported_parameters": [],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 512,
+          "is_moderated": true,
+          "max_completion_tokens": 460
+        }
       }
     },
     {
@@ -3041,6 +3095,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cohere/rerank-4-fast/endpoints"
@@ -3091,6 +3146,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cohere/rerank-4-pro/endpoints"
@@ -3181,6 +3237,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/cohere/rerank-v3.5/endpoints"
@@ -3431,6 +3488,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/deepgram/aura-2-20260716/endpoints"
@@ -3667,6 +3725,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/deepgram/nova-3-20260714/endpoints"
@@ -4085,7 +4144,7 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1272,
+              "elo": 1271,
               "rank": 60,
               "win_rate": 46.5
             },
@@ -4093,20 +4152,20 @@
               "arena": "models",
               "category": "dataviz",
               "elo": 1165,
-              "rank": 79,
+              "rank": 78,
               "win_rate": 40
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1177,
+              "elo": 1176,
               "rank": 61,
               "win_rate": 44.8
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1220,
+              "elo": 1219,
               "rank": 45,
               "win_rate": 44.7
             },
@@ -4120,7 +4179,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 1279,
+              "elo": 1278,
               "rank": 57,
               "win_rate": 46.8
             }
@@ -4139,15 +4198,16 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/deepseek/deepseek-v4-flash-20260731/endpoints"
         },
         "per_request_limits": null,
         "pricing": {
-          "completion": "0.00000023",
-          "input_cache_read": "0.000000125",
-          "prompt": "0.00000013"
+          "completion": "0.00000027",
+          "input_cache_read": "0.000000035",
+          "prompt": "0.0000000458"
         },
         "reasoning": {
           "default_effort": "high",
@@ -4401,6 +4461,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/deepseek/deepseek-v4.1-flash-20260910/endpoints"
@@ -4409,7 +4470,7 @@
         "pricing": {
           "completion": "0.00000048",
           "input_cache_read": "0.000000018",
-          "prompt": "0.000000051"
+          "prompt": "0.0000000505"
         },
         "reasoning": {
           "default_effort": "high",
@@ -4489,8 +4550,8 @@
             {
               "arena": "agents",
               "category": "spreadsheet",
-              "elo": 1274,
-              "rank": 9,
+              "elo": 1278,
+              "rank": 8,
               "win_rate": 47.8
             },
             {
@@ -4510,9 +4571,9 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1342,
+              "elo": 1341,
               "rank": 22,
-              "win_rate": 48.8
+              "win_rate": 48.7
             },
             {
               "arena": "models",
@@ -4524,30 +4585,30 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1243,
-              "rank": 34,
-              "win_rate": 44.2
+              "elo": 1242,
+              "rank": 33,
+              "win_rate": 44.1
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1290,
+              "elo": 1289,
               "rank": 22,
-              "win_rate": 50.3
+              "win_rate": 50.2
             },
             {
               "arena": "models",
               "category": "uicomponent",
               "elo": 1270,
               "rank": 32,
-              "win_rate": 48.4
+              "win_rate": 48.5
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1340,
-              "rank": 20,
-              "win_rate": 51.5
+              "elo": 1338,
+              "rank": 21,
+              "win_rate": 51.1
             }
           ]
         },
@@ -4564,6 +4625,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/deepseek/deepseek-v4.1-flash-20261017/endpoints"
@@ -5421,6 +5483,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/fish-audio/s2.1-pro-free-20260729/endpoints"
@@ -5463,6 +5526,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/fish-audio/s3-pro-20261202/endpoints"
@@ -5505,6 +5569,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/fish-audio/transcribe-2-pro-20261202/endpoints"
@@ -7956,6 +8021,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "google/gemma-3-12b-it",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-08-31",
         "links": {
           "details": "/api/v1/models/google/gemma-3-12b-it/endpoints"
@@ -8103,6 +8169,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "google/gemma-4-26B-A4B-it",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/google/gemma-4-26b-a4b-it-20260403/endpoints"
@@ -8201,6 +8268,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "google/gemma-4-31B-it",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/google/gemma-4-31b-it-20260402/endpoints"
@@ -8511,9 +8579,9 @@
             {
               "arena": "models",
               "category": "audiorealism",
-              "elo": 1191,
+              "elo": 1199,
               "rank": 2,
-              "win_rate": 62.8
+              "win_rate": 63.4
             }
           ]
         },
@@ -8527,6 +8595,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/heygen/heygen-voice-1-turbo-20261009/endpoints"
@@ -10229,6 +10298,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "LiquidAI/LFM3-1.7B",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/liquid/lfm-3-1.7b-20261106/endpoints"
@@ -10480,6 +10550,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+        "is_open_weight": true,
         "knowledge_cutoff": "2023-12-31",
         "links": {
           "details": "/api/v1/models/meta-llama/llama-3.1-70b-instruct/endpoints"
@@ -10551,6 +10622,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+        "is_open_weight": true,
         "knowledge_cutoff": "2023-12-31",
         "links": {
           "details": "/api/v1/models/meta-llama/llama-3.1-8b-instruct/endpoints"
@@ -10694,6 +10766,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "meta-llama/Llama-3.2-3B-Instruct",
+        "is_open_weight": true,
         "knowledge_cutoff": "2023-12-31",
         "links": {
           "details": "/api/v1/models/meta-llama/llama-3.2-3b-instruct/endpoints"
@@ -10782,6 +10855,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "meta-llama/Llama-3.3-70B-Instruct",
+        "is_open_weight": true,
         "knowledge_cutoff": "2023-12-31",
         "links": {
           "details": "/api/v1/models/meta-llama/llama-3.3-70b-instruct/endpoints"
@@ -10993,7 +11067,7 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 736,
+              "elo": 735,
               "rank": 149,
               "win_rate": 27.4
             },
@@ -11007,7 +11081,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 790,
+              "elo": 789,
               "rank": 154,
               "win_rate": 22.7
             }
@@ -11026,6 +11100,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-08-31",
         "links": {
           "details": "/api/v1/models/meta-llama/llama-4-scout-17b-16e-instruct/endpoints"
@@ -13432,14 +13507,15 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "MiniMaxAI/MiniMax-M3.1-Flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/minimax/minimax-m3.1-flash-20261019/endpoints"
         },
         "per_request_limits": null,
         "pricing": {
-          "completion": "0.0000003",
-          "input_cache_read": "0.0000000075",
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015",
           "overrides": [
             {
               "completion": "0.0000003",
@@ -13456,7 +13532,7 @@
               "utc_start": 100
             }
           ],
-          "prompt": "0.000000075"
+          "prompt": "0.00000015"
         },
         "reasoning": {
           "default_effort": "max",
@@ -13519,8 +13595,8 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1048,
-              "rank": 133,
+              "elo": 1047,
+              "rank": 134,
               "win_rate": 38.5
             },
             {
@@ -13533,8 +13609,8 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 934,
-              "rank": 139,
+              "elo": 933,
+              "rank": 138,
               "win_rate": 36.4
             },
             {
@@ -13547,14 +13623,14 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 1053,
+              "elo": 1052,
               "rank": 137,
               "win_rate": 37.8
             },
             {
               "arena": "models",
               "category": "3d",
-              "elo": 977,
+              "elo": 978,
               "rank": 123,
               "win_rate": 45.6
             }
@@ -13575,6 +13651,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "",
+        "is_open_weight": false,
         "knowledge_cutoff": "2025-03-31",
         "links": {
           "details": "/api/v1/models/mistralai/codestral-2508/endpoints"
@@ -13635,6 +13712,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "",
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/codestral-embed-2505/endpoints"
@@ -13826,28 +13904,28 @@
             {
               "arena": "models",
               "category": "3d",
-              "elo": 946,
+              "elo": 945,
               "rank": 125,
               "win_rate": 39.6
             },
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1106,
+              "elo": 1105,
               "rank": 122,
               "win_rate": 44
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1003,
+              "elo": 1002,
               "rank": 127,
               "win_rate": 43.6
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1121,
+              "elo": 1120,
               "rank": 123,
               "win_rate": 44.8
             }
@@ -13870,6 +13948,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Ministral-3-14B-Instruct-2512",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/ministral-14b-2512/endpoints"
@@ -13969,28 +14048,28 @@
             {
               "arena": "models",
               "category": "3d",
-              "elo": 917,
+              "elo": 918,
               "rank": 131,
               "win_rate": 35.9
             },
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1051,
+              "elo": 1050,
               "rank": 132,
               "win_rate": 37.3
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 913,
+              "elo": 912,
               "rank": 141,
               "win_rate": 33
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1068,
+              "elo": 1067,
               "rank": 133,
               "win_rate": 38.2
             }
@@ -14013,6 +14092,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Ministral-3-3B-Instruct-2512",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/ministral-3b-2512/endpoints"
@@ -14121,21 +14201,21 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1094,
+              "elo": 1093,
               "rank": 124,
               "win_rate": 42.9
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 955,
+              "elo": 954,
               "rank": 133,
               "win_rate": 38.7
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1105,
+              "elo": 1104,
               "rank": 125,
               "win_rate": 42.9
             }
@@ -14158,6 +14238,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Ministral-3-8B-Instruct-2512",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/ministral-8b-2512/endpoints"
@@ -14238,6 +14319,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/mistral-embed-2312/endpoints"
@@ -14430,9 +14512,9 @@
             {
               "arena": "models",
               "category": "3d",
-              "elo": 1276,
+              "elo": 1277,
               "rank": 24,
-              "win_rate": 49.3
+              "win_rate": 49.7
             },
             {
               "arena": "models",
@@ -14444,9 +14526,9 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1336,
+              "elo": 1333,
               "rank": 26,
-              "win_rate": 49
+              "win_rate": 48.6
             },
             {
               "arena": "models",
@@ -14458,15 +14540,15 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1295,
+              "elo": 1294,
               "rank": 18,
-              "win_rate": 50.1
+              "win_rate": 50
             },
             {
               "arena": "models",
               "category": "svg",
               "elo": 1272,
-              "rank": 25,
+              "rank": 24,
               "win_rate": 44.9
             },
             {
@@ -14474,14 +14556,14 @@
               "category": "uicomponent",
               "elo": 1306,
               "rank": 17,
-              "win_rate": 53.3
+              "win_rate": 52.9
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1317,
-              "rank": 31,
-              "win_rate": 48.7
+              "elo": 1312,
+              "rank": 33,
+              "win_rate": 48.1
             }
           ]
         },
@@ -14498,6 +14580,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Mistral-Large-4-1T-A52B",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/mistral-large-4-0-20261006/endpoints"
@@ -14699,6 +14782,7 @@
         ],
         "expiration_date": "2027-01-31",
         "hugging_face_id": "mistralai/Mistral-Medium-3.5-128B",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/mistral-medium-3.5-20260430/endpoints"
@@ -14790,6 +14874,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Mistral-Nemo-Instruct-2407",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-04-30",
         "links": {
           "details": "/api/v1/models/mistralai/mistral-nemo/endpoints"
@@ -14925,6 +15010,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Mistral-Small-4-119B-2603",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/mistral-small-2603/endpoints"
@@ -14998,6 +15084,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+        "is_open_weight": true,
         "knowledge_cutoff": "2023-10-31",
         "links": {
           "details": "/api/v1/models/mistralai/mistral-small-3.1-24b-instruct-2503/endpoints"
@@ -15128,6 +15215,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/voxtral-mini-transcribe-2602/endpoints"
@@ -15170,6 +15258,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/voxtral-mini-transcribe-3-0-20261020/endpoints"
@@ -15237,6 +15326,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/voxtral-mini-tts-2603/endpoints"
@@ -15310,6 +15400,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/voxtral-mini-tts-3-0-20261020/endpoints"
@@ -15428,6 +15519,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "mistralai/Voxtral-Small-24B-2507",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/voxtral-small-24b-2507/endpoints"
@@ -15484,6 +15576,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/mistralai/voxtral-small-transcribe-3-0-20261020/endpoints"
@@ -15762,21 +15855,21 @@
             {
               "arena": "agents",
               "category": "mobileapps",
-              "elo": 1137,
+              "elo": 1136,
               "rank": 37,
               "win_rate": 54.7
             },
             {
               "arena": "agents",
               "category": "webapps",
-              "elo": 1100,
+              "elo": 1098,
               "rank": 37,
               "win_rate": 51.6
             },
             {
               "arena": "models",
               "category": "3d",
-              "elo": 1167,
+              "elo": 1168,
               "rank": 60,
               "win_rate": 53.1
             },
@@ -15790,42 +15883,42 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1279,
+              "elo": 1278,
               "rank": 54,
               "win_rate": 54.1
             },
             {
               "arena": "models",
               "category": "dataviz",
-              "elo": 1212,
-              "rank": 61,
+              "elo": 1211,
+              "rank": 62,
               "win_rate": 51.4
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1175,
+              "elo": 1174,
               "rank": 63,
               "win_rate": 53.4
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1190,
-              "rank": 56,
+              "elo": 1189,
+              "rank": 57,
               "win_rate": 48.3
             },
             {
               "arena": "models",
               "category": "uicomponent",
-              "elo": 1218,
+              "elo": 1219,
               "rank": 56,
               "win_rate": 53.6
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1289,
+              "elo": 1288,
               "rank": 51,
               "win_rate": 55.3
             }
@@ -15851,6 +15944,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "moonshotai/Kimi-K2.5",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/moonshotai/kimi-k2.5-0127/endpoints"
@@ -16558,14 +16652,14 @@
               "category": "androidnative",
               "elo": 1149,
               "rank": 25,
-              "win_rate": 44.8
+              "win_rate": 44.9
             },
             {
               "arena": "agents",
               "category": "codetovideo",
-              "elo": 1223,
+              "elo": 1225,
               "rank": 11,
-              "win_rate": 58.2
+              "win_rate": 58.6
             },
             {
               "arena": "agents",
@@ -16577,44 +16671,44 @@
             {
               "arena": "agents",
               "category": "mobileapps",
-              "elo": 1267,
+              "elo": 1266,
               "rank": 6,
               "win_rate": 59.6
             },
             {
               "arena": "agents",
               "category": "pdf",
-              "elo": 1239,
+              "elo": 1240,
               "rank": 14,
-              "win_rate": 56.9
+              "win_rate": 57.1
             },
             {
               "arena": "agents",
               "category": "python-pptxslides",
-              "elo": 1284,
+              "elo": 1285,
               "rank": 3,
               "win_rate": 60.6
             },
             {
               "arena": "agents",
               "category": "spreadsheet",
-              "elo": 1326,
+              "elo": 1329,
               "rank": 4,
               "win_rate": 62.4
             },
             {
               "arena": "agents",
               "category": "webapps",
-              "elo": 1291,
+              "elo": 1288,
               "rank": 5,
-              "win_rate": 60.1
+              "win_rate": 60
             },
             {
               "arena": "models",
               "category": "3d",
-              "elo": 1415,
+              "elo": 1413,
               "rank": 7,
-              "win_rate": 67.3
+              "win_rate": 67.1
             },
             {
               "arena": "models",
@@ -16626,9 +16720,9 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1403,
+              "elo": 1402,
               "rank": 10,
-              "win_rate": 59.5
+              "win_rate": 59.4
             },
             {
               "arena": "models",
@@ -16640,23 +16734,23 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1378,
+              "elo": 1376,
               "rank": 8,
               "win_rate": 61.8
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1368,
+              "elo": 1366,
               "rank": 5,
-              "win_rate": 60.5
+              "win_rate": 60.4
             },
             {
               "arena": "models",
               "category": "uicomponent",
               "elo": 1356,
               "rank": 5,
-              "win_rate": 62
+              "win_rate": 61.8
             },
             {
               "arena": "models",
@@ -16682,6 +16776,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "moonshotai/Kimi-K3.1-Pro",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/moonshotai/kimi-k3.1-pro-20261023/endpoints"
@@ -17398,6 +17493,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3-embed-1b-20260716/endpoints"
@@ -17559,6 +17655,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428/endpoints"
@@ -17643,6 +17740,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3-super-120b-a12b-20230311/endpoints"
@@ -17725,21 +17823,21 @@
             {
               "arena": "agents",
               "category": "pdf",
-              "elo": 1100,
+              "elo": 1091,
               "rank": 44,
-              "win_rate": 34.6
+              "win_rate": 34.1
             },
             {
               "arena": "models",
               "category": "3d",
               "elo": 1083,
               "rank": 97,
-              "win_rate": 36.9
+              "win_rate": 36.8
             },
             {
               "arena": "models",
               "category": "asciiart",
-              "elo": 1097,
+              "elo": 1096,
               "rank": 65,
               "win_rate": 39.2
             },
@@ -17760,14 +17858,14 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1100,
+              "elo": 1098,
               "rank": 93,
-              "win_rate": 34.5
+              "win_rate": 34.4
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1112,
+              "elo": 1111,
               "rank": 81,
               "win_rate": 31.9
             },
@@ -17781,7 +17879,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 1178,
+              "elo": 1177,
               "rank": 104,
               "win_rate": 34.3
             }
@@ -17807,6 +17905,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3-ultra-550b-a55b-20260604/endpoints"
@@ -18032,7 +18131,7 @@
           "design_arena": []
         },
         "canonical_slug": "nvidia/nemotron-3.5-lightning-20260807",
-        "context_length": 1048576,
+        "context_length": 262144,
         "created": 1786452751,
         "default_parameters": {},
         "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that benefit from domain-specific customization.",
@@ -18044,6 +18143,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3.5-lightning-20260807/endpoints"
@@ -18051,8 +18151,8 @@
         "per_request_limits": null,
         "pricing": {
           "completion": "0.00000016",
-          "input_cache_read": "0.00000001",
-          "prompt": "0.00000005"
+          "input_cache_read": "0.00000003",
+          "prompt": "0.00000006"
         },
         "reasoning": {
           "mandatory": false
@@ -18080,9 +18180,9 @@
         ],
         "supported_voices": null,
         "top_provider": {
-          "context_length": 1048576,
+          "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 943718
+          "max_completion_tokens": 32768
         }
       }
     },
@@ -18141,28 +18241,28 @@
             {
               "arena": "agents",
               "category": "codetovideo",
-              "elo": 896,
+              "elo": 907,
               "rank": 34,
-              "win_rate": 20.1
+              "win_rate": 20.7
             },
             {
               "arena": "agents",
               "category": "pdf",
-              "elo": 1080,
-              "rank": 46,
-              "win_rate": 34.2
+              "elo": 1081,
+              "rank": 45,
+              "win_rate": 34.4
             },
             {
               "arena": "models",
               "category": "3d",
-              "elo": 1069,
+              "elo": 1067,
               "rank": 100,
-              "win_rate": 26
+              "win_rate": 25.8
             },
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1187,
+              "elo": 1186,
               "rank": 95,
               "win_rate": 31.4
             },
@@ -18176,30 +18276,30 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1061,
+              "elo": 1060,
               "rank": 109,
               "win_rate": 26.4
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1116,
+              "elo": 1117,
               "rank": 79,
-              "win_rate": 26.1
+              "win_rate": 26.3
             },
             {
               "arena": "models",
               "category": "uicomponent",
-              "elo": 1137,
-              "rank": 88,
-              "win_rate": 32
+              "elo": 1138,
+              "rank": 87,
+              "win_rate": 32.3
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1204,
-              "rank": 94,
-              "win_rate": 34.3
+              "elo": 1202,
+              "rank": 96,
+              "win_rate": 34.2
             }
           ]
         },
@@ -18216,6 +18316,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3.5-super-vl-20261015/endpoints"
@@ -18283,6 +18384,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3.5-embed-1b-20261021/endpoints"
@@ -18326,6 +18428,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3.5-embed-8b-20261021/endpoints"
@@ -18369,6 +18472,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/nvidia/nemotron-3.5-rerank-8b-20261021/endpoints"
@@ -20594,7 +20698,7 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1003,
+              "elo": 1002,
               "rank": 141,
               "win_rate": 33.3
             },
@@ -20608,7 +20712,7 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 958,
+              "elo": 957,
               "rank": 132,
               "win_rate": 40.5
             },
@@ -20622,7 +20726,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 1008,
+              "elo": 1007,
               "rank": 143,
               "win_rate": 32.5
             }
@@ -20645,6 +20749,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "openai/gpt-oss-120b",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-06-30",
         "links": {
           "details": "/api/v1/models/openai/gpt-oss-120b/endpoints"
@@ -20736,7 +20841,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 893,
+              "elo": 892,
               "rank": 151,
               "win_rate": 27.9
             }
@@ -20759,6 +20864,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "openai/gpt-oss-20b",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-06-30",
         "links": {
           "details": "/api/v1/models/openai/gpt-oss-20b/endpoints"
@@ -20870,6 +20976,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "openai/gpt-oss-safeguard-20b",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/openai/gpt-oss-safeguard-20b/endpoints"
@@ -21582,6 +21689,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/openai/whisper-1/endpoints"
@@ -21624,6 +21732,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "openai/whisper-large-v3",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/openai/whisper-large-v3/endpoints"
@@ -21666,6 +21775,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "openai/whisper-large-v3-turbo",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/openai/whisper-large-v3-turbo/endpoints"
@@ -21802,6 +21912,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/particle-ai/particle-1-20261027/endpoints"
@@ -21960,6 +22071,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/perplexity/pplx-decider-flash-v1.3-20261112/endpoints"
@@ -22123,6 +22235,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/perplexity/pplx-decider-v1.3-20261112/endpoints"
@@ -22531,6 +22644,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+        "is_open_weight": true,
         "knowledge_cutoff": "2024-06-30",
         "links": {
           "details": "/api/v1/models/qwen/qwen-2.5-coder-32b-instruct/endpoints"
@@ -22682,7 +22796,7 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 982,
+              "elo": 981,
               "rank": 142,
               "win_rate": 37.5
             },
@@ -22696,7 +22810,7 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 857,
+              "elo": 856,
               "rank": 145,
               "win_rate": 33.5
             },
@@ -22710,7 +22824,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 995,
+              "elo": 994,
               "rank": 144,
               "win_rate": 37.7
             }
@@ -22733,6 +22847,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Qwen/Qwen3-30B-A3B",
+        "is_open_weight": true,
         "knowledge_cutoff": "2025-03-31",
         "links": {
           "details": "/api/v1/models/qwen/qwen3-30b-a3b-04-28/endpoints"
@@ -24139,6 +24254,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/qwen/qwen3.7-flash-20260727/endpoints"
@@ -24244,6 +24360,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "Qwen/Qwen3.8-27B",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/qwen/qwen3.8-27b-20260814/endpoints"
@@ -24882,6 +24999,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "RecursiveSI/flint-v1.1",
+        "is_open_weight": true,
         "knowledge_cutoff": "2026-06-01",
         "links": {
           "details": "/api/v1/models/recursive/flint-v1.1-20261202/endpoints"
@@ -25157,6 +25275,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/respan/span-01-lite-20260925/endpoints"
@@ -25508,6 +25627,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/scaledown/toolcall-20261201/endpoints"
@@ -25766,16 +25886,16 @@
             {
               "arena": "agents",
               "category": "codetovideo",
-              "elo": 853,
-              "rank": 36,
-              "win_rate": 16.8
+              "elo": 882,
+              "rank": 35,
+              "win_rate": 19.1
             },
             {
               "arena": "agents",
               "category": "pdf",
-              "elo": 1079,
-              "rank": 47,
-              "win_rate": 34.9
+              "elo": 1069,
+              "rank": 46,
+              "win_rate": 33.9
             },
             {
               "arena": "models",
@@ -25787,15 +25907,15 @@
             {
               "arena": "models",
               "category": "asciiart",
-              "elo": 1129,
+              "elo": 1128,
               "rank": 51,
-              "win_rate": 44.1
+              "win_rate": 44
             },
             {
               "arena": "models",
               "category": "codecategories",
               "elo": 1220,
-              "rank": 78,
+              "rank": 77,
               "win_rate": 41.4
             },
             {
@@ -25808,28 +25928,28 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1119,
+              "elo": 1118,
               "rank": 84,
-              "win_rate": 36.4
+              "win_rate": 36.3
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1125,
-              "rank": 76,
+              "elo": 1124,
+              "rank": 77,
               "win_rate": 36
             },
             {
               "arena": "models",
               "category": "uicomponent",
-              "elo": 1157,
+              "elo": 1158,
               "rank": 78,
               "win_rate": 41
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1234,
+              "elo": 1233,
               "rank": 74,
               "win_rate": 43.5
             }
@@ -25855,6 +25975,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "stepfun-ai/Step-3.7-Flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/stepfun/step-3.7-flash-20260528/endpoints"
@@ -26348,41 +26469,56 @@
           "tokenizer": "Other"
         },
         "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_index": null,
+            "cyber_index": null,
+            "decision_index": null,
+            "economics_index": 29,
+            "engineering_index": 30,
+            "finance_and_accounting_index": 30,
+            "healthcare_and_medical_index": null,
+            "intelligence_index": 24,
+            "legal_index": 25,
+            "multilingual_index": null,
+            "openness_index": null,
+            "strategy_and_ops_index": 42
+          },
           "design_arena": [
             {
               "arena": "models",
               "category": "3d",
-              "elo": 1198,
-              "rank": 50,
-              "win_rate": 41.8
+              "elo": 1199,
+              "rank": 49,
+              "win_rate": 41.9
             },
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1275,
+              "elo": 1274,
               "rank": 59,
               "win_rate": 42.8
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1191,
+              "elo": 1189,
               "rank": 56,
-              "win_rate": 40.7
+              "win_rate": 40.5
             },
             {
               "arena": "models",
               "category": "uicomponent",
-              "elo": 1223,
-              "rank": 51,
-              "win_rate": 43.5
+              "elo": 1227,
+              "rank": 50,
+              "win_rate": 43.9
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1270,
+              "elo": 1269,
               "rank": 61,
-              "win_rate": 43.3
+              "win_rate": 43.4
             }
           ]
         },
@@ -26399,6 +26535,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "tencent/Hy4-flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/tencent/hy4-flash-20261116/endpoints"
@@ -26757,6 +26894,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "thinkingmachines/Inkling-2-Small",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/thinkingmachines/inkling-2-small-20261107/endpoints"
@@ -26927,6 +27065,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": null,
+        "is_open_weight": false,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/typesafe/jev-1.13-20260917/endpoints"
@@ -26942,6 +27081,127 @@
           "context_length": 262144,
           "is_moderated": false,
           "max_completion_tokens": 235929
+        }
+      }
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "metadata": {
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "benchmarks": {
+          "design_arena": [
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1130,
+              "rank": 77,
+              "win_rate": 33.1
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1220,
+              "rank": 76,
+              "win_rate": 35.2
+            },
+            {
+              "arena": "models",
+              "category": "dataviz",
+              "elo": 1227,
+              "rank": 50,
+              "win_rate": 46.4
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1094,
+              "rank": 98,
+              "win_rate": 28.8
+            },
+            {
+              "arena": "models",
+              "category": "uicomponent",
+              "elo": 1136,
+              "rank": 89,
+              "win_rate": 32.2
+            },
+            {
+              "arena": "models",
+              "category": "website",
+              "elo": 1227,
+              "rank": 78,
+              "win_rate": 37.4
+            }
+          ]
+        },
+        "canonical_slug": "upstage/solar-mini-4-5-20261125",
+        "context_length": 524288,
+        "created": 1795562304,
+        "default_parameters": {},
+        "description": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/upstage/solar-mini-4-5-20261125/endpoints"
+        },
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.00000004",
+          "input_cache_read": "0.000000001",
+          "prompt": "0.00000001"
+        },
+        "reasoning": {
+          "default_effort": "medium",
+          "default_enabled": false,
+          "mandatory": false,
+          "supported_efforts": [
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal",
+            "none"
+          ]
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 524288,
+          "is_moderated": false,
+          "max_completion_tokens": 131072
         }
       }
     },
@@ -28157,6 +28417,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/xiaomi/mimo-v2.6-flash-20260921/endpoints"
@@ -29058,8 +29319,8 @@
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1220,
-              "rank": 77,
+              "elo": 1219,
+              "rank": 78,
               "win_rate": 53.2
             },
             {
@@ -29072,14 +29333,14 @@
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1098,
+              "elo": 1097,
               "rank": 94,
               "win_rate": 49.1
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1079,
+              "elo": 1078,
               "rank": 86,
               "win_rate": 44.2
             },
@@ -29093,7 +29354,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 1234,
+              "elo": 1233,
               "rank": 73,
               "win_rate": 54.1
             }
@@ -29116,6 +29377,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "zai-org/GLM-4.7-Flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/z-ai/glm-4.7-flash-20260119/endpoints"
@@ -29462,9 +29724,9 @@
             {
               "arena": "agents",
               "category": "pdf",
-              "elo": 1219,
+              "elo": 1221,
               "rank": 16,
-              "win_rate": 54.8
+              "win_rate": 55.1
             },
             {
               "arena": "models",
@@ -29476,49 +29738,49 @@
             {
               "arena": "models",
               "category": "asciiart",
-              "elo": 1190,
+              "elo": 1189,
               "rank": 29,
-              "win_rate": 46.3
+              "win_rate": 46.1
             },
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1336,
+              "elo": 1335,
               "rank": 25,
-              "win_rate": 52.1
+              "win_rate": 52
             },
             {
               "arena": "models",
               "category": "dataviz",
-              "elo": 1246,
-              "rank": 40,
+              "elo": 1245,
+              "rank": 41,
               "win_rate": 50.3
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1269,
+              "elo": 1268,
               "rank": 25,
               "win_rate": 50.4
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1291,
+              "elo": 1290,
               "rank": 21,
               "win_rate": 50.6
             },
             {
               "arena": "models",
               "category": "uicomponent",
-              "elo": 1277,
+              "elo": 1278,
               "rank": 28,
               "win_rate": 53.1
             },
             {
               "arena": "models",
               "category": "website",
-              "elo": 1327,
+              "elo": 1326,
               "rank": 25,
               "win_rate": 52.3
             },
@@ -29532,7 +29794,7 @@
             {
               "arena": "agents",
               "category": "mobileapps",
-              "elo": 1182,
+              "elo": 1180,
               "rank": 27,
               "win_rate": 52.2
             },
@@ -29547,7 +29809,7 @@
               "arena": "agents",
               "category": "webapps",
               "elo": 1270,
-              "rank": 9,
+              "rank": 8,
               "win_rate": 54.2
             }
           ]
@@ -29568,6 +29830,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "zai-org/GLM-5.3",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/z-ai/glm-5.3-20260816/endpoints"
@@ -29657,7 +29920,7 @@
               "arena": "agents",
               "category": "pdf",
               "elo": 1198,
-              "rank": 24,
+              "rank": 22,
               "win_rate": 49.1
             },
             {
@@ -29665,20 +29928,20 @@
               "category": "3d",
               "elo": 1278,
               "rank": 22,
-              "win_rate": 55.1
+              "win_rate": 55
             },
             {
               "arena": "models",
               "category": "asciiart",
-              "elo": 1259,
+              "elo": 1258,
               "rank": 13,
               "win_rate": 54.1
             },
             {
               "arena": "models",
               "category": "codecategories",
-              "elo": 1321,
-              "rank": 31,
+              "elo": 1320,
+              "rank": 32,
               "win_rate": 48.3
             },
             {
@@ -29686,19 +29949,19 @@
               "category": "dataviz",
               "elo": 1251,
               "rank": 38,
-              "win_rate": 49.7
+              "win_rate": 49.8
             },
             {
               "arena": "models",
               "category": "gamedev",
-              "elo": 1251,
+              "elo": 1250,
               "rank": 29,
-              "win_rate": 46.6
+              "win_rate": 46.7
             },
             {
               "arena": "models",
               "category": "svg",
-              "elo": 1321,
+              "elo": 1320,
               "rank": 17,
               "win_rate": 54.8
             },
@@ -29712,7 +29975,7 @@
             {
               "arena": "models",
               "category": "website",
-              "elo": 1306,
+              "elo": 1305,
               "rank": 42,
               "win_rate": 47.3
             }
@@ -29734,6 +29997,7 @@
         ],
         "expiration_date": null,
         "hugging_face_id": "zai-org/GLM-5.3-Flash",
+        "is_open_weight": true,
         "knowledge_cutoff": null,
         "links": {
           "details": "/api/v1/models/z-ai/glm-5.3-flash-20260826/endpoints"
