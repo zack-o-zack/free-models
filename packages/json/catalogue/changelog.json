@@ -1,16 +1,30 @@
 {
-  "generatedAt": "2026-12-05T10:52:39.818Z",
+  "generatedAt": "2026-12-06T15:41:53.839Z",
   "windowDays": 30,
-  "since": "2026-11-05T10:52:39.818Z",
-  "totalAdded": 86,
-  "totalRemoved": 380,
+  "since": "2026-11-06T15:41:53.839Z",
+  "totalAdded": 87,
+  "totalRemoved": 379,
   "totalProvidersAdded": 0,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-kilo-add-stealth/tinsel-alpha",
+      "id": "48a8655-opencode-add-tinsel-alpha-free",
+      "date": "2026-12-06",
+      "timestamp": "2026-12-06T10:31:38Z",
+      "provider": "opencode",
+      "providerName": "OpenCode",
+      "type": "added",
+      "category": "model",
+      "modelId": "tinsel-alpha-free",
+      "modelName": "Tinsel Alpha Free",
+      "canonicalId": "stealth:tinsel-alpha",
+      "commitHash": "48a8655",
+      "commitMessage": "chore: update free model catalogue"
+    },
+    {
+      "id": "8298c62-kilo-add-stealth/tinsel-alpha",
       "date": "2026-12-05",
-      "timestamp": "2026-12-05T10:52:39.818Z",
+      "timestamp": "2026-12-05T10:52:55Z",
       "provider": "kilo",
       "providerName": "Kilo",
       "type": "added",
@@ -18,12 +32,13 @@
       "modelId": "stealth/tinsel-alpha",
       "modelName": "Tinsel Alpha",
       "canonicalId": "stealth:tinsel-alpha",
-      "commitMessage": "Working directory changes"
+      "commitHash": "8298c62",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-nous-add-stealth/tinsel-alpha",
+      "id": "8298c62-nous-add-stealth/tinsel-alpha",
       "date": "2026-12-05",
-      "timestamp": "2026-12-05T10:52:39.818Z",
+      "timestamp": "2026-12-05T10:52:55Z",
       "provider": "nous",
       "providerName": "Nous Portal",
       "type": "added",
@@ -31,7 +46,8 @@
       "modelId": "stealth/tinsel-alpha",
       "modelName": "Tinsel Alpha",
       "canonicalId": "stealth:tinsel-alpha",
-      "commitMessage": "Working directory changes"
+      "commitHash": "8298c62",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "4143825-bazaarlink-remove-recursive/flint-v1.0:free",
@@ -6514,20 +6530,6 @@
       "canonicalId": "parallel/decisions-fast",
       "commitHash": "a34e848",
       "commitMessage": "fix(catalogue): repair stealth identities and regenerate offers"
-    },
-    {
-      "id": "c7b8871-openrouter-remove-nvidia/nemotron-3.5-content-safety:free",
-      "date": "2026-11-06",
-      "timestamp": "2026-11-06T09:30:07Z",
-      "provider": "openrouter",
-      "providerName": "OpenRouter",
-      "type": "removed",
-      "category": "model",
-      "modelId": "nvidia/nemotron-3.5-content-safety:free",
-      "modelName": "NVIDIA: Nemotron 3.5 Content Safety (free)",
-      "canonicalId": "nvidia/nemotron-3.5-content-safety",
-      "commitHash": "c7b8871",
-      "commitMessage": "chore: update free model catalogue"
     }
   ]
 }
