@@ -9,8 +9,34 @@
   },
   "offers": [
     {
-      "model_id": "recursive/flint-v1.0:free",
-      "name": "Flint",
+      "model_id": "recursive/flint-v1.1:free",
+      "name": "Flint 1.1",
+      "connection": {
+        "auth": {
+          "env": [
+            "CMD_API_KEY"
+          ]
+        },
+        "base_url": "https://api.commandcode.ai/provider/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [],
+        "description": "Free models retain prompts up to 30 days"
+      }
+    },
+    {
+      "model_id": "reflection/beam-contributor:free",
+      "name": "Beam 1.0 Contributor",
       "connection": {
         "auth": {
           "env": [
@@ -37,6 +63,32 @@
     {
       "model_id": "stealth/glyph-cluster:free",
       "name": "Glyph Cluster",
+      "connection": {
+        "auth": {
+          "env": [
+            "CMD_API_KEY"
+          ]
+        },
+        "base_url": "https://api.commandcode.ai/provider/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [],
+        "description": "Free models retain prompts up to 30 days"
+      }
+    },
+    {
+      "model_id": "subquadratic/subq-savant-1.4",
+      "name": "SubQ Savant 1.4",
       "connection": {
         "auth": {
           "env": [
