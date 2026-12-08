@@ -8,6 +8,7 @@
     "reflection/beam:free": "reflection/beam-1.0-501b-a23b",
     "stealth/crouton-alpha": "stealth:crouton-alpha",
     "stealth/glyph-cluster:free": "stealth:glyph-cluster",
+    "stealth/tinsel-alpha:free": "stealth:tinsel-alpha",
     "subquadratic/subq-savant-1.4": "subquadratic/subq-savant-1.4"
   }
 }

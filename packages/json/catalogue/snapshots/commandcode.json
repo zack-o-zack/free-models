@@ -87,6 +87,32 @@
       }
     },
     {
+      "model_id": "stealth/tinsel-alpha:free",
+      "name": "Tinsel Alpha",
+      "connection": {
+        "auth": {
+          "env": [
+            "CMD_API_KEY"
+          ]
+        },
+        "base_url": "https://api.commandcode.ai/provider/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "No daily request limit (while the stealth preview lasts)"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [],
+        "description": "Free models retain prompts up to 30 days"
+      }
+    },
+    {
       "model_id": "subquadratic/subq-savant-1.4",
       "name": "SubQ Savant 1.4",
       "connection": {

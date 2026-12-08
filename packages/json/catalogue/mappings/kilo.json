@@ -4,6 +4,7 @@
     "baidu/ernie-5.5-flash-preview:free": "baidu/ernie-5.5-flash-preview",
     "cohere/north-mini-code:free": "cohere/north-mini-code",
     "dots-studio/dots-3-note-preview:free": "dots-studio/dots-3-note-preview",
+    "google/gemma-4-31b-it:free": "google/gemma-4-31b-it",
     "inclusionai/ling-3.0-flash-fin:free": "inclusionai/ling-3.0-flash-fin",
     "inclusionai/ling-3.0-flash-sante:free": "inclusionai/ling-3.0-flash-sante",
     "inclusionai/ling-3.0-flash-vl:free": "inclusionai/ling-3.0-flash-vl",
