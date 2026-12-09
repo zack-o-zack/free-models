@@ -54,6 +54,7 @@
     "nvidia/studiovoice": "nvidia/studiovoice",
     "nvidia/synthetic-video-detector": "nvidia/synthetic-video-detector",
     "openai/gpt-oss-20b": "openai/gpt-oss-20b",
+    "perplexity-ai/pplx-decider-v1-3": "perplexity-ai/pplx-decider-v1-3",
     "poolside/laguna-xs-2.1": "poolside/laguna-xs-2.1",
     "stepfun-ai/step-5-preview": "stepfun/step-5-preview",
     "thinkingmachines/inkling-2-small": "thinkingmachines/inkling-2-small",

@@ -1032,6 +1032,37 @@
       }
     },
     {
+      "model_id": "perplexity-ai/pplx-decider-v1-3",
+      "name": "Perplexity Decider v1.3",
+      "connection": {
+        "auth": {
+          "env": [
+            "NVIDIA_API_KEY"
+          ]
+        },
+        "base_url": "https://integrate.api.nvidia.com/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "40 req / min",
+          "10k req / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [
+          "US"
+        ],
+        "subprocessors": [
+          "nvidia"
+        ],
+        "description": "Trial interactions are retained and monitored on US servers"
+      }
+    },
+    {
       "model_id": "poolside/laguna-xs-2.1",
       "name": "laguna-xs-2.1",
       "connection": {

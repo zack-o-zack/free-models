@@ -865,6 +865,10 @@
       "name": "Muse Ember"
     },
     {
+      "id": "meta/muse-ember-1.1",
+      "name": "Meta: Muse Ember 1.1"
+    },
+    {
       "id": "meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B"
     },
@@ -1511,6 +1515,10 @@
     {
       "id": "particle-ai/particle-1",
       "name": "Particle AI: Particle-1"
+    },
+    {
+      "id": "perplexity-ai/pplx-decider-v1-3",
+      "name": "Perplexity Decider v1.3"
     },
     {
       "id": "perplexity/pplx-decider-flash-v1.2",
