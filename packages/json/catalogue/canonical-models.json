@@ -1885,6 +1885,10 @@
       "name": "Thinking Machines: Inkling"
     },
     {
+      "id": "thinkingmachines/inkling-2-mini",
+      "name": "Inkling 2 Mini"
+    },
+    {
       "id": "thinkingmachines/inkling-2-small",
       "name": "Thinking Machines: Inkling 2 Small"
     },

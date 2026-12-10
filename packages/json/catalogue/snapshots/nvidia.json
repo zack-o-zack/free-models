@@ -1125,6 +1125,37 @@
       }
     },
     {
+      "model_id": "thinkingmachines/inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "connection": {
+        "auth": {
+          "env": [
+            "NVIDIA_API_KEY"
+          ]
+        },
+        "base_url": "https://integrate.api.nvidia.com/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "40 req / min",
+          "10k req / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [
+          "US"
+        ],
+        "subprocessors": [
+          "nvidia"
+        ],
+        "description": "Trial interactions are retained and monitored on US servers"
+      }
+    },
+    {
       "model_id": "thinkingmachines/inkling-2-small",
       "name": "Inkling 2 Small",
       "connection": {
