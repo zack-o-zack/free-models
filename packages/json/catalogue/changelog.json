@@ -1,16 +1,55 @@
 {
-  "generatedAt": "2026-12-10T16:57:57.519Z",
+  "generatedAt": "2026-12-11T18:20:41.072Z",
   "windowDays": 30,
-  "since": "2026-11-10T16:57:57.519Z",
+  "since": "2026-11-11T18:20:41.072Z",
   "totalAdded": 79,
-  "totalRemoved": 381,
+  "totalRemoved": 380,
   "totalProvidersAdded": 0,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-kilo-remove-particle-ai/particle-1:free",
+      "id": "working-kilo-remove-google/gemma-4-31b-it:free",
+      "date": "2026-12-11",
+      "timestamp": "2026-12-11T18:20:41.072Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "removed",
+      "category": "model",
+      "modelId": "google/gemma-4-31b-it:free",
+      "modelName": "Google: Gemma 4 31B (free)",
+      "canonicalId": "google/gemma-4-31b-it",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-kilo-remove-liquid/lfm-3-1.7b:free",
+      "date": "2026-12-11",
+      "timestamp": "2026-12-11T18:20:41.072Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "removed",
+      "category": "model",
+      "modelId": "liquid/lfm-3-1.7b:free",
+      "modelName": "LiquidAI: LFM3-1.7B (free)",
+      "canonicalId": "liquid/lfm-3-1.7b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-opencode-add-flint-v1.1-free",
+      "date": "2026-12-11",
+      "timestamp": "2026-12-11T18:20:41.072Z",
+      "provider": "opencode",
+      "providerName": "OpenCode",
+      "type": "added",
+      "category": "model",
+      "modelId": "flint-v1.1-free",
+      "modelName": "Flint 1.1 Free",
+      "canonicalId": "recursive/flint-v1.1",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "a907b33-kilo-remove-particle-ai/particle-1:free",
       "date": "2026-12-10",
-      "timestamp": "2026-12-10T16:57:57.519Z",
+      "timestamp": "2026-12-10T16:58:15Z",
       "provider": "kilo",
       "providerName": "Kilo",
       "type": "removed",
@@ -18,12 +57,13 @@
       "modelId": "particle-ai/particle-1:free",
       "modelName": "Particle AI: Particle-1 (free)",
       "canonicalId": "particle-ai/particle-1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "a907b33",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-nvidia-add-thinkingmachines/inkling-2-mini",
+      "id": "a907b33-nvidia-add-thinkingmachines/inkling-2-mini",
       "date": "2026-12-10",
-      "timestamp": "2026-12-10T16:57:57.519Z",
+      "timestamp": "2026-12-10T16:58:15Z",
       "provider": "nvidia",
       "providerName": "NVIDIA",
       "type": "added",
@@ -31,12 +71,13 @@
       "modelId": "thinkingmachines/inkling-2-mini",
       "modelName": "Inkling 2 Mini",
       "canonicalId": "thinkingmachines/inkling-2-mini",
-      "commitMessage": "Working directory changes"
+      "commitHash": "a907b33",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-opencode-remove-flint-40b-free",
+      "id": "a907b33-opencode-remove-flint-40b-free",
       "date": "2026-12-10",
-      "timestamp": "2026-12-10T16:57:57.519Z",
+      "timestamp": "2026-12-10T16:58:15Z",
       "provider": "opencode",
       "providerName": "OpenCode",
       "type": "removed",
@@ -44,7 +85,8 @@
       "modelId": "flint-40b-free",
       "modelName": "Flint 40B Free",
       "canonicalId": "recursive/flint-v1.0",
-      "commitMessage": "Working directory changes"
+      "commitHash": "a907b33",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "576a5e5-kilo-add-meta/muse-ember-1.1:free",
@@ -6386,62 +6428,6 @@
       "modelName": "Inkling 2 Small",
       "canonicalId": "thinkingmachines/inkling-2-small",
       "commitHash": "db22653",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "0dccc52-openrouter-remove-xingchen-agi/xing4.0-29b-a4b:free",
-      "date": "2026-11-11",
-      "timestamp": "2026-11-11T09:33:26Z",
-      "provider": "openrouter",
-      "providerName": "OpenRouter",
-      "type": "removed",
-      "category": "model",
-      "modelId": "xingchen-agi/xing4.0-29b-a4b:free",
-      "modelName": "XingChen: Xing4.0 29B A4B (free)",
-      "canonicalId": "xingchen-agi/xing4.0-29b-a4b",
-      "commitHash": "0dccc52",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "0dccc52-vercel-add-alibaba/qwen3.6-35b-a3b",
-      "date": "2026-11-11",
-      "timestamp": "2026-11-11T09:33:26Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "alibaba/qwen3.6-35b-a3b",
-      "modelName": "Qwen 3.6 35B A3B",
-      "canonicalId": "qwen/qwen3.6-35b-a3b",
-      "commitHash": "0dccc52",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "0dccc52-vercel-remove-bytedance/seed-1.6",
-      "date": "2026-11-11",
-      "timestamp": "2026-11-11T09:33:26Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "bytedance/seed-1.6",
-      "modelName": "Seed 1.6",
-      "canonicalId": "bytedance-seed/seed-1.6",
-      "commitHash": "0dccc52",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "0dccc52-vercel-remove-bytedance/seed-1.8",
-      "date": "2026-11-11",
-      "timestamp": "2026-11-11T09:33:26Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "bytedance/seed-1.8",
-      "modelName": "Bytedance Seed 1.8",
-      "canonicalId": "bytedance/seed-1.8",
-      "commitHash": "0dccc52",
       "commitMessage": "chore: update free model catalogue"
     }
   ]
