@@ -6,15 +6,21 @@
     },
     "bazaarlink": {
       "card_required": false,
-      "sources": [{ "url": "https://bazaarlink.ai/en/faq", "checked": "2026-12-13" }]
+      "commercial_use": "allowed",
+      "sources": [
+        { "url": "https://bazaarlink.ai/en/faq", "checked": "2026-12-13" },
+        { "url": "https://bazaarlink.ai/en/terms", "checked": "2026-12-13" }
+      ]
     },
     "cloudflare": {
       "card_required": false,
+      "commercial_use": "allowed",
       "sources": [
         {
           "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
           "checked": "2026-12-13"
-        }
+        },
+        { "url": "https://www.cloudflare.com/terms/", "checked": "2026-12-13" }
       ]
     },
     "cohere": {
@@ -48,6 +54,10 @@
         { "url": "https://github.com/chigwell/llm7.io/blob/main/TERMS.md", "checked": "2026-12-13" }
       ]
     },
+    "nous": {
+      "commercial_use": "allowed",
+      "sources": [{ "url": "https://portal.nousresearch.com/terms", "checked": "2026-12-13" }]
+    },
     "nvidia": {
       "commercial_use": "non_commercial",
       "sources": [
@@ -59,7 +69,15 @@
     },
     "requesty": {
       "card_required": false,
-      "sources": [{ "url": "https://docs.requesty.ai/quickstart", "checked": "2026-12-13" }]
+      "commercial_use": "allowed",
+      "sources": [
+        { "url": "https://docs.requesty.ai/quickstart", "checked": "2026-12-13" },
+        { "url": "https://www.requesty.ai/terms", "checked": "2026-12-13" }
+      ]
+    },
+    "routeway": {
+      "commercial_use": "allowed",
+      "sources": [{ "url": "https://routeway.ai/terms", "checked": "2026-12-13" }]
     },
     "vercel": {
       "card_required": true,
