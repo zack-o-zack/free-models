@@ -3,6 +3,11 @@
 > **Make more. Spend less.**  
 > Free AI models for whatever you’re building.
 
+<p>
+  <a href="https://www.producthunt.com/products/free-models?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-free-models"><img alt="Free Models - Find 400+ free AI models | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1291927&amp;theme=dark&amp;t=1797149942314" /></a>
+  <a href="https://techbasedirectory.com/product/free-models?utm_source=featured_embed"><img alt="Free Models | Techbasedirectory.com" width="200" height="60" src="https://techbasedirectory.com/api/featured-embed" /></a>
+</p>
+
 Free Models is a catalogue and web explorer for free AI models, API providers, rate limits, and capabilities.
 
 ## Overview

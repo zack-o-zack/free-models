@@ -22,6 +22,7 @@ export function SiteFooter() {
               Free AI models, providers, and benchmarks in one place. Find the right fit for your
               next idea.
             </p>
+            <FeaturedBadges />
           </div>
 
           <nav aria-label="Footer navigation" className="grid content-start gap-2">
@@ -83,3 +84,61 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+const productHuntBadge = (theme: "light" | "dark") =>
+  `https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1291927&theme=${theme}&t=1797149942314`;
+
+const badgeLinkClassName =
+  "inline-flex rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background";
+
+// Remote badge images, nothing for next/image to optimise.
+/* eslint-disable @next/next/no-img-element */
+function FeaturedBadges() {
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href="https://www.producthunt.com/products/free-models?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-free-models"
+        target="_blank"
+        rel="noopener"
+        className={badgeLinkClassName}
+      >
+        {/* biome-ignore lint/performance/noImgElement: remote badge, nothing to optimise */}
+        <img
+          src={productHuntBadge("light")}
+          alt="Free Models - Find 400+ free AI models | Product Hunt"
+          width={250}
+          height={54}
+          loading="lazy"
+          className="dark:hidden"
+        />
+        {/* biome-ignore lint/performance/noImgElement: remote badge, nothing to optimise */}
+        <img
+          src={productHuntBadge("dark")}
+          alt="Free Models - Find 400+ free AI models | Product Hunt"
+          width={250}
+          height={54}
+          loading="lazy"
+          className="hidden dark:block"
+        />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+      <a
+        href="https://techbasedirectory.com/product/free-models?utm_source=featured_embed"
+        target="_blank"
+        rel="noopener"
+        className={badgeLinkClassName}
+      >
+        {/* biome-ignore lint/performance/noImgElement: remote badge, nothing to optimise */}
+        <img
+          src="https://techbasedirectory.com/api/featured-embed"
+          alt="Free Models | Techbasedirectory.com"
+          width={200}
+          height={60}
+          loading="lazy"
+        />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  );
+}
+/* eslint-enable @next/next/no-img-element */
