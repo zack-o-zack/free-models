@@ -7,6 +7,11 @@
     "apps/*",
     "packages/*"
   ],
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "tar": "8.1.8",
+    "ws": "8.23.2"
+  },
   "scripts": {
     "catalogue": "bun run --filter json catalogue",
     "catalogue:discover": "bun run --filter json catalogue:discover",
