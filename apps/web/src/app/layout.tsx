@@ -3,8 +3,12 @@ import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { adsenseClient, adsenseScriptUrl } from "@/lib/adsense";
 import { siteConfig } from "@/lib/config";
 import { homeTitle, isIndexable, siteUrl } from "@/lib/seo";
+
+// Ads load only on indexable production builds, never on previews or localhost.
+const adClient = isIndexable ? adsenseClient() : undefined;
 
 import "./globals.css";
 
@@ -41,6 +45,7 @@ export const metadata: Metadata = {
   verification: {
     google: siteConfig.googleSiteVerification,
   },
+  ...(adClient && { other: { "google-adsense-account": adClient } }),
 };
 
 export default function RootLayout({
@@ -55,6 +60,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
+        {adClient && (
+          // A plain async script: React hoists it into <head>. next/script adds a
+          // data-nscript attribute that AdSense warns about.
+          <script async src={adsenseScriptUrl(adClient)} crossOrigin="anonymous" />
+        )}
         <div id="site-top" aria-hidden="true" className="h-0 shrink-0" />
         <a
           href="#top"
