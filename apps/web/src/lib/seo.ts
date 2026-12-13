@@ -22,8 +22,12 @@ import {
   type BreadcrumbItem,
   contentSnippet,
   homeDescription,
+  isStealthModel,
   modelBreadcrumbs,
   modelDescription,
+  stealthBreadcrumbs,
+  stealthDescription,
+  stealthTitle,
 } from "@/lib/page-content";
 
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
@@ -48,7 +52,7 @@ export function isPreviewBuild(env: Record<string, string | undefined> = process
   return environment === "preview";
 }
 export const isIndexable = Boolean(configuredUrl) && !isPreviewBuild();
-export { homeDescription, homeTitle, modelDescription };
+export { homeDescription, homeTitle, modelDescription, stealthDescription, stealthTitle };
 
 export function absoluteUrl(path: string): string {
   if (path === "/") return siteUrl;
@@ -109,6 +113,28 @@ export function websiteJsonLd(description = siteConfig.description) {
   };
 }
 
+function collectionItemList(
+  models: ModelSummary[],
+  {
+    offset = 0,
+    total = models.length,
+    limit,
+  }: { offset?: number; total?: number; limit?: number } = {},
+) {
+  const ordered = sortCatalogue(models);
+  const items = limit === undefined ? ordered : ordered.slice(0, limit);
+  return {
+    "@type": "ItemList",
+    numberOfItems: total,
+    itemListElement: items.map((model, index) => ({
+      "@type": "ListItem",
+      position: offset + index + 1,
+      name: modelDisplayName(model),
+      url: absoluteUrl(modelHref(model.id)),
+    })),
+  };
+}
+
 export function catalogueJsonLd(
   models: ModelSummary[],
   {
@@ -143,16 +169,10 @@ export function catalogueJsonLd(
           },
         }
       : {}),
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: total,
-      itemListElement: sortCatalogue(models).map((model, index) => ({
-        "@type": "ListItem",
-        position: (page - 1) * CATALOGUE_PAGE_SIZE + index + 1,
-        name: modelDisplayName(model),
-        url: absoluteUrl(modelHref(model.id)),
-      })),
-    },
+    mainEntity: collectionItemList(models, {
+      offset: (page - 1) * CATALOGUE_PAGE_SIZE,
+      total,
+    }),
   };
 }
 
@@ -202,18 +222,7 @@ export function entityJsonLd(entity: CatalogueEntity, kind: EntityKind) {
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbItems(entityBreadcrumbs(entity, kind)),
     },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: entity.models.length,
-      itemListElement: sortCatalogue(entity.models)
-        .slice(0, CATALOGUE_PAGE_SIZE)
-        .map((model, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: modelDisplayName(model),
-          url: absoluteUrl(modelHref(model.id)),
-        })),
-    },
+    mainEntity: collectionItemList(entity.models, { limit: CATALOGUE_PAGE_SIZE }),
   };
 }
 
@@ -261,6 +270,26 @@ export function legalPageJsonLd(name: string, path: string, description: string)
         ],
       },
     ],
+  };
+}
+
+export function stealthJsonLd(models: ModelSummary[], description = stealthDescription(models)) {
+  const stealthModels = models.filter(isStealthModel);
+  const url = absoluteUrl("/stealth");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#catalogue`,
+    name: stealthTitle,
+    description: contentSnippet(description),
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbItems(stealthBreadcrumbs),
+    },
+    mainEntity: collectionItemList(stealthModels, { limit: CATALOGUE_PAGE_SIZE }),
   };
 }
 

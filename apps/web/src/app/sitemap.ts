@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { models } = await getModels();
   return [
     { url: absoluteUrl("/") },
+    { url: absoluteUrl("/stealth") },
     { url: absoluteUrl("/compare") },
     { url: absoluteUrl("/changelog") },
     { url: absoluteUrl("/terms") },

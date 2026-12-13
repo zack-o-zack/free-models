@@ -52,6 +52,30 @@ export function modelDescription(
   return `${prefix}${contentSnippet(model.description, Math.max(40, 160 - prefix.length))}`;
 }
 
+export function isStealthModel(model: Pick<ModelSummary, "id" | "isStealth">): boolean {
+  return model.isStealth || model.id.startsWith("stealth:");
+}
+
+export const stealthTitle = "Stealth AI Models";
+
+export const stealthBreadcrumbs: BreadcrumbItem[] = [
+  { name: "Home", href: "/" },
+  { name: "Stealth Models", href: "/stealth" },
+];
+
+export function stealthDescription(models: readonly Pick<ModelSummary, "providers">[]): string {
+  const modelCount = models.length;
+  const providerCount = new Set(models.flatMap((model) => model.providers)).size;
+  if (modelCount === 0) {
+    return "Explore undisclosed stealth AI models and zero-cost LLM APIs across verified providers.";
+  }
+  return `Explore ${modelCount} undisclosed stealth AI ${
+    modelCount === 1 ? "model" : "models"
+  } with free API access across ${providerCount} ${
+    providerCount === 1 ? "provider" : "providers"
+  }.`;
+}
+
 export const notFoundContent = {
   title: "Page not found",
   description: "This page may have moved, or the model may no longer be in the free catalogue.",

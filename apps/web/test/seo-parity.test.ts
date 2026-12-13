@@ -3,8 +3,14 @@ import { assertContentParity, readPage } from "../scripts/seo-parity";
 import { entityBreadcrumbs } from "../src/lib/catalogue-entities";
 import { siteConfig, socialImageAlt } from "../src/lib/config";
 import type { ModelSummary } from "../src/lib/model-types";
-import { modelBreadcrumbs, modelDescription } from "../src/lib/page-content";
-import { catalogueJsonLd, entityJsonLd, modelJsonLd, serializeJsonLd } from "../src/lib/seo";
+import { modelBreadcrumbs, modelDescription, stealthTitle } from "../src/lib/page-content";
+import {
+  catalogueJsonLd,
+  entityJsonLd,
+  modelJsonLd,
+  serializeJsonLd,
+  stealthJsonLd,
+} from "../src/lib/seo";
 
 const model = (id: string, created: number | null): ModelSummary =>
   ({
@@ -77,6 +83,36 @@ function modelFixture() {
     </nav><section data-page-provider-count="1"><h1>maker/seo</h1><p data-page-description>A translation model.</p></section></main></body></html>`;
 }
 
+function stealthFixture() {
+  const escapeHtml = Bun.escapeHTML;
+  const stealthModels = [
+    { ...model("stealth:old", 10), name: "Stealth: Old Model", providers: ["opencode"] },
+    { ...model("stealth:new", 20), name: "New Model", providers: ["kilo", "opencode"] },
+    { ...model("maker/visible", 30), providers: ["kilo"] },
+  ];
+  const stealthSchema = stealthJsonLd(stealthModels);
+  const title = `${stealthTitle} | ${siteConfig.name}`;
+  return `<html lang="en"><head><title>${title}</title>
+    <link rel="canonical" href="${stealthSchema.url}">
+    <meta name="description" content="${escapeHtml(stealthSchema.description)}">
+    ${["og", "twitter"]
+      .map(
+        (prefix) => `
+      <meta property="${prefix}:title" content="${escapeHtml(title)}">
+      <meta property="${prefix}:description" content="${escapeHtml(stealthSchema.description)}">
+      <meta property="${prefix}:image:alt" content="${escapeHtml(socialImageAlt)}">`,
+      )
+      .join("")}
+    <script type="application/ld+json">${serializeJsonLd(stealthSchema)}</script></head>
+    <body><main><nav aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-current="page">Stealth Models</span>
+    </nav><h1>${stealthTitle}</h1><p data-page-description>${stealthSchema.description}</p>
+    <section id="models" data-catalogue-total="2">
+      <a href="/models/stealth/new">New Model</a>
+      <a href="/models/stealth/old">Old Model</a>
+    </section></main></body></html>`;
+}
+
 describe("Rendered SEO parity", () => {
   test("accepts matching content and ignores hero links outside the catalogue", async () => {
     await verify(fixture());
@@ -84,6 +120,10 @@ describe("Rendered SEO parity", () => {
 
   test("accepts model API title suffixes and provider-aware descriptions", async () => {
     await verifyModel(modelFixture());
+  });
+
+  test("accepts stealth collection page parity with display names and breadcrumbs", async () => {
+    assertContentParity(await readPage(stealthFixture()), "stealth.html");
   });
 
   test("rejects a metadata-only benchmark promise", async () => {
@@ -175,5 +215,18 @@ describe("Shared content rules", () => {
       "maker/unknown",
     ]);
     expect(models).toEqual(original);
+  });
+
+  test("stealthJsonLd includes only stealth models in newest-first order with stripped prefix", () => {
+    const stealthSchema = stealthJsonLd([
+      { ...model("maker/public", 50), providers: ["kilo"] },
+      { ...model("stealth:old", 10), name: "Stealth: Old Model", providers: ["opencode"] },
+      { ...model("stealth:new", 20), name: "New Model", providers: ["kilo"] },
+    ]);
+    expect(stealthSchema.mainEntity.numberOfItems).toBe(2);
+    expect(stealthSchema.mainEntity.itemListElement.map((item) => item.name)).toEqual([
+      "New Model",
+      "Old Model",
+    ]);
   });
 });

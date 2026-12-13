@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { modelHref, modelIdFromRouteSegments, modelRouteSegments } from "../src/lib/model-path";
+import { isStealthModel, stealthDescription } from "../src/lib/page-content";
 import { homeDescription, isPreviewBuild, modelDescription, serializeJsonLd } from "../src/lib/seo";
 
 describe("SEO catalogue boundaries", () => {
@@ -69,6 +70,32 @@ describe("SEO catalogue boundaries", () => {
     expect(homeDescription([])).toBe(
       "Compare free AI models and zero-cost LLM APIs across verified providers.",
     );
+  });
+
+  test("identifies stealth models and formats stealth descriptions within 160 chars", () => {
+    expect(isStealthModel({ id: "stealth:alpha", isStealth: false })).toBe(true);
+    expect(isStealthModel({ id: "custom/model", isStealth: true })).toBe(true);
+    expect(isStealthModel({ id: "google/gemini-2.5-pro", isStealth: false })).toBe(false);
+
+    const multi = stealthDescription([
+      { providers: ["opencode", "kilo"] },
+      { providers: ["kilo", "commandcode"] },
+    ]);
+    expect(multi).toBe(
+      "Explore 2 undisclosed stealth AI models with free API access across 3 providers.",
+    );
+    expect(multi.length).toBeLessThanOrEqual(160);
+
+    const single = stealthDescription([{ providers: ["opencode"] }]);
+    expect(single).toBe(
+      "Explore 1 undisclosed stealth AI model with free API access across 1 provider.",
+    );
+
+    const empty = stealthDescription([]);
+    expect(empty).toBe(
+      "Explore undisclosed stealth AI models and zero-cost LLM APIs across verified providers.",
+    );
+    expect(empty.length).toBeLessThanOrEqual(160);
   });
 
   test("long names and descriptions remain bounded and preserve displayed wording", () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, ArrowRight, Menu } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, EyeOff, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandImage } from "@/components/brand-image";
@@ -54,6 +54,7 @@ export function CatalogueNavigation() {
   const isModelsActive =
     pathname.startsWith("/providers") ||
     pathname.startsWith("/publishers") ||
+    pathname.startsWith("/stealth") ||
     pathname.startsWith("/compare") ||
     pathname.startsWith("/models");
 
@@ -98,6 +99,15 @@ export function CatalogueNavigation() {
                     >
                       <span>Publishers</span>
                       <StackedBrandIcons icons={publisherIcons} />
+                    </NavigationMenuLink>
+                  </li>
+                  <li>
+                    <NavigationMenuLink
+                      render={<Link href="/stealth" />}
+                      className="flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium hover:bg-muted"
+                    >
+                      <span>Stealth Models</span>
+                      <EyeOff aria-hidden="true" className="size-3.5 text-muted-foreground" />
                     </NavigationMenuLink>
                   </li>
                   <li>
@@ -157,6 +167,13 @@ export function CatalogueNavigation() {
             >
               <span>Publishers</span>
               <StackedBrandIcons icons={publisherIcons} />
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              render={<Link href="/stealth" />}
+              className="flex items-center justify-between px-3 py-2 text-sm font-medium cursor-pointer"
+            >
+              <span>Stealth Models</span>
+              <EyeOff aria-hidden="true" className="size-3.5 text-muted-foreground" />
             </DropdownMenuItem>
             <DropdownMenuItem
               render={<Link href="/compare" />}
