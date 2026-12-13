@@ -55,13 +55,6 @@ function formatHostname(url: string | null | undefined): string | null {
   }
 }
 
-const compactResourceLabels: Record<string, string> = {
-  Documentation: "Docs",
-  "Model catalogue": "Models",
-  "Pricing & free access": "Pricing",
-  "Rate limits": "Limits",
-};
-
 export function CatalogueEntityPage({
   entity,
   kind,
@@ -118,7 +111,6 @@ export function CatalogueEntityPage({
   const providerCountries = isProvider
     ? [...new Set(entity.models.flatMap((model) => getModelCountries(model, [entity.slug])))].sort()
     : [];
-  const reasoning = entity.models.filter((model) => model.supportsReasoning).length;
   const tools = entity.models.filter((model) => model.supportsTools).length;
 
   return (
@@ -172,38 +164,17 @@ export function CatalogueEntityPage({
                   Explore {entity.models.length} {entity.models.length === 1 ? "model" : "models"}{" "}
                   <ArrowDown aria-hidden="true" />
                 </Button>
-                {highlight && (
-                  <div className="flex w-fit min-w-[17rem] max-w-sm flex-wrap items-baseline gap-x-4 gap-y-2 rounded-2xl bg-card px-6 py-4">
-                    <span className="text-sm text-muted-foreground">{highlight.label}</span>
-                    <span className="text-lg font-semibold">
-                      {highlight.unit === "tokens"
-                        ? `${formatContext(highlight.value)} tokens`
-                        : highlight.unit === "models"
-                          ? `${highlight.value} ${highlight.value === 1 ? "model" : "models"}`
-                          : formatBenchmarkScore(highlight.value)}
-                    </span>
-                  </div>
+                {isProvider && websiteUrl && (
+                  <Button
+                    className="h-15 shrink-0 gap-4 px-6"
+                    variant="outline"
+                    render={<a href={websiteUrl} rel="noreferrer" target="_blank" />}
+                    nativeButton={false}
+                  >
+                    Get API key <ArrowUpRight aria-hidden="true" />
+                  </Button>
                 )}
               </div>
-              {docs.length > 0 && (
-                <nav
-                  aria-label={`${entity.name} resources`}
-                  className="mt-8 flex min-w-0 w-full max-w-[36rem] flex-wrap gap-x-5 gap-y-1"
-                >
-                  {docs.map((doc) => (
-                    <a
-                      key={doc.url}
-                      href={doc.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-10 items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                    >
-                      {compactResourceLabels[doc.label] ?? doc.label}{" "}
-                      <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </a>
-                  ))}
-                </nav>
-              )}
             </div>
             <aside
               aria-label={`${entity.name} overview`}
@@ -214,7 +185,19 @@ export function CatalogueEntityPage({
                   {[
                     { label: "Free models", value: entity.models.length },
                     { label: isProvider ? "Publishers" : "API providers", value: related.length },
-                    { label: "With reasoning", value: reasoning },
+                    ...(highlight
+                      ? [
+                          {
+                            label: highlight.label,
+                            value:
+                              highlight.unit === "tokens"
+                                ? formatContext(highlight.value)
+                                : highlight.unit === "models"
+                                  ? highlight.value
+                                  : formatBenchmarkScore(highlight.value),
+                          },
+                        ]
+                      : []),
                     { label: "With tool calling", value: tools },
                   ].map((stat) => (
                     <div key={stat.label} className="flex flex-col-reverse gap-2">
@@ -230,7 +213,7 @@ export function CatalogueEntityPage({
                   className="mt-8 border-t border-border/70"
                   countries={providerCountries}
                   website={
-                    websiteUrl && websiteHostname
+                    !isProvider && websiteUrl && websiteHostname
                       ? { url: websiteUrl, hostname: websiteHostname }
                       : null
                   }
