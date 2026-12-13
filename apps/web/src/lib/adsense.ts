@@ -1,3 +1,5 @@
+import { isIndexable } from "./seo";
+
 const CLIENT_PATTERN = /^ca-pub-\d+$/;
 
 // Google's certification authority ID for AdSense, used in every ads.txt record.
@@ -18,6 +20,9 @@ export function adsenseClient(
   }
   return client;
 }
+
+/** The client ID to load ads with: set only on indexable production builds. */
+export const activeAdsenseClient = isIndexable ? adsenseClient() : undefined;
 
 export function adsenseScriptUrl(client: string): string {
   return `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
