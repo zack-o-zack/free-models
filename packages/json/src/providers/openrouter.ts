@@ -22,9 +22,10 @@ export const OPENROUTER_MODELS_URL = `${OPENROUTER_API_BASE_URL}/models?output_m
 export const OPENROUTER_LIMITS_URL = "https://openrouter.ai/docs/api/reference/limits";
 
 const OPENROUTER_FREE_SUFFIX = ":free";
-// The openrouter/ namespace holds routing endpoints (auto, fusion, free, ...) that stand in
-// front of other providers' models, not concrete free models of their own.
+// The openrouter/ namespace and ~ rolling aliases hold routing endpoints (auto, fusion, free,
+// *-latest) that stand in front of other providers' models, not concrete free models of their own.
 const OPENROUTER_ROUTER_PREFIX = "openrouter/";
+const OPENROUTER_ALIAS_PREFIX = "~";
 
 interface HttpResponse {
   readonly ok: boolean;
@@ -73,6 +74,7 @@ export class OpenRouterProvider implements ModelProvider, CanonicalMetadataProvi
       const modelId = model.id as string;
       if (
         modelId.startsWith(OPENROUTER_ROUTER_PREFIX) ||
+        modelId.startsWith(OPENROUTER_ALIAS_PREFIX) ||
         (!modelId.endsWith(OPENROUTER_FREE_SUFFIX) && !isZeroPricedStealthModel(model))
       ) {
         continue;

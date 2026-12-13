@@ -75,6 +75,7 @@ describe("OpenRouter discovery", () => {
       { id: "stealth/unknown" },
       { id: "stealth/empty-prices", pricing: { prompt: "", completion: "" } },
       { id: "openrouter/free", pricing: { prompt: "0", completion: "0" } },
+      { id: "~recursive/flint-latest:free", pricing: { prompt: "0", completion: "0" } },
     ];
     const provider = new OpenRouterProvider({
       fetch: async (url) =>
