@@ -218,6 +218,31 @@ export const providerCompliance: Record<string, ProviderCompliance> = {
     description: "Responses may be cached up to 5 minutes",
     conditional: true,
   },
+  sambanova: {
+    zdr: false,
+    noTraining: true,
+    dataRetention: true,
+    countries: [],
+    subprocessors: ["sambanova"],
+    description: "Prompts kept up to 30 days for abuse monitoring; not used for training",
+  },
+  siliconflow: {
+    zdr: false,
+    noTraining: true,
+    dataRetention: true,
+    countries: ["CN"],
+    subprocessors: ["siliconflow"],
+    description:
+      "Not stored long term, but prompts pass automated safety review; not used for training",
+  },
+  ovhcloud: {
+    zdr: true,
+    noTraining: true,
+    dataRetention: false,
+    countries: ["FR", "EU"],
+    subprocessors: ["ovhcloud"],
+    description: "Zero data retention and no model training with French EU hosting",
+  },
 };
 
 /**

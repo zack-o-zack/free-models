@@ -16,9 +16,12 @@ import { NvidiaProvider } from "./nvidia.ts";
 import { OnomeoProvider } from "./onomeo.ts";
 import { OpenCodeProvider } from "./opencode.ts";
 import { OpenRouterProvider } from "./openrouter.ts";
+import { OvhcloudProvider } from "./ovhcloud.ts";
 import { defineProviderRegistry } from "./provider.ts";
 import { RequestyProvider } from "./requesty.ts";
 import { RoutewayProvider } from "./routeway.ts";
+import { SambaNovaProvider } from "./sambanova.ts";
+import { SiliconFlowProvider } from "./siliconflow.ts";
 import { TokenRouterProvider } from "./tokenrouter.ts";
 import { VercelProvider } from "./vercel.ts";
 import { ZaiProvider } from "./zai.ts";
@@ -47,6 +50,9 @@ export const providerRegistry = defineProviderRegistry(
   new NousProvider(),
   new OnomeoProvider(),
   new CommandCodeProvider(),
+  new SambaNovaProvider(),
+  new SiliconFlowProvider(),
+  new OvhcloudProvider(),
 );
 
 export const metadataProvider = withMetadataFallback(

@@ -49,12 +49,20 @@
       "name": "BAAI: bge-large-en-v1.5"
     },
     {
+      "id": "baai/bge-large-zh-v1.5",
+      "name": "bge-large-zh-v1.5"
+    },
+    {
       "id": "baai/bge-m3",
       "name": "BAAI: bge-m3"
     },
     {
       "id": "baai/bge-reranker-base",
       "name": "BAAI: bge-reranker-base"
+    },
+    {
+      "id": "baai/bge-reranker-v2-m3",
+      "name": "bge-reranker-v2-m3"
     },
     {
       "id": "baai/bge-small-en-v1.5",
@@ -373,8 +381,16 @@
       "name": "DeepSeek Flash"
     },
     {
+      "id": "deepseek/deepseek-ocr",
+      "name": "DeepSeek-OCR"
+    },
+    {
       "id": "deepseek/deepseek-r1",
       "name": "DeepSeek R1 0528"
+    },
+    {
+      "id": "deepseek/deepseek-r1-0528-qwen3-8b",
+      "name": "DeepSeek-R1-0528-Qwen3-8B"
     },
     {
       "id": "deepseek/deepseek-r1-distill-llama-70b",
@@ -749,6 +765,10 @@
       "name": "rfd4-proteina"
     },
     {
+      "id": "kwai-kolors/kolors",
+      "name": "Kolors"
+    },
+    {
       "id": "leonardo/lucid-origin",
       "name": "Leonardo: Lucid Origin"
     },
@@ -931,6 +951,10 @@
     {
       "id": "microsoft/resnet-50",
       "name": "Microsoft: ResNet 50"
+    },
+    {
+      "id": "minimax/minimax-h3",
+      "name": "MiniMax-H3"
     },
     {
       "id": "minimax/minimax-m2",
@@ -1497,8 +1521,16 @@
       "name": "OpenAI: Whisper Large V3 Turbo"
     },
     {
+      "id": "openmoss-team/moss-image",
+      "name": "MOSS-Image"
+    },
+    {
       "id": "ornith/ornith-1.5-122b",
       "name": "Ornith: Ornith 1.5 122B"
+    },
+    {
+      "id": "paddlepaddle/paddleocr-vl-1.5",
+      "name": "PaddleOCR-VL-1.5"
     },
     {
       "id": "paperinstruments/ultramarine-1-flash",
@@ -1597,6 +1629,10 @@
       "name": "Qwen: Qwen Flash Character"
     },
     {
+      "id": "qwen/qwen2.5-7b-instruct",
+      "name": "Qwen2.5-7B-Instruct"
+    },
+    {
       "id": "qwen/qwen3-14b",
       "name": "Qwen3-14B"
     },
@@ -1611,6 +1647,14 @@
     {
       "id": "qwen/qwen3-32b",
       "name": "Qwen: Qwen3 32B"
+    },
+    {
+      "id": "qwen/qwen3-8b",
+      "name": "Qwen3-8B"
+    },
+    {
+      "id": "qwen/qwen3-asr-1.7b",
+      "name": "Qwen3-ASR-1.7B"
     },
     {
       "id": "qwen/qwen3-coder",
@@ -1661,6 +1705,10 @@
       "name": "Qwen: Qwen3.5 397B A17B"
     },
     {
+      "id": "qwen/qwen3.5-4b",
+      "name": "Qwen3.5-4B"
+    },
+    {
       "id": "qwen/qwen3.5-flash",
       "name": "Qwen 3.5 Flash"
     },
@@ -1695,6 +1743,14 @@
     {
       "id": "qwen/qwen3.8-omni-flash",
       "name": "Qwen 3.8 Omni Flash"
+    },
+    {
+      "id": "qwen/qwen3guard-gen-0.6b",
+      "name": "Qwen3Guard-Gen-0.6B"
+    },
+    {
+      "id": "qwen/qwen3guard-gen-8b",
+      "name": "Qwen3Guard-Gen-8B"
     },
     {
       "id": "qwen/qwen4-max",
@@ -1849,6 +1905,10 @@
       "name": "Tako Search"
     },
     {
+      "id": "tencent/hunyuan-mt-7b",
+      "name": "Hunyuan-MT-7B"
+    },
+    {
       "id": "tencent/hy-mt2-1.8b",
       "name": "Tencent: Hy-MT2-1.8B"
     },
@@ -1895,6 +1955,14 @@
     {
       "id": "thinkingmachines/inkling-small",
       "name": "Thinking Machines: Inkling Small"
+    },
+    {
+      "id": "thudm/glm-4-9b-0414",
+      "name": "GLM-4-9B-0414"
+    },
+    {
+      "id": "thudm/glm-z1-9b-0414",
+      "name": "GLM-Z1-9B-0414"
     },
     {
       "id": "typesafe/jev-1.13",
@@ -2009,8 +2077,32 @@
       "name": "Xiaomi: MiMo-V2.6-Flash"
     },
     {
+      "id": "xingchen-agi/xing-audio4.0-asr-preview",
+      "name": "Xing-Audio4.0-ASR-Preview"
+    },
+    {
       "id": "xingchen-agi/xing4.0-29b-a4b",
       "name": "XingChen: Xing4.0 29B A4B"
+    },
+    {
+      "id": "xingchen-agi/xing4.1-preview",
+      "name": "Xing4.1-Preview"
+    },
+    {
+      "id": "xingchen-agi/xingchenasr-diarize-v3.0",
+      "name": "XingChenASR-Diarize-V3.0"
+    },
+    {
+      "id": "xingchen-agi/xingchenasr-v3.2",
+      "name": "XingChenASR V3.2"
+    },
+    {
+      "id": "xingchen-agi/xingchenasr-v3.2-ultra",
+      "name": "XingChenASR V3.2-Ultra"
+    },
+    {
+      "id": "xingchen-agi/xingchengsr-v1.0",
+      "name": "XingChenGSR V1.0"
     },
     {
       "id": "z-ai/glm-4.5",

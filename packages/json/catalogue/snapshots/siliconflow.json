@@ -1,0 +1,756 @@
+{
+  "provider": "siliconflow",
+  "name": "SiliconFlow",
+  "doc": {
+    "models": "https://siliconflow.cn/models",
+    "overview": "https://docs.siliconflow.cn/cn/userguide/introduction",
+    "pricing": "https://siliconflow.cn/pricing"
+  },
+  "offers": [
+    {
+      "model_id": "BAAI/bge-large-en-v1.5",
+      "name": "bge-large-en-v1.5",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "2k req / min",
+          "500k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "BAAI/bge-large-zh-v1.5",
+      "name": "bge-large-zh-v1.5",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "2k req / min",
+          "500k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "BAAI/bge-m3",
+      "name": "bge-m3",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "2k req / min",
+          "500k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2-m3",
+      "name": "bge-reranker-v2-m3",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "endpoint": "/rerank",
+        "protocol": "siliconflow"
+      },
+      "limits": {
+        "terms": [
+          "2k req / min",
+          "500k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "Kwai-Kolors/Kolors",
+      "name": "Kolors",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "2 img / min",
+          "400 img / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "MiniMaxAI/MiniMax-H3",
+      "name": "MiniMax-H3",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "endpoint": "/video/submit",
+        "protocol": "siliconflow"
+      },
+      "limits": {
+        "terms": [
+          "5 req / min",
+          "200 req / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "OpenMOSS-Team/MOSS-Image",
+      "name": "MOSS-Image",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "Rate limits vary by model and account; check the SiliconFlow console"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.5",
+      "name": "PaddleOCR-VL-1.5",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "80k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "name": "Qwen2.5-7B-Instruct (Free)",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "name": "Qwen3-8B",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-ASR-1.7B",
+      "name": "Qwen3-ASR-1.7B",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "name": "Qwen3.5-4B",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "80k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "THUDM/GLM-4-9B-0414",
+      "name": "GLM-4-9B-0414",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "THUDM/GLM-Z1-9B-0414",
+      "name": "GLM-Z1-9B-0414",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "XingChenAGI/Xing-Audio4.0-ASR-Preview",
+      "name": "Xing-Audio4.0-ASR-Preview",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "XingChenAGI/Xing4.1-Preview",
+      "name": "Xing4.1-Preview",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "500 req / min",
+          "2m tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "XingChenAGI/XingChenASR-Diarize-V3.0",
+      "name": "XingChenASR-Diarize-V3.0",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "XingChenAGI/XingChenASR-V3.2",
+      "name": "XingChenASR V3.2",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "XingChenAGI/XingChenASR-V3.2-Ultra",
+      "name": "XingChenASR V3.2-Ultra",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "XingChenAGI/XingChenGSR-V1.0",
+      "name": "XingChenGSR V1.0",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-OCR",
+      "name": "DeepSeek-OCR",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "80k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "name": "DeepSeek-R1-0528-Qwen3-8B (Free)",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "50k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "tencent/Hunyuan-MT-7B",
+      "name": "Hunyuan-MT-7B",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "1k req / min",
+          "80k tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
+      "model_id": "zai-org/GLM-5.3-Flash",
+      "name": "GLM-5.3-Flash",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "500 req / min",
+          "2m tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    }
+  ]
+}
