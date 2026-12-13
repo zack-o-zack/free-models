@@ -1274,7 +1274,85 @@ describe("Gemini API discovery", () => {
         limits: geminiUnconfirmedLimits("gemini-free"),
         compliance: resolveGeminiCompliance("gemini-free"),
       },
+      {
+        model_id: "gemini-live-a",
+        name: "Gemini Live Pair",
+        connection: {
+          auth: {
+            env: ["GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
+          },
+          base_url: GEMINI_API_BASE_URL,
+          protocol: "google",
+        },
+        limits: geminiUnconfirmedLimits("gemini-live-a"),
+        compliance: resolveGeminiCompliance("gemini-live-a"),
+      },
+      {
+        model_id: "gemini-live-b",
+        name: "Gemini Live Pair",
+        connection: {
+          auth: {
+            env: ["GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
+          },
+          base_url: GEMINI_API_BASE_URL,
+          protocol: "google",
+        },
+        limits: geminiUnconfirmedLimits("gemini-live-b"),
+        compliance: resolveGeminiCompliance("gemini-live-b"),
+      },
+      {
+        model_id: "gemini-decision-1",
+        name: "Gemini Decision 1",
+        connection: {
+          auth: {
+            env: ["GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
+          },
+          base_url: GEMINI_API_BASE_URL,
+          protocol: "google",
+        },
+        limits: geminiUnconfirmedLimits("gemini-decision-1"),
+        compliance: resolveGeminiCompliance("gemini-decision-1"),
+      },
+      {
+        model_id: "gemini-embedding-2",
+        name: "Gemini Embedding 2",
+        connection: {
+          auth: {
+            env: ["GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
+          },
+          base_url: GEMINI_API_BASE_URL,
+          protocol: "google",
+        },
+        limits: geminiUnconfirmedLimits("gemini-embedding-2"),
+        compliance: resolveGeminiCompliance("gemini-embedding-2"),
+      },
     ]);
+  });
+
+  test("rejects Gemini pricing pages without Markdoc content or free models", async () => {
+    const emptyHtml = new GeminiProvider({
+      fetch: async () => new Response("<html><body>Maintenance</body></html>"),
+    });
+    expect(emptyHtml.discover(new Map())).rejects.toThrow("no Markdoc content");
+
+    const paidOnly = new GeminiProvider({
+      fetch: async () =>
+        new Response(
+          geminiMarkdocHtml(
+            markdocModelSection({
+              title: "Gemini Paid",
+              ids: ["gemini-paid"],
+              rows: [
+                ["Input price", "Not available", "$1"],
+                ["Output price", "Not available", "$2"],
+              ],
+            }),
+          ),
+        ),
+    });
+    expect(paidOnly.discover(new Map())).rejects.toThrow(
+      "no models with free standard-tier inference",
+    );
   });
 });
 
@@ -1448,25 +1526,105 @@ function bazaarLinkModel(
 }
 
 function geminiPricingFixture(): string {
-  return `
-<main>
-  <div class="models-section"><h2>Gemini Free</h2><code>gemini-free</code></div>
-  ${pricingTable("Free of charge", "Free of charge")}
-  <h3>Batch</h3>
-  ${pricingTable("Not available", "Not available")}
-  <div class="models-section"><h2>Gemini Paid</h2><code>gemini-paid</code></div>
-  ${pricingTable("Not available", "Not available")}
-</main>`;
+  return geminiMarkdocHtml(
+    [
+      markdocModelSection({
+        title: "Gemini Free",
+        ids: ["gemini-free"],
+        tabbed: true,
+        rows: [
+          ["Input price", "Free of charge", "$1"],
+          ["Output price (including thinking tokens)", "Free of charge", "$2"],
+          ["Used to improve our products", "[Yes](/docs/terms)", "[No](/docs/terms)"],
+        ],
+      }),
+      markdocModelSection({
+        title: "Gemini Live Pair",
+        ids: ["gemini-live-a", "gemini-live-b"],
+        tabbed: false,
+        rows: [
+          ["Input price", "Free of charge", "$1"],
+          ["Output price (including thinking tokens)", "Free of charge", "$2"],
+        ],
+      }),
+      markdocModelSection({
+        title: "Gemini Decision 1",
+        ids: ["gemini-decision-1"],
+        tabbed: true,
+        rows: [
+          ["Input price (text, image, video, audio, PDF)", "Free of charge", "$0.10"],
+          ["Output price", "Not applicable (0 output tokens)", "Not applicable (0 output tokens)"],
+        ],
+      }),
+      markdocModelSection({
+        title: "Gemini Embedding 2",
+        ids: ["gemini-embedding-2"],
+        tabbed: true,
+        rows: [
+          ["Text input price", "Free of charge", "$0.20"],
+          ["Image input price", "Free of charge", "$0.45"],
+        ],
+      }),
+      markdocModelSection({
+        title: "Gemini Paid",
+        ids: ["gemini-paid"],
+        tabbed: true,
+        rows: [
+          ["Input price", "Not available", "$1"],
+          ["Output price (including thinking tokens)", "Not available", "$2"],
+        ],
+      }),
+      `## [Gemma 4](https://gemma.ai/models/gemma-4/model-card/) {% id="gemma-4" %}
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier
+  ---
+  * Input price
+  * Free of charge
+  * Not available
+{% /table %}`,
+    ].join("\n\n"),
+  );
 }
 
-function pricingTable(input: string, output: string): string {
-  return `
-<table class="pricing-table">
-  <tr><th></th><th>Free Tier</th><th>Paid Tier</th></tr>
-  <tr><td>Input price</td><td>${input}</td><td>$1</td></tr>
-  <tr><td>Output price (including thinking tokens)</td><td>${output}</td><td>$2</td></tr>
-  <tr><td>Used to improve our products</td><td>Yes</td><td>No</td></tr>
-</table>`;
+function geminiMarkdocHtml(markdocBody: string): string {
+  const doc = `# Gemini Developer API pricing\n\n${markdocBody}`;
+  const escaped = doc
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+  return `<!doctype html><html><body><noscript><pre>${escaped}</pre></noscript></body></html>`;
+}
+
+function markdocModelSection(options: {
+  title: string;
+  ids: string[];
+  rows: [string, string, string][];
+  tabbed?: boolean;
+}): string {
+  const links = options.ids.map((id) => `[\`${id}\`](/docs/models/${id})`).join(", ");
+  const tableRows = [["Feature", "Free Tier", "Paid Tier, per 1M tokens in USD"], ...options.rows]
+    .map((cells) => cells.map((cell) => `  * ${cell}`).join("\n"))
+    .join("\n  ---\n");
+  const table = `{% table %}\n${tableRows}\n{% /table %}`;
+  const body = options.tabbed
+    ? `{% tabs %}\n  {% tab title="Standard" %}\n${table}\n  {% /tab %}\n  {% tab title="Batch" %}\n${table.replaceAll("Free of charge", "Not available")}\n  {% /tab %}\n{% /tabs %}`
+    : table;
+
+  return `## ${options.title}  {% id="${options.ids[0]}" %}
+
+{% two-column-layout %}
+  {% left-column class="center-vertically" %}
+  *${links}*
+  {% /left-column %}
+{% /two-column-layout %}
+
+{% hr /%}
+
+${body}`;
 }
 
 function nvidiaResource(name: string, nimTypes: string[]): Record<string, unknown> {

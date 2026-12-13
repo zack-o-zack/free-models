@@ -30,6 +30,7 @@ test("discovers credit-eligible offers across modalities and distinguishes zero-
       "realtime",
       "reranking",
       "decision",
+      "extraction",
       "tool",
     ].map((type) => ({ ...eligible, copyString: `maker/${type}`, type })),
   ];
@@ -56,7 +57,7 @@ test("discovers credit-eligible offers across modalities and distinguishes zero-
         : new Response(page(models, true)),
   });
   const offers = await provider.discover(new Map());
-  expect(offers).toHaveLength(10);
+  expect(offers).toHaveLength(11);
   expect(offers.find((o) => o.model_id === "maker/excluded")).toBeUndefined();
   expect(offers.find((o) => o.model_id === "maker/free")?.limits).toMatchObject({
     funding: "no_credits",
@@ -72,6 +73,10 @@ test("discovers credit-eligible offers across modalities and distinguishes zero-
     protocol: "vercel-ai-gateway",
     model_type: "image",
   });
+  expect(offers.find((o) => o.model_id === "maker/extraction")?.connection).toMatchObject({
+    protocol: "vercel-ai-gateway",
+    model_type: "extraction",
+  });
 });
 
 test("eligibility parsing fails closed on missing flags, duplicate IDs, or changed markup", async () => {
@@ -79,6 +84,7 @@ test("eligibility parsing fails closed on missing flags, duplicate IDs, or chang
   await expect(
     parseVercelCatalogue(page([{ ...eligible, availableToFreeTier: undefined }])),
   ).rejects.toThrow();
+  await expect(parseVercelCatalogue(page([{ ...eligible, type: "" }]))).rejects.toThrow();
   await expect(parseVercelCatalogue(page([eligible, eligible]))).rejects.toThrow("duplicate");
   expect(
     await parseVercelCatalogue(page([{ ...eligible, availableToFreeTier: false }], true)),

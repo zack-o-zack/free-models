@@ -71,104 +71,14 @@ export class GeminiProvider implements ModelProvider {
 }
 
 export async function parseGeminiPricing(html: string): Promise<FreeGeminiModel[]> {
-  const sections: ParsedGeminiSection[] = [];
-  let currentSection: ParsedGeminiSection | undefined;
-  let currentName = "";
-  let currentModelId = "";
-  let currentTable: string[][] | undefined;
-  let currentRow: string[] | undefined;
-  let currentCell = "";
-
-  try {
-    const transformed = createHtmlRewriter()
-      .on(".models-section", {
-        element(element) {
-          currentSection = { name: "", modelIds: [] };
-          sections.push(currentSection);
-          element.onEndTag(() => {
-            currentName = "";
-            currentModelId = "";
-          });
-        },
-      })
-      .on(".models-section h2", {
-        element(element) {
-          currentName = "";
-          element.onEndTag(() => {
-            if (currentSection) {
-              currentSection.name = normalizeText(currentName);
-            }
-          });
-        },
-        text(chunk) {
-          currentName += chunk.text;
-        },
-      })
-      .on(".models-section code", {
-        element(element) {
-          currentModelId = "";
-          element.onEndTag(() => {
-            const modelId = normalizeText(currentModelId);
-            if (currentSection && modelId) {
-              currentSection.modelIds.push(modelId);
-            }
-          });
-        },
-        text(chunk) {
-          currentModelId += chunk.text;
-        },
-      })
-      .on("table.pricing-table", {
-        element(element) {
-          if (!currentSection || currentSection.standardTable) {
-            currentTable = undefined;
-            return;
-          }
-          currentTable = [];
-          currentSection.standardTable = currentTable;
-          element.onEndTag(() => {
-            currentTable = undefined;
-          });
-        },
-      })
-      .on("table.pricing-table tr", {
-        element(element) {
-          if (!currentTable) {
-            return;
-          }
-          currentRow = [];
-          currentTable.push(currentRow);
-          element.onEndTag(() => {
-            currentRow = undefined;
-          });
-        },
-      })
-      .on("table.pricing-table th, table.pricing-table td", {
-        element(element) {
-          if (!currentRow) {
-            return;
-          }
-          currentCell = "";
-          element.onEndTag(() => {
-            currentRow?.push(normalizeText(currentCell));
-          });
-        },
-        text(chunk) {
-          if (currentRow) {
-            currentCell += chunk.text;
-          }
-        },
-      })
-      .transform(new Response(html));
-    await transformed.text();
-  } catch (error) {
-    throw new Error("Gemini API pricing HTML is malformed", { cause: error });
-  }
+  const markdoc = await extractMarkdocFromHtml(html);
+  const sections = markdoc.split(/\n(?=## )/).slice(1);
 
   const offers: FreeGeminiModel[] = [];
   const seen = new Set<string>();
-  for (const section of sections) {
-    if (section.modelIds.length === 0) {
+  for (const sectionText of sections) {
+    const section = parseGeminiSection(sectionText);
+    if (!section || section.modelIds.length === 0) {
       continue;
     }
     if (!section.name || !section.standardTable) {
@@ -192,6 +102,108 @@ export async function parseGeminiPricing(html: string): Promise<FreeGeminiModel[
   return offers;
 }
 
+async function extractMarkdocFromHtml(html: string): Promise<string> {
+  let noscriptText = "";
+  let inNoscript = false;
+
+  try {
+    const transformed = createHtmlRewriter()
+      .on("noscript", {
+        element(element) {
+          inNoscript = true;
+          element.onEndTag(() => {
+            inNoscript = false;
+          });
+        },
+        text(chunk) {
+          if (inNoscript) {
+            noscriptText += chunk.text;
+          }
+        },
+      })
+      .transform(new Response(html));
+    await transformed.text();
+  } catch (error) {
+    throw new Error("Gemini API pricing HTML is malformed", { cause: error });
+  }
+
+  const preMatch = /<pre[^>]*>([\s\S]*?)<\/pre>/i.exec(noscriptText);
+  if (!preMatch?.[1]) {
+    throw new Error("Gemini API pricing HTML contains no Markdoc content");
+  }
+
+  return decodeHtmlEntities(preMatch[1]);
+}
+
+const HTML_ENTITIES: Record<string, string> = {
+  "&quot;": '"',
+  "&#39;": "'",
+  "&apos;": "'",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&amp;": "&",
+};
+
+function decodeHtmlEntities(value: string): string {
+  return value.replace(
+    /&(?:quot|#39|apos|lt|gt|amp|#(\d+)|#x([0-9a-f]+));/gi,
+    (entity, decimalCode, hexCode) => {
+      if (decimalCode) return String.fromCharCode(Number(decimalCode));
+      if (hexCode) return String.fromCharCode(Number.parseInt(hexCode, 16));
+      return HTML_ENTITIES[entity.toLowerCase()] ?? entity;
+    },
+  );
+}
+
+function parseGeminiSection(sectionText: string): ParsedGeminiSection | undefined {
+  const firstLine = sectionText.split("\n", 1)[0] ?? "";
+  const name = normalizeText(firstLine.replace(/^##\s+/, "").replace(/\{%[\s\S]*?%\}/g, ""));
+  const leftColumnMatch = /\{%\s*left-column[^%]*%\}([\s\S]*?)\{%\s*\/left-column\s*%\}/.exec(
+    sectionText,
+  );
+  if (!leftColumnMatch?.[1]) {
+    return undefined;
+  }
+
+  const modelIds = [...leftColumnMatch[1].matchAll(/`([a-z0-9._-]+)`/gi)]
+    .map((match) => normalizeText(match[1] ?? ""))
+    .filter(Boolean);
+  if (modelIds.length === 0) {
+    return undefined;
+  }
+
+  const standardTabMatch = /\{%\s*tab\s+title="Standard"\s*%\}([\s\S]*?)\{%\s*\/tab\s*%\}/.exec(
+    sectionText,
+  );
+  const tableContainer = standardTabMatch?.[1] ?? sectionText;
+  const tableMatch = /\{%\s*table\s*%\}([\s\S]*?)\{%\s*\/table\s*%\}/.exec(tableContainer);
+
+  return {
+    name,
+    modelIds,
+    ...(tableMatch?.[1] ? { standardTable: parseMarkdocTable(tableMatch[1]) } : {}),
+  };
+}
+
+function parseMarkdocTable(tableSource: string): string[][] {
+  return tableSource
+    .trim()
+    .split(/\n\s*---\s*\n/)
+    .map((rowText) => {
+      const cells: string[] = [];
+      for (const line of rowText.split("\n")) {
+        const cellMatch = /^\s*\*\s+(.*)$/.exec(line);
+        if (cellMatch) {
+          cells.push(cellMatch[1] ?? "");
+        } else if (cells.length > 0) {
+          cells[cells.length - 1] = `${cells[cells.length - 1]} ${line}`;
+        }
+      }
+      return cells.map(normalizeText);
+    })
+    .filter((row) => row.length > 0);
+}
+
 function readFreeTier(table: string[][]): Record<string, JsonValue> {
   const header = table[0];
   const freeColumn = header?.indexOf("Free Tier") ?? -1;
@@ -210,9 +222,25 @@ function readFreeTier(table: string[][]): Record<string, JsonValue> {
 }
 
 function isFreeStandardTier(freeTier: Readonly<Record<string, JsonValue>>): boolean {
-  const input = freeTier.input_price;
-  const outputEntry = Object.entries(freeTier).find(([key]) => key.startsWith("output_price"));
-  return input === "Free of charge" && (!outputEntry || outputEntry[1] === "Free of charge");
+  const inputEntries = Object.entries(freeTier).filter(
+    ([key]) =>
+      key === "input_price" || key.startsWith("input_price_") || key.endsWith("_input_price"),
+  );
+  if (inputEntries.length === 0) {
+    return false;
+  }
+  const inputsFree = inputEntries.every(([, value]) => value === "Free of charge");
+  if (!inputsFree) {
+    return false;
+  }
+  const outputEntry = Object.entries(freeTier).find(
+    ([key]) => key === "output_price" || key.startsWith("output_price_"),
+  );
+  return (
+    !outputEntry ||
+    outputEntry[1] === "Free of charge" ||
+    (typeof outputEntry[1] === "string" && outputEntry[1].startsWith("Not applicable"))
+  );
 }
 
 function toMetadataKey(value: string): string {

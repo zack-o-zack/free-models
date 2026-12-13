@@ -23,8 +23,13 @@ const provider = new OpenRouterProvider({
     }
     if (url === OPENROUTER_LIMITS_URL) {
       return new Response(
-        "const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;" +
-          "const FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;",
+        `<table>
+          <thead><tr><th>Credits purchased (all time)</th><th>Requests per minute</th><th>Requests per day</th></tr></thead>
+          <tbody>
+            <tr><td>Less than 10</td><td>20</td><td>50</td></tr>
+            <tr><td>At least 10</td><td>20</td><td>1000</td></tr>
+          </tbody>
+        </table>`,
         { headers: { "Content-Type": "text/html" } },
       );
     }
