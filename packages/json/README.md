@@ -46,6 +46,30 @@ providers express in other units stay in those units because request, neuron, an
 be converted to tokens without workload-specific assumptions. A term that applies only under a
 condition keeps the condition as parenthetical text in a separate term.
 
+### Provider access
+
+`catalogue/provider-access.json` records reviewed terms for each provider's free offer. Render
+copies an entry to the `access` field of that provider in every model:
+
+```json
+{
+  "providers": {
+    "groq": {
+      "card_required": false,
+      "commercial_use": "allowed",
+      "sources": [{ "url": "https://groq.com/terms-of-use/", "checked": "2026-12-13" }]
+    }
+  }
+}
+```
+
+- `card_required`: `true` if the free offer needs a payment card, `false` if it does not.
+- `commercial_use`: `"allowed"` or `"non_commercial"`, from the provider's own terms.
+- `sources`: the official pages that state these terms, with the date of the check.
+
+Set a field only when an official source states it. A missing field means the term is not
+verified. An entry must state at least one term, and it must name a provider in the registry.
+
 ## 2. Reconcile
 
 Reconcile maps each provider model ID to a reviewed canonical model ID. It reports offers without a reviewed mapping.

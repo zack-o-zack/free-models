@@ -87,6 +87,35 @@ export const providerDocSchema = z
   })
   .catchall(z.string().url());
 
+export const providerAccessSourceSchema = z
+  .object({
+    url: z.string().url(),
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected a YYYY-MM-DD date"),
+  })
+  .strict();
+
+/**
+ * Reviewed terms for a provider's free offering. A field is present only when an
+ * official source states it; a missing field means the term is not verified.
+ */
+export const providerAccessSchema = z
+  .object({
+    card_required: z.boolean().optional(),
+    commercial_use: z.enum(["allowed", "non_commercial"]).optional(),
+    sources: z.array(providerAccessSourceSchema).min(1),
+  })
+  .strict()
+  .refine(
+    (access) => access.card_required !== undefined || access.commercial_use !== undefined,
+    "Provider access must state card_required or commercial_use",
+  );
+
+export const providerAccessFileSchema = z
+  .object({
+    providers: z.record(providerIdSchema, providerAccessSchema),
+  })
+  .strict();
+
 export const providerSnapshotSchema = z
   .object({
     provider: providerIdSchema,
@@ -155,6 +184,7 @@ export const catalogueSchema = z
               .object({
                 name: z.string().min(1),
                 doc: providerDocSchema,
+                access: providerAccessSchema.optional(),
                 offers: z.array(offerSchema),
               })
               .strict(),
@@ -176,6 +206,8 @@ export type ConnectionAuth = z.infer<typeof connectionAuthSchema>;
 export type ConnectionProtocol = z.infer<typeof connectionProtocolSchema>;
 export type DiscoveredOffer = z.infer<typeof offerSchema>;
 export type OfferLimits = z.infer<typeof limitsSchema>;
+export type ProviderAccess = z.infer<typeof providerAccessSchema>;
+export type ProviderAccessFile = z.infer<typeof providerAccessFileSchema>;
 export type ProviderDoc = z.infer<typeof providerDocSchema>;
 export type ProviderMappings = z.infer<typeof providerMappingsSchema>;
 export type ProviderSnapshot = z.infer<typeof providerSnapshotSchema>;

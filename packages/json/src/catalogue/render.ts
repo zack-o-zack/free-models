@@ -63,11 +63,13 @@ function buildCatalogue(state: CatalogueState): Catalogue {
             if (!snapshot) {
               throw new Error(`Cannot render unknown snapshot provider ${providerId}`);
             }
+            const access = state.providerAccess?.get(providerId);
             return [
               providerId,
               {
                 name: snapshot.name,
                 doc: sortJsonObject(snapshot.doc),
+                ...(access ? { access } : {}),
                 offers: offers.sort((left, right) => compareStrings(left.model_id, right.model_id)),
               },
             ];

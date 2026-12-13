@@ -7,8 +7,11 @@ import {
   type CanonicalModels,
   canonicalMetadataSchema,
   canonicalModelsSchema,
+  type ProviderAccess,
+  type ProviderAccessFile,
   type ProviderMappings,
   type ProviderSnapshot,
+  providerAccessFileSchema,
   providerMappingsSchema,
   providerSnapshotSchema,
   type TopicOverrides,
@@ -24,6 +27,8 @@ export interface CatalogueState {
   readonly snapshots: ReadonlyMap<string, ProviderSnapshot>;
   /** Curated topic lists that replace the rule result, keyed by canonical model ID. */
   readonly topicOverrides?: ReadonlyMap<string, readonly string[]>;
+  /** Reviewed free-offering terms, keyed by provider ID. */
+  readonly providerAccess?: ReadonlyMap<string, ProviderAccess>;
 }
 
 export interface ResolvedCatalogueOffer {
@@ -63,6 +68,13 @@ export async function loadCatalogueState(
   validateTopicOverrides(topics, canonicalModels);
   const topicOverrides = new Map(Object.entries(topics.overrides));
 
+  const providerAccessFile = Bun.file(paths.providerAccess);
+  const access: ProviderAccessFile = (await providerAccessFile.exists())
+    ? await readValidatedJson(paths.providerAccess, providerAccessFileSchema, "Provider access")
+    : { providers: {} };
+  validateProviderAccess(access, providers);
+  const providerAccess = new Map(Object.entries(access.providers));
+
   const mappings = new Map<string, ProviderMappings>();
   const snapshots = new Map<string, ProviderSnapshot>();
 
@@ -90,7 +102,7 @@ export async function loadCatalogueState(
     mappings.set(provider.id, mapping);
   }
 
-  return { canonicalModels, metadata, mappings, snapshots, topicOverrides };
+  return { canonicalModels, metadata, mappings, snapshots, topicOverrides, providerAccess };
 }
 
 export function computeUnresolved(state: CatalogueState): Unresolved {
@@ -197,6 +209,22 @@ export function metadataById(
   metadata: CanonicalMetadataFile,
 ): ReadonlyMap<string, Readonly<Record<string, import("./schema.ts").JsonValue>>> {
   return new Map(metadata.metadata.map((entry) => [entry.id, entry.metadata]));
+}
+
+function validateProviderAccess(
+  access: ProviderAccessFile,
+  providers: readonly ModelProvider[],
+): void {
+  const providerIds = new Set(providers.map(({ id }) => id));
+  for (const [providerId, entry] of Object.entries(access.providers)) {
+    if (!providerIds.has(providerId)) {
+      throw new Error(`Provider access references unknown provider ${providerId}`);
+    }
+    const urls = entry.sources.map(({ url }) => url);
+    if (new Set(urls).size !== urls.length) {
+      throw new Error(`Provider access for ${providerId} repeats a source URL`);
+    }
+  }
 }
 
 function validateTopicOverrides(topics: TopicOverrides, canonicalModels: CanonicalModels): void {
