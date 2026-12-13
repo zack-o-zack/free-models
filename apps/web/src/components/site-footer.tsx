@@ -135,6 +135,7 @@ function FeaturedBadges() {
           width={200}
           height={60}
           loading="lazy"
+          className="rounded-lg"
         />
         <span className="sr-only">(opens in a new tab)</span>
       </a>
