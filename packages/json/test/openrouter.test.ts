@@ -12,10 +12,21 @@ import {
 } from "../src/providers/openrouter.ts";
 import { fixtureLimits } from "./support/limits.ts";
 
-const limitsSource =
-  "const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;" +
-  "const FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;";
-const openRouterLimits = parseOpenRouterLimits(limitsSource);
+const limitsSource = `
+<table>
+  <thead>
+    <tr>
+      <th>Credits purchased (all time)</th>
+      <th>Requests per minute</th>
+      <th>Requests per day</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Less than 10</td><td data-numeric="true">20</td><td data-numeric="true">50</td></tr>
+    <tr><td>At least 10</td><td data-numeric="true">20</td><td data-numeric="true">1000</td></tr>
+  </tbody>
+</table>`;
+const openRouterLimits = await parseOpenRouterLimits(limitsSource);
 
 const fixtureCliPath = resolve(import.meta.dir, "support/openrouter-fixture-cli.ts");
 const validFixturePath = resolve(import.meta.dir, "fixtures/openrouter/models.json");
@@ -64,6 +75,7 @@ describe("OpenRouter discovery", () => {
       { id: "stealth/unknown" },
       { id: "stealth/empty-prices", pricing: { prompt: "", completion: "" } },
       { id: "openrouter/free", pricing: { prompt: "0", completion: "0" } },
+      { id: "~recursive/flint-latest:free", pricing: { prompt: "0", completion: "0" } },
     ];
     const provider = new OpenRouterProvider({
       fetch: async (url) =>
@@ -195,6 +207,16 @@ describe("OpenRouter discovery", () => {
     });
     expect(invalidJson.discover(modelsDev)).rejects.toThrow(
       "OpenRouter models response is not valid JSON",
+    );
+
+    const missingLimitsTable = new OpenRouterProvider({
+      fetch: async (url) =>
+        url === OPENROUTER_LIMITS_URL
+          ? new Response("<html><body>No limits table</body></html>")
+          : Response.json({ data: [] }),
+    });
+    expect(missingLimitsTable.discover(modelsDev)).rejects.toThrow(
+      "OpenRouter limits page has no valid free usage limits table",
     );
   });
 });

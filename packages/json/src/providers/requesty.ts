@@ -10,13 +10,7 @@ import { formatLimitTerm, parseCompactInteger, termsLimits } from "./limits.ts";
 import type { ModelsDevRegistry } from "./models-dev.ts";
 import type { ModelProvider } from "./provider.ts";
 import { resolveRequestyCompliance } from "./requesty-policies.ts";
-import {
-  createHtmlRewriter,
-  type FetchSource,
-  fetchJson,
-  fetchText,
-  normalizeText,
-} from "./source.ts";
+import { extractHtmlTables, type FetchSource, fetchJson, fetchText } from "./source.ts";
 
 export const REQUESTY_API_BASE_URL = "https://router.requesty.ai/v1";
 export const REQUESTY_MODELS_URL = `${REQUESTY_API_BASE_URL}/models`;
@@ -154,7 +148,7 @@ function isZeroPrice(value: JsonValue | undefined): boolean {
 }
 
 export async function parseRequestyLimits(html: string): Promise<OfferLimits> {
-  const tables = await extractTables(html);
+  const tables = await extractHtmlTables(html, "Requesty free models");
   const matchingTables = tables.filter((rows) =>
     equalStrings(rows[0] ?? [], REQUEST_LIMIT_COLUMNS),
   );
@@ -198,63 +192,6 @@ export async function parseRequestyLimits(html: string): Promise<OfferLimits> {
       `${rpd} (${qualifier})`,
     ]),
   );
-}
-
-async function extractTables(html: string): Promise<string[][][]> {
-  const tables: string[][][] = [];
-  let currentTable: string[][] | undefined;
-  let currentRow: string[] | undefined;
-  let currentCell: { text: string } | undefined;
-
-  try {
-    const transformed = createHtmlRewriter()
-      .on("table", {
-        element(element) {
-          currentTable = [];
-          tables.push(currentTable);
-          element.onEndTag(() => {
-            currentTable = undefined;
-          });
-        },
-      })
-      .on("tr", {
-        element(element) {
-          if (!currentTable) {
-            return;
-          }
-          currentRow = [];
-          currentTable.push(currentRow);
-          element.onEndTag(() => {
-            currentRow = undefined;
-          });
-        },
-      })
-      .on("th, td", {
-        element(element) {
-          if (!currentRow) {
-            return;
-          }
-          currentCell = { text: "" };
-          element.onEndTag(() => {
-            if (currentRow && currentCell) {
-              currentRow.push(normalizeText(currentCell.text));
-            }
-            currentCell = undefined;
-          });
-        },
-        text(chunk) {
-          if (currentCell) {
-            currentCell.text += chunk.text;
-          }
-        },
-      })
-      .transform(new Response(html));
-    await transformed.text();
-  } catch (error) {
-    throw new Error("Requesty free models HTML is malformed", { cause: error });
-  }
-
-  return tables;
 }
 
 function equalStrings(left: readonly string[], right: readonly string[]): boolean {

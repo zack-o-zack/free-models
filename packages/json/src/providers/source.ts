@@ -72,3 +72,56 @@ export function createHtmlRewriter(): BunHtmlRewriter {
 export function normalizeText(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
+
+export async function extractHtmlTables(html: string, sourceName: string): Promise<string[][][]> {
+  const tables: string[][][] = [];
+  let currentTable: string[][] | undefined;
+  let currentRow: string[] | undefined;
+  let currentCell: { text: string } | undefined;
+
+  try {
+    const transformed = createHtmlRewriter()
+      .on("table", {
+        element(element) {
+          currentTable = [];
+          tables.push(currentTable);
+          element.onEndTag(() => {
+            currentTable = undefined;
+          });
+        },
+      })
+      .on("tr", {
+        element(element) {
+          if (!currentTable) return;
+          currentRow = [];
+          currentTable.push(currentRow);
+          element.onEndTag(() => {
+            currentRow = undefined;
+          });
+        },
+      })
+      .on("th, td", {
+        element(element) {
+          if (!currentRow) return;
+          currentCell = { text: "" };
+          element.onEndTag(() => {
+            if (currentRow && currentCell) {
+              currentRow.push(normalizeText(currentCell.text));
+            }
+            currentCell = undefined;
+          });
+        },
+        text(chunk) {
+          if (currentCell) {
+            currentCell.text += chunk.text;
+          }
+        },
+      })
+      .transform(new Response(html));
+    await transformed.text();
+  } catch (error) {
+    throw new Error(`${sourceName} HTML is malformed`, { cause: error });
+  }
+
+  return tables;
+}

@@ -15,15 +15,17 @@ import { formatLimitTerm, termsLimits } from "./limits.ts";
 import type { ModelsDevRegistry } from "./models-dev.ts";
 import { resolveOpenRouterCompliance } from "./openrouter-policies.ts";
 import type { ModelProvider } from "./provider.ts";
+import { extractHtmlTables } from "./source.ts";
 
 export const OPENROUTER_API_BASE_URL = "https://openrouter.ai/api/v1";
 export const OPENROUTER_MODELS_URL = `${OPENROUTER_API_BASE_URL}/models?output_modalities=all`;
 export const OPENROUTER_LIMITS_URL = "https://openrouter.ai/docs/api/reference/limits";
 
 const OPENROUTER_FREE_SUFFIX = ":free";
-// The openrouter/ namespace holds routing endpoints (auto, fusion, free, ...) that stand in
-// front of other providers' models, not concrete free models of their own.
+// The openrouter/ namespace and ~ rolling aliases hold routing endpoints (auto, fusion, free,
+// *-latest) that stand in front of other providers' models, not concrete free models of their own.
 const OPENROUTER_ROUTER_PREFIX = "openrouter/";
+const OPENROUTER_ALIAS_PREFIX = "~";
 
 interface HttpResponse {
   readonly ok: boolean;
@@ -72,6 +74,7 @@ export class OpenRouterProvider implements ModelProvider, CanonicalMetadataProvi
       const modelId = model.id as string;
       if (
         modelId.startsWith(OPENROUTER_ROUTER_PREFIX) ||
+        modelId.startsWith(OPENROUTER_ALIAS_PREFIX) ||
         (!modelId.endsWith(OPENROUTER_FREE_SUFFIX) && !isZeroPricedStealthModel(model))
       ) {
         continue;
@@ -204,25 +207,61 @@ export class OpenRouterProvider implements ModelProvider, CanonicalMetadataProvi
   }
 }
 
-export function parseOpenRouterLimits(html: string): OfferLimits {
-  const constants = {
-    rpm: readIntegerConstant(html, "FREE_MODEL_RATE_LIMIT_RPM"),
-    noCreditsRpd: readIntegerConstant(html, "FREE_MODEL_NO_CREDITS_RPD"),
-    hasCreditsRpd: readIntegerConstant(html, "FREE_MODEL_HAS_CREDITS_RPD"),
-    creditsThreshold: readIntegerConstant(html, "FREE_MODEL_CREDITS_THRESHOLD"),
-  };
+export async function parseOpenRouterLimits(html: string): Promise<OfferLimits> {
+  const tables = await extractHtmlTables(html, "OpenRouter limits");
+  const expectedHeaders = [
+    "credits purchased (all time)",
+    "requests per minute",
+    "requests per day",
+  ];
+  const table = tables.find(
+    (rows) =>
+      rows[0]?.length === expectedHeaders.length &&
+      rows[0].every((header, index) => header.toLowerCase() === expectedHeaders[index]),
+  );
+  if (!table || table.length < 3) {
+    throw new Error("OpenRouter limits page has no valid free usage limits table");
+  }
+
+  const noCreditsRow = table.slice(1).find((row) => /^less than \d+$/i.test(row[0] ?? ""));
+  const hasCreditsRow = table.slice(1).find((row) => /^at least \d+$/i.test(row[0] ?? ""));
+  if (!noCreditsRow || !hasCreditsRow) {
+    throw new Error("OpenRouter limits page has no valid free usage limit tiers");
+  }
+
+  const noCreditsThreshold = parsePositiveInteger(
+    noCreditsRow[0]?.replace(/^less than\s+/i, "") ?? "",
+    "no-credits threshold",
+  );
+  const hasCreditsThreshold = parsePositiveInteger(
+    hasCreditsRow[0]?.replace(/^at least\s+/i, "") ?? "",
+    "credits threshold",
+  );
+  if (noCreditsThreshold !== hasCreditsThreshold) {
+    throw new Error("OpenRouter limits page has mismatched credit thresholds");
+  }
+
+  const noCreditsRpm = parsePositiveInteger(noCreditsRow[1] ?? "", "no-credits RPM");
+  const hasCreditsRpm = parsePositiveInteger(hasCreditsRow[1] ?? "", "credits RPM");
+  if (noCreditsRpm !== hasCreditsRpm) {
+    throw new Error("OpenRouter limits page has mismatched RPM limits");
+  }
+
+  const noCreditsRpd = parsePositiveInteger(noCreditsRow[2] ?? "", "no-credits RPD");
+  const hasCreditsRpd = parsePositiveInteger(hasCreditsRow[2] ?? "", "credits RPD");
+
   return termsLimits(
-    formatLimitTerm(constants.rpm, "req", "min"),
-    `${formatLimitTerm(constants.noCreditsRpd, "req", "day")} (< $${constants.creditsThreshold} credits)`,
-    `${formatLimitTerm(constants.hasCreditsRpd, "req", "day")} (>= $${constants.creditsThreshold} credits)`,
+    formatLimitTerm(noCreditsRpm, "req", "min"),
+    `${formatLimitTerm(noCreditsRpd, "req", "day")} (< $${noCreditsThreshold} credits)`,
+    `${formatLimitTerm(hasCreditsRpd, "req", "day")} (>= $${hasCreditsThreshold} credits)`,
   );
 }
 
-function readIntegerConstant(source: string, name: string): number {
-  const match = new RegExp(`(?:const|let|var)\\s+${name}\\s*=\\s*(\\d+(?:e\\d+)?)`).exec(source);
-  const value = match?.[1] ? Number(match[1]) : Number.NaN;
+function parsePositiveInteger(raw: string, label: string): number {
+  const normalized = raw.replaceAll(",", "").trim();
+  const value = /^\d+$/.test(normalized) ? Number(normalized) : Number.NaN;
   if (!Number.isSafeInteger(value) || value <= 0) {
-    throw new Error(`OpenRouter limits page has no valid ${name} constant`);
+    throw new Error(`OpenRouter limits page has no valid ${label}`);
   }
   return value;
 }

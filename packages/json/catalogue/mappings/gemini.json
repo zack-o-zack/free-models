@@ -2,6 +2,7 @@
   "provider": "gemini",
   "mappings": {
     "gemini-2.5-flash": "google/gemini-2.5-flash",
+    "gemini-2.5-flash-lite": "google/gemini-2.5-flash-lite",
     "gemini-2.5-flash-native-audio-preview-12-2025": "google/gemini-2.5-flash-native-audio-preview",
     "gemini-2.5-flash-preview-tts": "google/gemini-2.5-flash-preview-tts",
     "gemini-2.5-pro": "google/gemini-2.5-pro",
@@ -21,9 +22,16 @@
     "gemini-3.8-flash-tts": "google/gemini-3.8-flash-tts",
     "gemini-3.8-live": "google/gemini-3.8-live",
     "gemini-3.8-live-extended-thinking": "google/gemini-3.8-live-extended-thinking",
+    "gemini-4-hydrogen": "google/gemini-4-hydrogen",
+    "gemini-4-live": "google/gemini-4-live",
+    "gemini-4-live-translate": "google/gemini-4-live-translate",
+    "gemini-decision-1": "google/gemini-decision-1",
     "gemini-embedding-001": "google/gemini-embedding-001",
+    "gemini-embedding-2": "google/gemini-embedding-2",
     "gemini-robotics-er-1.6-preview": "google/gemini-robotics-er-1.6-preview",
     "gemini-robotics-er-2-preview": "google/gemini-robotics-er-2-preview",
-    "gemini-robotics-er-2-streaming-preview": "google/gemini-robotics-er-2-streaming-preview"
+    "gemini-robotics-er-2-streaming-preview": "google/gemini-robotics-er-2-streaming-preview",
+    "gemini-transcribe-1": "google/gemini-transcribe-1",
+    "gemini-transcribe-live-1": "google/gemini-transcribe-live-1"
   }
 }
