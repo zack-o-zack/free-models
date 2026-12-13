@@ -99,11 +99,6 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
               >
                 {displayName}
               </Link>
-              {model.isStealth && (
-                <Badge className="shrink-0" variant="secondary">
-                  <EyeOff /> Stealth
-                </Badge>
-              )}
               <ModalityMetric input={model.inputModalities} output={model.outputModalities} />
             </CardTitle>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
@@ -120,7 +115,9 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
                 </>
               ) : model.isStealth ? (
                 <>
-                  <span className="font-medium text-muted-foreground">Anonymous</span>
+                  <Badge className="shrink-0" variant="secondary">
+                    <EyeOff aria-hidden="true" /> Stealth
+                  </Badge>
                   <span aria-hidden="true" className="h-3 w-px shrink-0 bg-border" />
                 </>
               ) : null}
