@@ -110,7 +110,7 @@ export function ModelExplorer({
   collection,
 }: {
   models: CatalogueModel[];
-  collection?: { name: string; kind: EntityKind };
+  collection?: { name: string; kind?: EntityKind };
 }) {
   const [query, setQuery] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -181,7 +181,7 @@ export function ModelExplorer({
 
     for (const model of models) {
       const separatorIndex = model.id.indexOf("/");
-      if (separatorIndex <= 0) continue;
+      if (model.isStealth || separatorIndex <= 0) continue;
 
       const value = model.id.slice(0, separatorIndex);
       publishers.set(value, {

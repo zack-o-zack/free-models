@@ -384,31 +384,33 @@ export function ModelFilters({
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem value="publishers">
-          <AccordionTrigger>Publishers</AccordionTrigger>
-          <AccordionContent className="grid gap-3 px-1 pt-1">
-            {visiblePublishers.map(({ value, label }) => (
-              <label
-                className="flex cursor-pointer items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground"
-                htmlFor={`${idPrefix}-publisher-${value}`}
-                key={value}
-              >
-                <Checkbox
-                  checked={selectedPublishers.includes(value)}
-                  id={`${idPrefix}-publisher-${value}`}
-                  onCheckedChange={() => onTogglePublisher(value)}
+        {publisherOptions.length > 0 && (
+          <AccordionItem value="publishers">
+            <AccordionTrigger>Publishers</AccordionTrigger>
+            <AccordionContent className="grid gap-3 px-1 pt-1">
+              {visiblePublishers.map(({ value, label }) => (
+                <label
+                  className="flex cursor-pointer items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground"
+                  htmlFor={`${idPrefix}-publisher-${value}`}
+                  key={value}
+                >
+                  <Checkbox
+                    checked={selectedPublishers.includes(value)}
+                    id={`${idPrefix}-publisher-${value}`}
+                    onCheckedChange={() => onTogglePublisher(value)}
+                  />
+                  <span className="min-w-0 flex-1 truncate">{label}</span>
+                </label>
+              ))}
+              {publisherOptions.length > FILTER_LIST_LIMIT && (
+                <FilterListToggle
+                  expanded={publishersExpanded}
+                  onToggle={() => setPublishersExpanded((expanded) => !expanded)}
                 />
-                <span className="min-w-0 flex-1 truncate">{label}</span>
-              </label>
-            ))}
-            {publisherOptions.length > FILTER_LIST_LIMIT && (
-              <FilterListToggle
-                expanded={publishersExpanded}
-                onToggle={() => setPublishersExpanded((expanded) => !expanded)}
-              />
-            )}
-          </AccordionContent>
-        </AccordionItem>
+              )}
+            </AccordionContent>
+          </AccordionItem>
+        )}
 
         <AccordionItem value="privacy">
           <AccordionTrigger>Data privacy</AccordionTrigger>

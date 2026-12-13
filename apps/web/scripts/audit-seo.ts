@@ -8,7 +8,9 @@ const output = resolve(import.meta.dir, "../out");
 const files = (await readdir(output, { recursive: true })).filter(
   (file) =>
     file === "index.html" ||
-    /^(models|providers|publishers|catalogue|changelog|terms|privacy)(\/.*)?\.html$/.test(file),
+    /^(models|providers|publishers|stealth|catalogue|changelog|terms|privacy)(\/.*)?\.html$/.test(
+      file,
+    ),
 );
 assert(files.length > 1, "Build the web app before running the SEO audit.");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
