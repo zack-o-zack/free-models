@@ -1,4 +1,12 @@
-import { ArrowDown, ArrowLeftRight, CalendarDays, CircleCheck, EyeOff, Gauge } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeftRight,
+  CalendarDays,
+  CircleCheck,
+  EyeOff,
+  Gauge,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import { BrandImage } from "@/components/brand-image";
 import { ExpandableModelDescription } from "@/components/expandable-model-description";
@@ -10,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { formatContext, modelDisplayName } from "@/lib/model-format";
 import type { ModelHighlight } from "@/lib/model-highlights";
 import { compareHref } from "@/lib/model-path";
+import { topicLabel } from "@/lib/model-topics";
 import type { ModelSummary } from "@/lib/model-types";
 import { getProviderName, providerFaviconUrl, publisherFaviconUrl } from "@/lib/provider-logos";
 
@@ -119,6 +128,15 @@ export function ModelEssentials({ model }: { model: ModelSummary }) {
       </div>
       <dl className="mt-5 divide-y divide-border/70">
         {[
+          ...(model.topics.length > 0
+            ? [
+                {
+                  icon: Sparkles,
+                  label: "Best for",
+                  value: [...new Set(model.topics)].map(topicLabel).join(", "),
+                },
+              ]
+            : []),
           {
             icon: Gauge,
             label: "Context window",
