@@ -1,20 +1,11 @@
 "use client";
 
-import {
-  Bot,
-  BrainCircuit,
-  Code2,
-  EyeOff,
-  Gauge,
-  Layers,
-  Ruler,
-  Server,
-  ShieldCheck,
-} from "lucide-react";
+import { Bot, BrainCircuit, Code2, EyeOff, Gauge, Layers, Ruler, Server } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, memo } from "react";
 
+import { AccessTermIcons } from "@/components/access-term-pills";
 import { BenchmarkMetric, ModalityMetric } from "@/components/benchmark-metric";
 import { BrandImage } from "@/components/brand-image";
 import { DesignArenaPopover } from "@/components/design-arena-popover";
@@ -27,7 +18,9 @@ import { getModelCardDetails } from "@/lib/model-card-details";
 import { formatBenchmarkScore, formatContext, modelDisplayName } from "@/lib/model-format";
 import { getProviderFundingLabel } from "@/lib/model-funding";
 import { modelHref } from "@/lib/model-path";
+import { topicHashtag, visibleTopics } from "@/lib/model-topics";
 import type { CatalogueModel } from "@/lib/model-types";
+import { modelAccessHighlights } from "@/lib/provider-access";
 import { publisherFaviconUrl } from "@/lib/provider-logos";
 
 function initials(value: string): string {
@@ -46,6 +39,7 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
   const providerLogoUrl = publisherFaviconUrl(model.id.split("/")[0]);
   const displayName = modelDisplayName(model);
   const details = getModelCardDetails(model);
+  const topics = visibleTopics(model.topics, 3);
 
   function handleCardClick(event: MouseEvent<HTMLDivElement>) {
     if (
@@ -89,6 +83,14 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
             )}
           </Avatar>
           <div className="min-w-0 flex-1">
+            {topics.shown.length > 0 && (
+              <p className="mb-1 flex flex-wrap gap-x-2 text-xs font-medium text-muted-foreground/80">
+                {topics.shown.map((topic) => (
+                  <span key={topic}>{topicHashtag(topic)}</span>
+                ))}
+                {topics.hidden > 0 && <span>+{topics.hidden} more</span>}
+              </p>
+            )}
             <CardTitle
               className={`flex flex-wrap items-center gap-2 font-extrabold tracking-[-0.025em] ${modelNameSize}`}
             >
@@ -151,13 +153,6 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
                     value={details.outputs}
                   />
                 )}
-                {details.zdr && (
-                  <BenchmarkMetric
-                    icon={ShieldCheck}
-                    label="Zero data retention available from at least one provider"
-                    value="ZDR"
-                  />
-                )}
                 {model.intelligenceScore !== null && (
                   <BenchmarkMetric
                     icon={BrainCircuit}
@@ -201,6 +196,12 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
               fundingLabel={getProviderFundingLabel(model.connections, provider)}
             />
           ))}
+          <AccessTermIcons
+            access={modelAccessHighlights(model)}
+            className="ml-auto"
+            countries={details.countries}
+            zdr={details.zdr}
+          />
         </div>
       </CardContent>
     </Card>

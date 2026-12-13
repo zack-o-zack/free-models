@@ -47,4 +47,23 @@ describe("model card details", () => {
       }).zdr,
     ).toBe(true);
   });
+
+  test("lists unique hosting countries across providers", () => {
+    const compliance = (countries: string[]) => ({
+      zdr: false,
+      noTraining: true,
+      dataRetention: true,
+      countries,
+    });
+    expect(getModelCardDetails(base).countries).toEqual([]);
+    expect(
+      getModelCardDetails({
+        ...base,
+        connections: [
+          { provider: "one", compliance: compliance(["US", "EU"]) },
+          { provider: "two", compliance: compliance(["US"]) },
+        ] as never,
+      }).countries,
+    ).toEqual(["EU", "US"]);
+  });
 });

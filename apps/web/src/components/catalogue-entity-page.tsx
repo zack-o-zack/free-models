@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Layers, Server } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Layers } from "lucide-react";
 import Link from "next/link";
+import { ProviderSpecList } from "@/components/access-term-pills";
 import { BrandImage } from "@/components/brand-image";
 import { CatalogueDirectoryList } from "@/components/catalogue-directory-list";
 import { EntityCards } from "@/components/entity-cards";
@@ -24,6 +25,11 @@ import { toCatalogueModel } from "@/lib/catalogue-model";
 import { getEntityHighlight } from "@/lib/entity-highlight";
 import { formatBenchmarkScore, formatContext } from "@/lib/model-format";
 import type { ModelSummary } from "@/lib/model-types";
+import {
+  getModelCountries,
+  getModelProviderCompliance,
+  modelHasZdr,
+} from "@/lib/provider-compliance";
 import { providerFaviconUrl, publisherFaviconUrl, publisherWebsites } from "@/lib/provider-logos";
 import { entityJsonLd } from "@/lib/seo";
 
@@ -48,13 +54,6 @@ function formatHostname(url: string | null | undefined): string | null {
     return null;
   }
 }
-
-const compactResourceLabels: Record<string, string> = {
-  Documentation: "Docs",
-  "Model catalogue": "Models",
-  "Pricing & free access": "Pricing",
-  "Rate limits": "Limits",
-};
 
 export function CatalogueEntityPage({
   entity,
@@ -90,7 +89,28 @@ export function CatalogueEntityPage({
         providers: [entity.slug, ...model.providers.filter((provider) => provider !== entity.slug)],
       }))
     : entity.models;
-  const reasoning = entity.models.filter((model) => model.supportsReasoning).length;
+  const providerAccess = isProvider
+    ? entity.models
+        .map((model) => model.providerAccess[entity.slug])
+        .find((access) => access !== undefined)
+    : undefined;
+  // ZDR when any model offers it, no ZDR when none does, unknown without compliance data.
+  const providerZdr = !isProvider
+    ? undefined
+    : entity.models.some((model) => modelHasZdr(model, [entity.slug]))
+      ? true
+      : entity.models.some((model) =>
+            model.connections.some(
+              (connection) =>
+                connection.provider === entity.slug &&
+                getModelProviderCompliance(model.id, entity.slug, connection.compliance),
+            ),
+          )
+        ? false
+        : undefined;
+  const providerCountries = isProvider
+    ? [...new Set(entity.models.flatMap((model) => getModelCountries(model, [entity.slug])))].sort()
+    : [];
   const tools = entity.models.filter((model) => model.supportsTools).length;
 
   return (
@@ -124,8 +144,14 @@ export function CatalogueEntityPage({
                 </h1>
               </div>
               <p
+                data-page-title-context
+                className="mt-5 text-lg font-semibold tracking-tight sm:mt-6"
+              >
+                {label}
+              </p>
+              <p
                 data-page-description
-                className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground sm:mt-6"
+                className="mt-2 max-w-xl text-lg leading-8 text-muted-foreground"
               >
                 {entityDescription(entity, kind)}
               </p>
@@ -138,69 +164,40 @@ export function CatalogueEntityPage({
                   Explore {entity.models.length} {entity.models.length === 1 ? "model" : "models"}{" "}
                   <ArrowDown aria-hidden="true" />
                 </Button>
-                {highlight && (
-                  <div className="flex w-fit min-w-[17rem] max-w-sm flex-wrap items-baseline gap-x-4 gap-y-2 rounded-2xl bg-card px-6 py-4">
-                    <span className="text-sm text-muted-foreground">{highlight.label}</span>
-                    <span className="text-lg font-semibold">
-                      {highlight.unit === "tokens"
-                        ? `${formatContext(highlight.value)} tokens`
-                        : highlight.unit === "models"
-                          ? `${highlight.value} ${highlight.value === 1 ? "model" : "models"}`
-                          : formatBenchmarkScore(highlight.value)}
-                    </span>
-                  </div>
+                {isProvider && websiteUrl && (
+                  <Button
+                    className="h-15 shrink-0 gap-4 px-6"
+                    variant="outline"
+                    render={<a href={websiteUrl} rel="noreferrer" target="_blank" />}
+                    nativeButton={false}
+                  >
+                    Get API key <ArrowUpRight aria-hidden="true" />
+                  </Button>
                 )}
               </div>
-              {docs.length > 0 && (
-                <nav
-                  aria-label={`${entity.name} resources`}
-                  className="mt-8 flex min-w-0 w-full max-w-[36rem] flex-wrap gap-x-5 gap-y-1"
-                >
-                  {docs.map((doc) => (
-                    <a
-                      key={doc.url}
-                      href={doc.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-10 items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                    >
-                      {compactResourceLabels[doc.label] ?? doc.label}{" "}
-                      <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </a>
-                  ))}
-                </nav>
-              )}
             </div>
             <aside
               aria-label={`${entity.name} overview`}
               className="overflow-hidden rounded-[24px] bg-card shadow-xs lg:col-start-2 lg:row-start-1"
             >
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border/70 pb-4">
-                  <p
-                    data-page-title-context
-                    className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase"
-                  >
-                    {isProvider ? <Server className="size-4" /> : <BookOpen className="size-4" />}
-                    <span>{label}</span>
-                  </p>
-                  {websiteUrl && websiteHostname && (
-                    <a
-                      href={websiteUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                    >
-                      <span>{websiteHostname}</span>
-                      <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
-                    </a>
-                  )}
-                </div>
-                <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8">
+                <dl className="grid grid-cols-2 gap-x-5 gap-y-8">
                   {[
                     { label: "Free models", value: entity.models.length },
                     { label: isProvider ? "Publishers" : "API providers", value: related.length },
-                    { label: "With reasoning", value: reasoning },
+                    ...(highlight
+                      ? [
+                          {
+                            label: highlight.label,
+                            value:
+                              highlight.unit === "tokens"
+                                ? formatContext(highlight.value)
+                                : highlight.unit === "models"
+                                  ? highlight.value
+                                  : formatBenchmarkScore(highlight.value),
+                          },
+                        ]
+                      : []),
                     { label: "With tool calling", value: tools },
                   ].map((stat) => (
                     <div key={stat.label} className="flex flex-col-reverse gap-2">
@@ -211,6 +208,17 @@ export function CatalogueEntityPage({
                     </div>
                   ))}
                 </dl>
+                <ProviderSpecList
+                  access={isProvider ? (providerAccess ?? null) : undefined}
+                  className="mt-8 border-t border-border/70"
+                  countries={providerCountries}
+                  website={
+                    !isProvider && websiteUrl && websiteHostname
+                      ? { url: websiteUrl, hostname: websiteHostname }
+                      : null
+                  }
+                  zdr={providerZdr}
+                />
               </div>
             </aside>
           </div>

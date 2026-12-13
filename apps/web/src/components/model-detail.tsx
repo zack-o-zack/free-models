@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { BrainCircuit, ExternalLink, FileText, Gauge, Layers, Server } from "lucide-react";
 import Link from "next/link";
+import { AccessTermPills } from "@/components/access-term-pills";
 import { ConnectionCompliancePills } from "@/components/connection-compliance-pills";
 import { CopyButton } from "@/components/copy-button";
 import { LimitTerm } from "@/components/limit-term";
@@ -153,6 +154,14 @@ export function ModelDetail({
                         </div>
                         <Card className="flex flex-col overflow-hidden bg-background py-2 px-1">
                           <div className="space-y-8 p-3">
+                            {model.providerAccess[provider] && (
+                              <div className="space-y-3">
+                                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
+                                  Access &amp; Terms
+                                </p>
+                                <AccessTermPills access={model.providerAccess[provider]} />
+                              </div>
+                            )}
                             {connections.map((connection, idx) => (
                               <div className="space-y-3" key={connection.modelId}>
                                 {connections.length > 1 && (

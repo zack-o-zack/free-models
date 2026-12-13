@@ -15,6 +15,7 @@ test("catalogue payload preserves mixed funding labels without shipping API setu
     providers: ["host"],
     providerNames: {},
     providerDocs: {},
+    providerAccess: {},
     supportsReasoning: false,
     supportsTools: true,
     isStealth: false,

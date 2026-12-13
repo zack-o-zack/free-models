@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ModelSummary } from "@/lib/model-types";
+import { parseProviderAccess, type RawProviderAccess } from "@/lib/provider-access";
 
 export const MODEL_CATALOGUE_URL = "https://static.zackozack.com/free-models.json";
 
@@ -44,6 +45,7 @@ interface RawModel {
 interface RawProvider {
   name?: string;
   offers?: RawOffer[];
+  access?: RawProviderAccess;
   doc?: {
     overview?: string;
     models?: string;
@@ -197,6 +199,12 @@ function toModelSummary(model: RawModel): ModelSummary {
             rateLimit: details.doc?.rate_limit,
           },
         ]),
+    ),
+    providerAccess: Object.fromEntries(
+      providerEntries.flatMap(([provider, details]) => {
+        const access = parseProviderAccess(details.access);
+        return access ? [[provider, access]] : [];
+      }),
     ),
     supportedParameters,
     supportsReasoning:

@@ -1,0 +1,87 @@
+{
+  "providers": {
+    "anyapi": {
+      "card_required": false,
+      "sources": [{ "url": "https://anyapi.ai/pricing", "checked": "2026-12-13" }]
+    },
+    "bazaarlink": {
+      "card_required": false,
+      "commercial_use": "allowed",
+      "sources": [
+        { "url": "https://bazaarlink.ai/en/faq", "checked": "2026-12-13" },
+        { "url": "https://bazaarlink.ai/en/terms", "checked": "2026-12-13" }
+      ]
+    },
+    "cloudflare": {
+      "card_required": false,
+      "commercial_use": "allowed",
+      "sources": [
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+          "checked": "2026-12-13"
+        },
+        { "url": "https://www.cloudflare.com/terms/", "checked": "2026-12-13" }
+      ]
+    },
+    "cohere": {
+      "card_required": false,
+      "commercial_use": "non_commercial",
+      "sources": [{ "url": "https://cohere.com/pricing", "checked": "2026-12-13" }]
+    },
+    "gemini": {
+      "card_required": false,
+      "sources": [{ "url": "https://aistudio.google.com/docs/billing", "checked": "2026-12-13" }]
+    },
+    "groq": {
+      "card_required": false,
+      "commercial_use": "allowed",
+      "sources": [
+        { "url": "https://console.groq.com/docs/billing-faqs", "checked": "2026-12-13" },
+        { "url": "https://console.groq.com/docs/legal/services-agreement", "checked": "2026-12-13" }
+      ]
+    },
+    "kilo": {
+      "card_required": false,
+      "commercial_use": "allowed",
+      "sources": [
+        { "url": "https://kilo.ai/docs/gateway/authentication", "checked": "2026-12-13" },
+        { "url": "https://kilo.ai/terms", "checked": "2026-12-13" }
+      ]
+    },
+    "llm7": {
+      "commercial_use": "non_commercial",
+      "sources": [
+        { "url": "https://github.com/chigwell/llm7.io/blob/main/TERMS.md", "checked": "2026-12-13" }
+      ]
+    },
+    "nous": {
+      "commercial_use": "allowed",
+      "sources": [{ "url": "https://portal.nousresearch.com/terms", "checked": "2026-12-13" }]
+    },
+    "nvidia": {
+      "commercial_use": "non_commercial",
+      "sources": [
+        {
+          "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+          "checked": "2026-12-13"
+        }
+      ]
+    },
+    "requesty": {
+      "card_required": false,
+      "commercial_use": "allowed",
+      "sources": [
+        { "url": "https://docs.requesty.ai/quickstart", "checked": "2026-12-13" },
+        { "url": "https://www.requesty.ai/terms", "checked": "2026-12-13" }
+      ]
+    },
+    "routeway": {
+      "commercial_use": "allowed",
+      "sources": [{ "url": "https://routeway.ai/terms", "checked": "2026-12-13" }]
+    },
+    "vercel": {
+      "card_required": true,
+      "sources": [{ "url": "https://vercel.com/docs/ai-gateway/faq", "checked": "2026-12-13" }]
+    }
+  }
+}

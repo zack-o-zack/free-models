@@ -1,5 +1,5 @@
 import type { CatalogueModel } from "@/lib/model-types";
-import { modelHasZdr } from "@/lib/provider-compliance";
+import { getModelCountries, modelHasZdr } from "@/lib/provider-compliance";
 
 const OUTPUT_DETAIL_TYPES = new Set(["image", "speech", "realtime", "video"]);
 
@@ -7,6 +7,8 @@ export interface ModelCardDetails {
   readonly embeddingDimensions: string | null;
   readonly outputs: string | null;
   readonly zdr: boolean;
+  /** Unique hosting country codes across the model's providers, sorted. */
+  readonly countries: readonly string[];
 }
 
 const titleCase = (value: string) =>
@@ -38,5 +40,6 @@ export function getModelCardDetails(
         ? model.outputModalities.map(titleCase).join(", ")
         : null,
     zdr: modelHasZdr(model),
+    countries: [...getModelCountries(model)].sort(),
   };
 }

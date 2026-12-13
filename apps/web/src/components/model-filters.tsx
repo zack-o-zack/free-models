@@ -4,7 +4,9 @@ import type { LucideIcon } from "lucide-react";
 import {
   AudioLines,
   BookText,
+  BriefcaseBusiness,
   CircleHelp,
+  CreditCard,
   File,
   FileText,
   ImageIcon,
@@ -57,6 +59,10 @@ interface ModelFiltersProps {
   regionOptions: RegionFilterOption[];
   zdrOnly: boolean;
   zdrCount?: number;
+  noCardOnly: boolean;
+  noCardCount?: number;
+  commercialOnly: boolean;
+  commercialCount?: number;
   contextRange: [number, number];
   contextSteps: number[];
   artificialAnalysisOptions: BenchmarkFilterOption[];
@@ -76,6 +82,8 @@ interface ModelFiltersProps {
   onToggleProvider: (provider: string) => void;
   onToggleRegion: (region: string) => void;
   onToggleZdr: () => void;
+  onToggleNoCard: () => void;
+  onToggleCommercial: () => void;
   onContextRangeChange: (range: [number, number]) => void;
   onClear: () => void;
 }
@@ -193,6 +201,10 @@ export function ModelFilters({
   regionOptions,
   zdrOnly,
   zdrCount,
+  noCardOnly,
+  noCardCount,
+  commercialOnly,
+  commercialCount,
   contextRange,
   contextSteps,
   artificialAnalysisOptions,
@@ -212,6 +224,8 @@ export function ModelFilters({
   onToggleProvider,
   onToggleRegion,
   onToggleZdr,
+  onToggleNoCard,
+  onToggleCommercial,
   onContextRangeChange,
   onClear,
 }: ModelFiltersProps) {
@@ -259,6 +273,7 @@ export function ModelFilters({
         className="min-h-0 flex-1"
         defaultValue={[
           "context",
+          "access",
           "privacy",
           "regions",
           "inputs",
@@ -407,6 +422,42 @@ export function ModelFilters({
                 onToggle={() => setPublishersExpanded((expanded) => !expanded)}
               />
             )}
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="access">
+          <AccordionTrigger>Access &amp; terms</AccordionTrigger>
+          <AccordionContent className="grid gap-3 px-1 pt-1">
+            <label
+              className="flex cursor-pointer items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground"
+              htmlFor={`${idPrefix}-access-no-card`}
+            >
+              <Checkbox
+                checked={noCardOnly}
+                id={`${idPrefix}-access-no-card`}
+                onCheckedChange={onToggleNoCard}
+              />
+              <CreditCard aria-hidden="true" className="size-4" />
+              <span className="min-w-0 flex-1 truncate">No credit card</span>
+              {typeof noCardCount === "number" && (
+                <span className="text-xs font-mono text-muted-foreground">{noCardCount}</span>
+              )}
+            </label>
+            <label
+              className="flex cursor-pointer items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground"
+              htmlFor={`${idPrefix}-access-commercial`}
+            >
+              <Checkbox
+                checked={commercialOnly}
+                id={`${idPrefix}-access-commercial`}
+                onCheckedChange={onToggleCommercial}
+              />
+              <BriefcaseBusiness aria-hidden="true" className="size-4" />
+              <span className="min-w-0 flex-1 truncate">Commercial use allowed</span>
+              {typeof commercialCount === "number" && (
+                <span className="text-xs font-mono text-muted-foreground">{commercialCount}</span>
+              )}
+            </label>
           </AccordionContent>
         </AccordionItem>
 

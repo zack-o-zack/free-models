@@ -1,3 +1,4 @@
+import type { ProviderAccess, ProviderAccessFlags } from "./provider-access";
 import type { ProviderCompliance } from "./provider-compliance";
 
 export interface DesignArenaBenchmark {
@@ -37,6 +38,8 @@ export interface ModelSummary {
   providerNames: Record<string, string>;
   connections: ModelConnection[];
   providerDocs: Record<string, ProviderDoc>;
+  /** Reviewed free-offering terms per provider; providers without a review are absent. */
+  providerAccess: Record<string, ProviderAccess>;
   supportedParameters: string[];
   supportsReasoning: boolean;
   supportsTools: boolean;
@@ -52,6 +55,11 @@ export interface ModelSummary {
   designArena: DesignArenaBenchmark[];
 }
 
-export type CatalogueModel = Omit<ModelSummary, "connections" | "supportedParameters"> & {
+export type CatalogueModel = Omit<
+  ModelSummary,
+  "connections" | "supportedParameters" | "providerAccess"
+> & {
   connections: Pick<ModelConnection, "provider" | "funding" | "compliance">[];
+  /** Access flags without sources, to keep the client catalogue small. */
+  providerAccess: Record<string, ProviderAccessFlags>;
 };

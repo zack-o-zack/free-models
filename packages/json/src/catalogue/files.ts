@@ -10,6 +10,7 @@ export interface CataloguePaths {
   readonly mappingsDirectory: string;
   readonly snapshotsDirectory: string;
   readonly topics: string;
+  readonly providerAccess: string;
   readonly unresolved: string;
   readonly publicCatalogue: string;
   readonly changelog: string;
@@ -30,6 +31,7 @@ export function cataloguePaths(workspace: string): CataloguePaths {
     mappingsDirectory,
     snapshotsDirectory,
     topics: join(dataDirectory, "topics.json"),
+    providerAccess: join(dataDirectory, "provider-access.json"),
     unresolved: join(dataDirectory, "unresolved.json"),
     publicCatalogue: join(absoluteWorkspace, "free-models.json"),
     changelog: join(dataDirectory, "changelog.json"),
