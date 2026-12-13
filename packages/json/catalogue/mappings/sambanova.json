@@ -1,0 +1,7 @@
+{
+  "provider": "sambanova",
+  "mappings": {
+    "gemma-4-31B-it": "google/gemma-4-31b-it",
+    "gpt-oss-120b": "openai/gpt-oss-120b"
+  }
+}

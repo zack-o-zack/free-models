@@ -1,0 +1,72 @@
+{
+  "provider": "sambanova",
+  "name": "SambaNova",
+  "doc": {
+    "models": "https://docs.sambanova.ai/docs/en/models/sambacloud-models",
+    "overview": "https://docs.sambanova.ai/docs/en/get-started/overview",
+    "pricing": "https://cloud.sambanova.ai/plans/pricing",
+    "rate_limit": "https://docs.sambanova.ai/docs/en/models/rate-limits"
+  },
+  "offers": [
+    {
+      "model_id": "gemma-4-31B-it",
+      "name": "Gemma 4 31b it",
+      "connection": {
+        "auth": {
+          "env": [
+            "SAMBANOVA_API_KEY"
+          ]
+        },
+        "base_url": "https://api.sambanova.ai/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "20 req / min",
+          "20 req / day",
+          "200k tok / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [
+          "sambanova"
+        ],
+        "description": "Prompts kept up to 30 days for abuse monitoring; not used for training"
+      }
+    },
+    {
+      "model_id": "gpt-oss-120b",
+      "name": "Gpt oss 120b",
+      "connection": {
+        "auth": {
+          "env": [
+            "SAMBANOVA_API_KEY"
+          ]
+        },
+        "base_url": "https://api.sambanova.ai/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "20 req / min",
+          "20 req / day",
+          "200k tok / day"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [
+          "sambanova"
+        ],
+        "description": "Prompts kept up to 30 days for abuse monitoring; not used for training"
+      }
+    }
+  ]
+}

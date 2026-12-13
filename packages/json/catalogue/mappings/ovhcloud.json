@@ -1,0 +1,7 @@
+{
+  "provider": "ovhcloud",
+  "mappings": {
+    "Qwen3Guard-Gen-0.6B": "qwen/qwen3guard-gen-0.6b",
+    "Qwen3Guard-Gen-8B": "qwen/qwen3guard-gen-8b"
+  }
+}
