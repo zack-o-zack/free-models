@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Bot,
-  BrainCircuit,
-  Code2,
-  EyeOff,
-  Gauge,
-  Layers,
-  Ruler,
-  Server,
-  ShieldCheck,
-} from "lucide-react";
+import { Bot, BrainCircuit, Code2, EyeOff, Gauge, Layers, Ruler, Server } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, memo } from "react";
@@ -153,13 +143,6 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
                     value={details.outputs}
                   />
                 )}
-                {details.zdr && (
-                  <BenchmarkMetric
-                    icon={ShieldCheck}
-                    label="Zero data retention available from at least one provider"
-                    value="ZDR"
-                  />
-                )}
                 {model.intelligenceScore !== null && (
                   <BenchmarkMetric
                     icon={BrainCircuit}
@@ -203,7 +186,12 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
               fundingLabel={getProviderFundingLabel(model.connections, provider)}
             />
           ))}
-          <AccessTermIcons access={modelAccessHighlights(model)} className="ml-auto" />
+          <AccessTermIcons
+            access={modelAccessHighlights(model)}
+            className="ml-auto"
+            countries={details.countries}
+            zdr={details.zdr}
+          />
         </div>
       </CardContent>
     </Card>

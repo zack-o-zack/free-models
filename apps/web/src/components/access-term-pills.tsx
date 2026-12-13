@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowUpRight, Ban, BriefcaseBusiness, Check, CircleHelp, CreditCard } from "lucide-react";
+import {
+  ArrowUpRight,
+  Ban,
+  BriefcaseBusiness,
+  Check,
+  CircleHelp,
+  CreditCard,
+  ShieldCheck,
+} from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -145,30 +153,73 @@ export function AccessTermPills({
   );
 }
 
-/** Compact icons for model lists. Shows only verified terms. */
+/**
+ * Compact icons for model lists: hosting countries, zero data retention and the verified
+ * positive access terms, each named in a tooltip.
+ */
 export function AccessTermIcons({
   access,
+  zdr = false,
+  countries = [],
   className,
 }: {
   access?: ProviderAccessFlags;
+  /** True when at least one provider offers zero data retention for the model. */
+  zdr?: boolean;
+  /** Unique hosting country codes across the model's providers. */
+  countries?: readonly string[];
   className?: string;
 }) {
   const terms = accessTerms(access).filter(({ tone }) => tone !== "unknown");
-  if (terms.length === 0) return null;
+  const chips: { key: string; label: string; content: React.ReactNode; tone: string }[] = [
+    ...countries.map((code) => ({
+      key: `country-${code}`,
+      label: `Hosted in ${getCountryName(code)}`,
+      content: <span className="text-sm leading-none">{countryCodeToFlag(code)}</span>,
+      tone: "",
+    })),
+    ...(zdr
+      ? [
+          {
+            key: "zdr",
+            label: "Zero data retention available from at least one provider",
+            content: <ShieldCheck aria-hidden="true" className="size-3.5 stroke-[1.8]" />,
+            tone: iconToneClasses.positive,
+          },
+        ]
+      : []),
+    ...terms.map(({ key, label, tone, icon: Icon }) => ({
+      key,
+      label,
+      content: <Icon aria-hidden="true" className="size-3.5 stroke-[1.8]" />,
+      tone: iconToneClasses[tone],
+    })),
+  ];
+  if (chips.length === 0) return null;
   return (
-    <span className={cn("inline-flex items-center gap-1", className)}>
-      {terms.map(({ key, label, tone, icon: Icon }) => (
-        <span
-          aria-label={label}
-          className={cn("grid size-6 place-items-center rounded-full", iconToneClasses[tone])}
-          key={key}
-          role="img"
-          title={label}
-        >
-          <Icon aria-hidden="true" className="size-3.5 stroke-[1.8]" />
-        </span>
-      ))}
-    </span>
+    <TooltipProvider delay={100}>
+      <span className={cn("inline-flex items-center gap-1", className)}>
+        {chips.map(({ key, label, content, tone }) => (
+          <Tooltip key={key}>
+            <TooltipTrigger
+              render={
+                <button
+                  aria-label={label}
+                  className={cn(
+                    "grid size-6 cursor-default place-items-center rounded-full select-none focus-visible:ring-1 focus-visible:ring-ring",
+                    tone,
+                  )}
+                  type="button"
+                />
+              }
+            >
+              {content}
+            </TooltipTrigger>
+            <TooltipContent side="top">{label}</TooltipContent>
+          </Tooltip>
+        ))}
+      </span>
+    </TooltipProvider>
   );
 }
 
