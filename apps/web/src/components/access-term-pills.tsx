@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, BriefcaseBusiness, CircleHelp, CreditCard } from "lucide-react";
+import { ArrowUpRight, Ban, BriefcaseBusiness, Check, CircleHelp, CreditCard } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -11,6 +11,7 @@ import {
   type ProviderAccess,
   type ProviderAccessFlags,
 } from "@/lib/provider-access";
+import { countryCodeToFlag, getCountryName } from "@/lib/provider-compliance";
 import { cn } from "@/lib/utils";
 
 /** Lucide has no crossed-out card, so this follows its 24px stroke grid. */
@@ -168,5 +169,191 @@ export function AccessTermIcons({
         </span>
       ))}
     </span>
+  );
+}
+
+type SpecTone = "positive" | "neutral" | "negative" | "unknown";
+
+const specToneClasses: Record<SpecTone, string> = {
+  positive: "text-positive",
+  neutral: "text-foreground",
+  negative: "text-destructive",
+  unknown: "font-normal text-muted-foreground",
+};
+
+interface SpecValue {
+  readonly text: string;
+  readonly tone: SpecTone;
+  readonly hint: string;
+}
+
+const NOT_VERIFIED = "Not verified";
+
+function cardSpec(cardRequired: boolean | undefined): SpecValue {
+  if (cardRequired === false)
+    return {
+      text: "Not required",
+      tone: "positive",
+      hint: "The free offer works without a payment card.",
+    };
+  if (cardRequired === true)
+    return {
+      text: "Required",
+      tone: "neutral",
+      hint: "Add a payment card before using the free offer.",
+    };
+  return {
+    text: NOT_VERIFIED,
+    tone: "unknown",
+    hint: "We have not checked whether a card is needed.",
+  };
+}
+
+function zdrSpec(zdr: boolean | undefined): SpecValue {
+  if (zdr === true)
+    return {
+      text: "Available",
+      tone: "positive",
+      hint: "At least one free model keeps no prompts or responses.",
+    };
+  if (zdr === false)
+    return {
+      text: "Not offered",
+      tone: "neutral",
+      hint: "No free model on this provider offers zero data retention.",
+    };
+  return {
+    text: NOT_VERIFIED,
+    tone: "unknown",
+    hint: "No published data policy for these models.",
+  };
+}
+
+function commercialSpec(commercialUse: ProviderAccessFlags["commercialUse"]): SpecValue {
+  if (commercialUse === "allowed")
+    return {
+      text: "Allowed",
+      tone: "positive",
+      hint: "The provider's terms allow commercial use of the free offer.",
+    };
+  if (commercialUse === "non_commercial")
+    return {
+      text: "Non-commercial only",
+      tone: "negative",
+      hint: "The provider's terms limit the free offer to non-commercial use.",
+    };
+  return {
+    text: NOT_VERIFIED,
+    tone: "unknown",
+    hint: "We have not checked this provider's commercial-use terms.",
+  };
+}
+
+function SpecRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-12 items-center justify-between gap-4 py-2.5">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="flex min-w-0 items-center justify-end gap-1.5 text-right font-medium">
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+function SpecText({ value }: { value: SpecValue }) {
+  return (
+    <span
+      className={cn("inline-flex items-center gap-1.5", specToneClasses[value.tone])}
+      title={value.hint}
+    >
+      {value.tone === "positive" && <Check aria-hidden="true" className="size-4 stroke-[2.2]" />}
+      {value.text}
+    </span>
+  );
+}
+
+/**
+ * Spec sheet for the provider overview card. Each row pairs a label with one value, so
+ * verified, negative and unverified terms read the same way and line up for scanning.
+ */
+export function ProviderSpecList({
+  website,
+  access,
+  zdr,
+  countries,
+  className,
+}: {
+  website?: { url: string; hostname: string } | null;
+  /** Omit for pages that are not providers; the access rows are then left out. */
+  access?: ProviderAccessFlags | null;
+  /** True when any model offers ZDR, false when none does, undefined when unknown. */
+  zdr?: boolean;
+  /** Unique hosting country codes across the provider's models. */
+  countries?: readonly string[];
+  className?: string;
+}) {
+  const showAccess = access !== undefined;
+  if (!website && !showAccess) return null;
+  return (
+    <dl className={cn("divide-y divide-border/70 text-sm", className)}>
+      {website && (
+        <SpecRow label="Website">
+          <a
+            className="inline-flex min-w-0 items-center gap-1 text-foreground underline-offset-4 hover:underline"
+            href={website.url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <span className="truncate">{website.hostname}</span>
+            <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
+          </a>
+        </SpecRow>
+      )}
+      {showAccess && (
+        <>
+          <SpecRow label="Hosted in">
+            {countries && countries.length > 0 ? (
+              <span className="-mr-1.5 flex items-center">
+                <TooltipProvider delay={100}>
+                  {countries.map((code) => (
+                    <Tooltip key={code}>
+                      <TooltipTrigger
+                        render={
+                          <button
+                            aria-label={getCountryName(code)}
+                            className="grid size-7 cursor-default place-items-center rounded-full text-base leading-none select-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring"
+                            type="button"
+                          />
+                        }
+                      >
+                        {countryCodeToFlag(code)}
+                      </TooltipTrigger>
+                      <TooltipContent side="top">{getCountryName(code)}</TooltipContent>
+                    </Tooltip>
+                  ))}
+                </TooltipProvider>
+              </span>
+            ) : (
+              <SpecText
+                value={{
+                  text: NOT_VERIFIED,
+                  tone: "unknown",
+                  hint: "No published hosting region.",
+                }}
+              />
+            )}
+          </SpecRow>
+          <SpecRow label="Credit card">
+            <SpecText value={cardSpec(access?.cardRequired)} />
+          </SpecRow>
+          <SpecRow label="Zero data retention">
+            <SpecText value={zdrSpec(zdr)} />
+          </SpecRow>
+          <SpecRow label="Commercial use">
+            <SpecText value={commercialSpec(access?.commercialUse)} />
+          </SpecRow>
+        </>
+      )}
+    </dl>
   );
 }
