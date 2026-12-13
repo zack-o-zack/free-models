@@ -4744,9 +4744,9 @@
         },
         "per_request_limits": null,
         "pricing": {
-          "completion": "0.0000001992",
-          "input_cache_read": "0.000000000996",
-          "prompt": "0.0000000498"
+          "completion": "0.00000042",
+          "input_cache_read": "0.0000000042",
+          "prompt": "0.00000014"
         },
         "reasoning": {
           "default_effort": "high",
@@ -14562,8 +14562,8 @@
         },
         "per_request_limits": null,
         "pricing": {
-          "completion": "0.0000006",
-          "input_cache_read": "0.000000015",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075",
           "overrides": [
             {
               "completion": "0.0000003",
@@ -14580,7 +14580,7 @@
               "utc_start": 100
             }
           ],
-          "prompt": "0.00000015"
+          "prompt": "0.000000075"
         },
         "reasoning": {
           "default_effort": "max",
@@ -25578,9 +25578,9 @@
         },
         "per_request_limits": null,
         "pricing": {
-          "completion": "0.00000196",
-          "input_cache_read": "0.000000059",
-          "prompt": "0.00000006"
+          "completion": "0.00000135",
+          "input_cache_read": "0.000000018",
+          "prompt": "0.00000004"
         },
         "reasoning": {
           "default_effort": "xhigh",
@@ -25622,7 +25622,7 @@
         "top_provider": {
           "context_length": 262144,
           "is_moderated": false,
-          "max_completion_tokens": 235929
+          "max_completion_tokens": 65536
         }
       }
     },
@@ -30856,7 +30856,7 @@
           "/api/v1/messages",
           "/api/v1/responses"
         ],
-        "expiration_date": null,
+        "expiration_date": "2026-12-31",
         "hugging_face_id": "zai-org/GLM-4.7",
         "is_open_weight": true,
         "knowledge_cutoff": null,
@@ -30865,9 +30865,9 @@
         },
         "per_request_limits": null,
         "pricing": {
-          "completion": "0.00000175",
-          "input_cache_read": "0.00000008",
-          "prompt": "0.0000004"
+          "completion": "0.0000022",
+          "input_cache_read": "0.00000011",
+          "prompt": "0.0000006"
         },
         "reasoning": {
           "default_enabled": true,
