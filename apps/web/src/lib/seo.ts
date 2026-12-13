@@ -237,8 +237,8 @@ export function changelogJsonLd() {
   };
 }
 
-export function termsJsonLd(description: string) {
-  const url = absoluteUrl("/terms");
+export function legalPageJsonLd(name: string, path: string, description: string) {
+  const url = absoluteUrl(path);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -246,7 +246,7 @@ export function termsJsonLd(description: string) {
         "@type": "WebPage",
         "@id": url,
         url,
-        name: "Terms & Conditions",
+        name,
         description: contentSnippet(description),
         inLanguage: "en",
         isPartOf: { "@id": absoluteUrl("/#website") },
@@ -257,7 +257,7 @@ export function termsJsonLd(description: string) {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Terms & Conditions", item: url },
+          { "@type": "ListItem", position: 2, name, item: url },
         ],
       },
     ],

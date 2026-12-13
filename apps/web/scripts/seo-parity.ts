@@ -198,7 +198,8 @@ export function assertContentParity(page: Awaited<ReturnType<typeof readPage>>, 
   const isModel = file.startsWith("models/");
   const isDirectory =
     file === "providers.html" || file === "publishers.html" || file === "changelog.html";
-  const hasCatalogue = !isModel && !isDirectory && file !== "terms.html";
+  const isLegal = file === "terms.html" || file === "privacy.html";
+  const hasCatalogue = !isModel && !isDirectory && !isLegal;
   const canonical = page.canonicals[0];
   equal(page.h1Count, 1, "expected one visible main heading");
   equal(page.descriptionCount, 1, "expected one visible page description");
@@ -247,7 +248,7 @@ export function assertContentParity(page: Awaited<ReturnType<typeof readPage>>, 
     return;
   }
   const schema = page.schemas.find(
-    (item) => item["@type"] === (isModel || file === "terms.html" ? "WebPage" : "CollectionPage"),
+    (item) => item["@type"] === (isModel || isLegal ? "WebPage" : "CollectionPage"),
   );
   if (!isDirectory) {
     check(schema, "missing page schema");
