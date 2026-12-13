@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Layers, Server } from "lucide-react";
 import Link from "next/link";
+import { AccessTermPills } from "@/components/access-term-pills";
 import { BrandImage } from "@/components/brand-image";
 import { CatalogueDirectoryList } from "@/components/catalogue-directory-list";
 import { EntityCards } from "@/components/entity-cards";
@@ -90,6 +91,11 @@ export function CatalogueEntityPage({
         providers: [entity.slug, ...model.providers.filter((provider) => provider !== entity.slug)],
       }))
     : entity.models;
+  const providerAccess = isProvider
+    ? entity.models
+        .map((model) => model.providerAccess[entity.slug])
+        .find((access) => access !== undefined)
+    : undefined;
   const reasoning = entity.models.filter((model) => model.supportsReasoning).length;
   const tools = entity.models.filter((model) => model.supportsTools).length;
 
@@ -129,6 +135,7 @@ export function CatalogueEntityPage({
               >
                 {entityDescription(entity, kind)}
               </p>
+              {providerAccess && <AccessTermPills access={providerAccess} className="mt-5" />}
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button
                   className="h-15 shrink-0 gap-4 px-6"

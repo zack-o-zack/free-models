@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, memo } from "react";
 
+import { AccessTermIcons } from "@/components/access-term-pills";
 import { BenchmarkMetric, ModalityMetric } from "@/components/benchmark-metric";
 import { BrandImage } from "@/components/brand-image";
 import { DesignArenaPopover } from "@/components/design-arena-popover";
@@ -28,6 +29,7 @@ import { formatBenchmarkScore, formatContext, modelDisplayName } from "@/lib/mod
 import { getProviderFundingLabel } from "@/lib/model-funding";
 import { modelHref } from "@/lib/model-path";
 import type { CatalogueModel } from "@/lib/model-types";
+import { modelAccessHighlights } from "@/lib/provider-access";
 import { publisherFaviconUrl } from "@/lib/provider-logos";
 
 function initials(value: string): string {
@@ -201,6 +203,7 @@ export const ModelCard = memo(function ModelCard({ model }: { model: CatalogueMo
               fundingLabel={getProviderFundingLabel(model.connections, provider)}
             />
           ))}
+          <AccessTermIcons access={modelAccessHighlights(model)} className="ml-auto" />
         </div>
       </CardContent>
     </Card>

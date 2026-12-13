@@ -85,6 +85,7 @@ describe("getBestIndexes", () => {
     providerNames: {},
     connections: [],
     providerDocs: {},
+    providerAccess: {},
     supportedParameters: [],
     supportsReasoning: false,
     supportsTools: false,

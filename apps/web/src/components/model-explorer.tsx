@@ -60,6 +60,7 @@ import {
 } from "@/lib/model-sort";
 import { getModelTypeTabs, modelTypeTab, OTHER_MODEL_TYPE } from "@/lib/model-type-tabs";
 import type { CatalogueModel } from "@/lib/model-types";
+import { modelHasCommercialOffer, modelHasNoCardOffer } from "@/lib/provider-access";
 import { getModelCountries, modelHasZdr } from "@/lib/provider-compliance";
 import { getProviderName } from "@/lib/provider-logos";
 
@@ -128,12 +129,16 @@ export function ModelExplorer({
     {},
   );
   const [zdrOnly, setZdrOnly] = useState(false);
+  const [noCardOnly, setNoCardOnly] = useState(false);
+  const [commercialOnly, setCommercialOnly] = useState(false);
   const {
     inputs: inputOptions,
     contextSteps,
     regions: regionOptions,
     topics: topicOptions,
     zdrCount,
+    noCardCount,
+    commercialCount,
   } = useMemo(() => getModelFilterOptions(models), [models]);
   const benchmarkOptions = useMemo(() => getBenchmarkFilterOptions(models), [models]);
   const activeBenchmarks = useMemo(
@@ -204,6 +209,8 @@ export function ModelExplorer({
     selectedProviders.length +
     selectedRegions.length +
     (zdrOnly ? 1 : 0) +
+    (noCardOnly ? 1 : 0) +
+    (commercialOnly ? 1 : 0) +
     (isContextFiltered ? 1 : 0);
 
   const typeTabs = useMemo(() => getModelTypeTabs(models), [models]);
@@ -225,6 +232,9 @@ export function ModelExplorer({
           (contextRange[1] === contextSteps.length - 1 || model.contextLength <= maxContext));
 
       const matchesZdr = !zdrOnly || modelHasZdr(model, selectedProviders);
+      const matchesNoCard = !noCardOnly || modelHasNoCardOffer(model, selectedProviders);
+      const matchesCommercial =
+        !commercialOnly || modelHasCommercialOffer(model, selectedProviders);
 
       const matchesRegion =
         selectedRegions.length === 0 ||
@@ -240,6 +250,8 @@ export function ModelExplorer({
           selectedProviders.some((provider) => model.providers.includes(provider))) &&
         matchesContext &&
         matchesZdr &&
+        matchesNoCard &&
+        matchesCommercial &&
         matchesRegion &&
         (selectedTopics.length === 0 ||
           selectedTopics.some((topic) => model.topics.includes(topic))) &&
@@ -248,9 +260,11 @@ export function ModelExplorer({
     });
   }, [
     activeBenchmarks,
+    commercialOnly,
     contextRange,
     contextSteps,
     models,
+    noCardOnly,
     query,
     selectedInputs,
     selectedProviders,
@@ -321,6 +335,14 @@ export function ModelExplorer({
     setZdrOnly((current) => !current);
   }
 
+  function toggleNoCard() {
+    setNoCardOnly((current) => !current);
+  }
+
+  function toggleCommercial() {
+    setCommercialOnly((current) => !current);
+  }
+
   function clearFilters() {
     setSelectedInputs([]);
     setSelectedPublishers([]);
@@ -329,6 +351,8 @@ export function ModelExplorer({
     setSelectedTopics([]);
     setBenchmarkRanges({});
     setZdrOnly(false);
+    setNoCardOnly(false);
+    setCommercialOnly(false);
     setContextRange(null);
   }
 
@@ -345,6 +369,10 @@ export function ModelExplorer({
     topicOptions,
     zdrOnly,
     zdrCount,
+    noCardOnly,
+    noCardCount,
+    commercialOnly,
+    commercialCount,
     contextRange,
     contextSteps,
     inputOptions,
@@ -360,6 +388,8 @@ export function ModelExplorer({
     onToggleRegion: toggleRegion,
     onToggleTopic: toggleTopic,
     onToggleZdr: toggleZdr,
+    onToggleNoCard: toggleNoCard,
+    onToggleCommercial: toggleCommercial,
     onContextRangeChange: setContextRange,
     onClear: clearFilters,
   };

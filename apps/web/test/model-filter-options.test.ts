@@ -27,6 +27,8 @@ test("empty catalogues and missing context have a safe unfiltered range", () => 
     categories: [],
     topics: [],
     zdrCount: 0,
+    noCardCount: 0,
+    commercialCount: 0,
   });
   expect(
     getModelFilterOptions([

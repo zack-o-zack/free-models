@@ -1,5 +1,10 @@
 import type { ModelSummary } from "@/lib/model-types";
 import {
+  modelHasCommercialOffer,
+  modelHasNoCardOffer,
+  type ProviderAccessFlags,
+} from "@/lib/provider-access";
+import {
   countryCodeToFlag,
   getCountryName,
   getModelCountries,
@@ -22,8 +27,9 @@ export interface CategoryFilterOption {
 
 export function getModelFilterOptions(
   models: (Pick<ModelSummary, "inputModalities" | "outputModalities" | "contextLength"> &
-    Partial<Pick<ModelSummary, "modelType" | "topics">> & {
+    Partial<Pick<ModelSummary, "modelType" | "topics" | "providers">> & {
       readonly id?: string;
+      readonly providerAccess?: Readonly<Record<string, ProviderAccessFlags>>;
       readonly connections?: readonly {
         readonly provider: string;
         readonly compliance?: ProviderCompliance;
@@ -39,10 +45,22 @@ export function getModelFilterOptions(
   const categoryCounts = new Map<string, number>();
   const topicCounts = new Map<string, number>();
   let zdrCount = 0;
+  let noCardCount = 0;
+  let commercialCount = 0;
 
   for (const model of models) {
     if (modelHasZdr(model)) {
       zdrCount++;
+    }
+    const accessTarget = {
+      providers: model.providers ?? [],
+      providerAccess: model.providerAccess ?? {},
+    };
+    if (modelHasNoCardOffer(accessTarget)) {
+      noCardCount++;
+    }
+    if (modelHasCommercialOffer(accessTarget)) {
+      commercialCount++;
     }
     const countries = getModelCountries(model);
     for (const country of countries) {
@@ -96,5 +114,7 @@ export function getModelFilterOptions(
     categories,
     topics,
     zdrCount,
+    noCardCount,
+    commercialCount,
   };
 }
