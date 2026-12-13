@@ -119,7 +119,9 @@ export function ConnectionCompliancePills({
               <Clock className="size-3.5 stroke-[1.8]" />
               <span className="font-medium">Limited Retention</span>
             </TooltipTrigger>
-            <TooltipContent side="top">Logs kept up to 30 days</TooltipContent>
+            <TooltipContent side="top">
+              {compliance.description ?? "Logs are kept for a limited time"}
+            </TooltipContent>
           </Tooltip>
         )}
 
