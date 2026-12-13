@@ -458,9 +458,6 @@ export function ModelFilters({
                 <span className="text-xs font-mono text-muted-foreground">{commercialCount}</span>
               )}
             </label>
-            <p className="text-xs leading-5 text-muted-foreground">
-              Providers we have not verified are hidden while a box is checked.
-            </p>
           </AccordionContent>
         </AccordionItem>
 
