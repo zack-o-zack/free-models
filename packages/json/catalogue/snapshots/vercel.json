@@ -2995,6 +2995,66 @@
       }
     },
     {
+      "model_id": "klingai/kling-4.0",
+      "name": "Kling 4.0",
+      "connection": {
+        "auth": {
+          "env": [
+            "AI_GATEWAY_API_KEY"
+          ]
+        },
+        "base_url": "https://ai-gateway.vercel.sh",
+        "model_type": "video",
+        "protocol": "vercel-ai-gateway"
+      },
+      "limits": {
+        "terms": [
+          "Free with $5 monthly credits"
+        ],
+        "funding": "monthly_credits"
+      }
+    },
+    {
+      "model_id": "klingai/kling-4.0-flash",
+      "name": "Kling 4.0 Flash",
+      "connection": {
+        "auth": {
+          "env": [
+            "AI_GATEWAY_API_KEY"
+          ]
+        },
+        "base_url": "https://ai-gateway.vercel.sh",
+        "model_type": "video",
+        "protocol": "vercel-ai-gateway"
+      },
+      "limits": {
+        "terms": [
+          "Free with $5 monthly credits"
+        ],
+        "funding": "monthly_credits"
+      }
+    },
+    {
+      "model_id": "klingai/kling-image-4.0",
+      "name": "Kling Image 4.0",
+      "connection": {
+        "auth": {
+          "env": [
+            "AI_GATEWAY_API_KEY"
+          ]
+        },
+        "base_url": "https://ai-gateway.vercel.sh",
+        "model_type": "image",
+        "protocol": "vercel-ai-gateway"
+      },
+      "limits": {
+        "terms": [
+          "Free with $5 monthly credits"
+        ],
+        "funding": "monthly_credits"
+      }
+    },
+    {
       "model_id": "liquid/d1.2",
       "name": "Liquid d1.2",
       "connection": {
@@ -6595,25 +6655,6 @@
           "Free with $5 monthly credits"
         ],
         "funding": "monthly_credits"
-      }
-    },
-    {
-      "model_id": "subquadratic/subq-savant-1.4",
-      "name": "SubQ Savant 1.4",
-      "connection": {
-        "auth": {
-          "env": [
-            "AI_GATEWAY_API_KEY"
-          ]
-        },
-        "base_url": "https://ai-gateway.vercel.sh/v1",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "Free — no credits used"
-        ],
-        "funding": "no_credits"
       }
     },
     {

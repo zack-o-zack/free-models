@@ -277,6 +277,66 @@
         "description": "Free models may log prompts and outputs",
         "conditional": true
       }
+    },
+    {
+      "model_id": "upstage/solar-mini-4-5-free",
+      "name": "Upstage: Solar Mini 4.5 (free)",
+      "connection": {
+        "auth": {
+          "env": [
+            "KILO_API_KEY"
+          ]
+        },
+        "base_url": "https://api.kilo.ai/api/gateway",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "200 req / hour"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [
+          "kilo",
+          "openrouter"
+        ],
+        "description": "Free models may log prompts and outputs",
+        "conditional": true
+      }
+    },
+    {
+      "model_id": "z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "connection": {
+        "auth": {
+          "env": [
+            "KILO_API_KEY"
+          ]
+        },
+        "base_url": "https://api.kilo.ai/api/gateway",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "200 req / hour"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [
+          "kilo",
+          "openrouter"
+        ],
+        "description": "Free models may log prompts and outputs",
+        "conditional": true
+      }
     }
   ]
 }

@@ -90,8 +90,8 @@
       },
       "limits": {
         "terms": [
-          "30 req / min",
-          "14.4k req / day",
+          "10 req / min",
+          "100 req / day",
           "15k tok / min",
           "500k tok / day"
         ]
@@ -124,8 +124,8 @@
       },
       "limits": {
         "terms": [
-          "30 req / min",
-          "14.4k req / day",
+          "10 req / min",
+          "100 req / day",
           "15k tok / min",
           "500k tok / day"
         ]
@@ -158,8 +158,8 @@
       },
       "limits": {
         "terms": [
-          "30 req / min",
-          "1k req / day",
+          "10 req / min",
+          "100 req / day",
           "8k tok / min",
           "200k tok / day"
         ]
@@ -192,8 +192,8 @@
       },
       "limits": {
         "terms": [
-          "30 req / min",
-          "1k req / day",
+          "10 req / min",
+          "100 req / day",
           "8k tok / min",
           "200k tok / day"
         ]
@@ -227,7 +227,7 @@
       "limits": {
         "terms": [
           "3 req / min",
-          "1k req / day",
+          "100 req / day",
           "2k tok / min",
           "200k tok / day"
         ]
@@ -260,8 +260,8 @@
       },
       "limits": {
         "terms": [
-          "30 req / min",
-          "1k req / day",
+          "10 req / min",
+          "100 req / day",
           "8k tok / min",
           "200k tok / day"
         ]
@@ -294,10 +294,10 @@
       },
       "limits": {
         "terms": [
-          "20 req / min",
-          "2k req / day",
-          "7.2k audio sec / hour",
-          "28.8k audio sec / day"
+          "10 req / min",
+          "100 req / day",
+          "1.8k audio sec / hour",
+          "7.2k audio sec / day"
         ]
       },
       "compliance": {
@@ -328,10 +328,10 @@
       },
       "limits": {
         "terms": [
-          "20 req / min",
-          "2k req / day",
-          "7.2k audio sec / hour",
-          "28.8k audio sec / day"
+          "10 req / min",
+          "100 req / day",
+          "1.8k audio sec / hour",
+          "7.2k audio sec / day"
         ]
       },
       "compliance": {

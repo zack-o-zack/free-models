@@ -56,6 +56,7 @@
     "thinkingmachines/inkling-small:free": "thinkingmachines/inkling-small",
     "thinkingmachines/inkling:free": "thinkingmachines/inkling",
     "xingchen-agi/xing4.0-29b-a4b:free": "xingchen-agi/xing4.0-29b-a4b",
-    "z-ai/glm-5.2:free": "z-ai/glm-5.2"
+    "z-ai/glm-5.2:free": "z-ai/glm-5.2",
+    "z-ai/glm-5.3:free": "z-ai/glm-5.3"
   }
 }

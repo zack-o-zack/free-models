@@ -1,12 +1,14 @@
 {
   "provider": "commandcode",
   "mappings": {
+    "meta/muse-ember-1.1:free": "meta/muse-ember-1.1",
     "poolside/laguna-s-2.1-free": "poolside/laguna-s-2.1",
     "recursive/flint-v1.0:free": "recursive/flint-v1.0",
     "recursive/flint-v1.1:free": "recursive/flint-v1.1",
     "reflection/beam-contributor:free": "reflection/beam-contributor",
     "reflection/beam:free": "reflection/beam-1.0-501b-a23b",
     "stealth/crouton-alpha": "stealth:crouton-alpha",
+    "stealth/crux-alpha:free": "stealth:crux-alpha",
     "stealth/glyph-cluster:free": "stealth:glyph-cluster",
     "stealth/tinsel-alpha:free": "stealth:tinsel-alpha",
     "subquadratic/subq-savant-1.4": "subquadratic/subq-savant-1.4"
