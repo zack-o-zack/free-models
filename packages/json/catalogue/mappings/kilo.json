@@ -29,6 +29,7 @@
     "recursive/flint-v1.1:free": "recursive/flint-v1.1",
     "reflection/beam-contributor": "reflection/beam-contributor",
     "reflection/beam-free": "reflection/beam-1.0-501b-a23b",
+    "scaledown/toolcall-fast:free": "scaledown/toolcall-fast",
     "scaledown/toolcall:free": "scaledown/toolcall",
     "stealth/crouton-alpha": "stealth:crouton-alpha",
     "stealth/glyph-cluster": "stealth:glyph-cluster",

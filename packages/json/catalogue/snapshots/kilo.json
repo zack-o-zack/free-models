@@ -189,8 +189,8 @@
       }
     },
     {
-      "model_id": "reflection/beam-contributor",
-      "name": "Reflection: Beam 1.0 Contributor",
+      "model_id": "scaledown/toolcall-fast:free",
+      "name": "ScaleDown: Toolcall Fast (free)",
       "connection": {
         "auth": {
           "env": [

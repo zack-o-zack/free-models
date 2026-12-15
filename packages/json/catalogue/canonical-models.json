@@ -1277,6 +1277,10 @@
       "name": "Drex Max v1.2"
     },
     {
+      "id": "nace-ai/drex-max-v2",
+      "name": "Drex Max v2"
+    },
+    {
       "id": "nace-ai/drex-v2.0",
       "name": "Drex 2.0"
     },
@@ -1399,6 +1403,10 @@
     {
       "id": "nvidia/nemotron-3.5-content-safety",
       "name": "NVIDIA: Nemotron 3.5 Content Safety"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-decision-8b",
+      "name": "NVIDIA Nemotron 3.5 Decision 8B"
     },
     {
       "id": "nvidia/nemotron-3.5-lightning",
@@ -1725,6 +1733,14 @@
       "name": "Arrow 2 Telos"
     },
     {
+      "id": "quiverai/arrow-2.5",
+      "name": "Arrow 2.5"
+    },
+    {
+      "id": "quiverai/arrow-2.5-telos",
+      "name": "Arrow 2.5 Telos"
+    },
+    {
       "id": "qwen/qwen-2.5-coder-32b-instruct",
       "name": "Qwen2.5 Coder 32B Instruct"
     },
@@ -1961,6 +1977,10 @@
       "name": "ScaleDown: Toolcall"
     },
     {
+      "id": "scaledown/toolcall-fast",
+      "name": "ScaleDown: Toolcall Fast"
+    },
+    {
       "id": "stealth:big-pickle",
       "name": "Big Pickle"
     },
@@ -2015,6 +2035,10 @@
     {
       "id": "subquadratic/subq-snap-1.2",
       "name": "SubQ Snap 1.2"
+    },
+    {
+      "id": "subquadratic/subq-snap-1.3",
+      "name": "SubQ Snap 1.3"
     },
     {
       "id": "tako/search",

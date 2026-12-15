@@ -11,6 +11,7 @@
     "stealth/crux-alpha:free": "stealth:crux-alpha",
     "stealth/glyph-cluster:free": "stealth:glyph-cluster",
     "stealth/tinsel-alpha:free": "stealth:tinsel-alpha",
-    "subquadratic/subq-savant-1.4": "subquadratic/subq-savant-1.4"
+    "subquadratic/subq-savant-1.4": "subquadratic/subq-savant-1.4",
+    "subquadratic/subq-savant-1.4:free": "subquadratic/subq-savant-1.4"
   }
 }
