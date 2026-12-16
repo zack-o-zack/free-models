@@ -7,6 +7,8 @@ import {
   Check,
   CircleHelp,
   CreditCard,
+  Globe,
+  MapPin,
   ShieldCheck,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -300,10 +302,21 @@ function commercialSpec(commercialUse: ProviderAccessFlags["commercialUse"]): Sp
   };
 }
 
-function SpecRow({ label, children }: { label: string; children: React.ReactNode }) {
+function SpecRow({
+  icon: Icon,
+  label,
+  children,
+}: {
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex min-h-12 items-center justify-between gap-4 py-2.5">
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="flex items-center gap-2 text-muted-foreground">
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
+        <span>{label}</span>
+      </dt>
       <dd className="flex min-w-0 items-center justify-end gap-1.5 text-right font-medium">
         {children}
       </dd>
@@ -348,7 +361,7 @@ export function ProviderSpecList({
   return (
     <dl className={cn("divide-y divide-border/70 text-sm", className)}>
       {website && (
-        <SpecRow label="Website">
+        <SpecRow icon={Globe} label="Website">
           <a
             className="inline-flex min-w-0 items-center gap-1 text-foreground underline-offset-4 hover:underline"
             href={website.url}
@@ -362,7 +375,7 @@ export function ProviderSpecList({
       )}
       {showAccess && (
         <>
-          <SpecRow label="Hosted in">
+          <SpecRow icon={MapPin} label="Hosted in">
             {countries && countries.length > 0 ? (
               <span className="-mr-1.5 flex items-center">
                 <TooltipProvider delay={100}>
@@ -394,13 +407,13 @@ export function ProviderSpecList({
               />
             )}
           </SpecRow>
-          <SpecRow label="Credit card">
+          <SpecRow icon={CreditCard} label="Credit card">
             <SpecText value={cardSpec(access?.cardRequired)} />
           </SpecRow>
-          <SpecRow label="Zero data retention">
+          <SpecRow icon={ShieldCheck} label="Zero data retention">
             <SpecText value={zdrSpec(zdr)} />
           </SpecRow>
-          <SpecRow label="Commercial use">
+          <SpecRow icon={BriefcaseBusiness} label="Commercial use">
             <SpecText value={commercialSpec(access?.commercialUse)} />
           </SpecRow>
         </>

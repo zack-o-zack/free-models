@@ -1,4 +1,19 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Layers } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Box,
+  BrainCircuit,
+  Code2,
+  FlaskConical,
+  Gauge,
+  Layers,
+  type LucideIcon,
+  Server,
+  Swords,
+  Wrench,
+} from "lucide-react";
 import Link from "next/link";
 import { ProviderSpecList } from "@/components/access-term-pills";
 import { BrandImage } from "@/components/brand-image";
@@ -34,6 +49,15 @@ import { providerFaviconUrl, publisherFaviconUrl, publisherWebsites } from "@/li
 import { entityJsonLd } from "@/lib/seo";
 
 export { EntityCards };
+
+const highlightIcons: Record<string, LucideIcon> = {
+  "Highest Intelligence Index": BrainCircuit,
+  "Highest Coding Index": Code2,
+  "Highest Agentic Index": Bot,
+  "With Design Arena benchmarks": Swords,
+  "Multimodal capabilities": Layers,
+  "Largest context window": Gauge,
+};
 
 function entityInitials(name: string): string {
   return name
@@ -183,11 +207,16 @@ export function CatalogueEntityPage({
               <div className="p-6 sm:p-8">
                 <dl className="grid grid-cols-2 gap-x-5 gap-y-8">
                   {[
-                    { label: "Free models", value: entity.models.length },
-                    { label: isProvider ? "Publishers" : "API providers", value: related.length },
+                    { icon: Box, label: "Free models", value: entity.models.length },
+                    {
+                      icon: isProvider ? FlaskConical : Server,
+                      label: isProvider ? "Publishers" : "API providers",
+                      value: related.length,
+                    },
                     ...(highlight
                       ? [
                           {
+                            icon: highlightIcons[highlight.label] ?? BrainCircuit,
                             label: highlight.label,
                             value:
                               highlight.unit === "tokens"
@@ -198,12 +227,16 @@ export function CatalogueEntityPage({
                           },
                         ]
                       : []),
-                    { label: "With tool calling", value: tools },
-                  ].map((stat) => (
-                    <div key={stat.label} className="flex flex-col-reverse gap-2">
-                      <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-                      <dd className="font-heading text-4xl font-black tracking-tight">
-                        {stat.value}
+                    { icon: Wrench, label: "With tool calling", value: tools },
+                  ].map(({ icon: Icon, label, value }) => (
+                    <div key={label} className="flex flex-col-reverse gap-2">
+                      <dt className="text-sm text-muted-foreground">{label}</dt>
+                      <dd className="flex items-center gap-2.5 font-heading text-4xl font-black tracking-tight tabular-nums">
+                        <Icon
+                          aria-hidden="true"
+                          className="size-6 shrink-0 stroke-[1.9] text-muted-foreground"
+                        />
+                        <span>{value}</span>
                       </dd>
                     </div>
                   ))}
