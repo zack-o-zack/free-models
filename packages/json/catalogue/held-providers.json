@@ -8,9 +8,9 @@
       "since": "2026-12-14",
       "reason": "discovery failed: Provider onomeo discovery failed: Onomeo info request failed with HTTP status 404"
     },
-    "tokenrouter": {
-      "since": "2026-12-13",
-      "reason": "discovery failed: Provider tokenrouter discovery failed: TokenRouter active models request failed with HTTP status 401"
+    "ovhcloud": {
+      "since": "2026-12-16",
+      "reason": "2 of 2 offers removed"
     }
   }
 }

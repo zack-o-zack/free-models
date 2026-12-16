@@ -1,16 +1,68 @@
 {
-  "generatedAt": "2026-12-15T21:49:05.433Z",
+  "generatedAt": "2026-12-16T13:33:43.304Z",
   "windowDays": 30,
-  "since": "2026-11-15T21:49:05.433Z",
-  "totalAdded": 438,
+  "since": "2026-11-16T13:33:43.304Z",
+  "totalAdded": 436,
   "totalRemoved": 374,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-commandcode-remove-meta/muse-ember-1.1:free",
+      "id": "working-kilo-remove-meta/muse-ember-1.1:free",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T13:33:43.304Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "removed",
+      "category": "model",
+      "modelId": "meta/muse-ember-1.1:free",
+      "modelName": "Meta: Muse Ember 1.1 (free)",
+      "canonicalId": "meta/muse-ember-1.1",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-nvidia-remove-nvidia/nemotron-3.5-content-safety",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T13:33:43.304Z",
+      "provider": "nvidia",
+      "providerName": "NVIDIA",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/nemotron-3.5-content-safety",
+      "modelName": "nemotron-3.5-content-safety",
+      "canonicalId": "nvidia/nemotron-3.5-content-safety",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-openrouter-remove-meta/muse-ember-1.1:free",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T13:33:43.304Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "removed",
+      "category": "model",
+      "modelId": "meta/muse-ember-1.1:free",
+      "modelName": "Meta: Muse Ember 1.1 (free)",
+      "canonicalId": "meta/muse-ember-1.1",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-tokenrouter-remove-deepseek/deepseek-v4.1-flash-1017-free",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T13:33:43.304Z",
+      "provider": "tokenrouter",
+      "providerName": "TokenRouter",
+      "type": "removed",
+      "category": "model",
+      "modelId": "deepseek/deepseek-v4.1-flash-1017-free",
+      "modelName": "Deepseek: Deepseek v4.1 flash 1017",
+      "canonicalId": "deepseek/deepseek-v4.1-flash-1017",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "53fbdb4-commandcode-remove-meta/muse-ember-1.1:free",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "commandcode",
       "providerName": "CommandCode",
       "type": "removed",
@@ -18,12 +70,13 @@
       "modelId": "meta/muse-ember-1.1:free",
       "modelName": "Muse Ember 1.1",
       "canonicalId": "meta/muse-ember-1.1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-commandcode-add-subquadratic/subq-savant-1.4:free",
+      "id": "53fbdb4-commandcode-add-subquadratic/subq-savant-1.4:free",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "commandcode",
       "providerName": "CommandCode",
       "type": "added",
@@ -31,12 +84,13 @@
       "modelId": "subquadratic/subq-savant-1.4:free",
       "modelName": "SubQ Savant 1.4",
       "canonicalId": "subquadratic/subq-savant-1.4",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-kilo-remove-reflection/beam-contributor",
+      "id": "53fbdb4-kilo-remove-reflection/beam-contributor",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "kilo",
       "providerName": "Kilo",
       "type": "removed",
@@ -44,12 +98,13 @@
       "modelId": "reflection/beam-contributor",
       "modelName": "Reflection: Beam 1.0 Contributor",
       "canonicalId": "reflection/beam-contributor",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-kilo-add-scaledown/toolcall-fast:free",
+      "id": "53fbdb4-kilo-add-scaledown/toolcall-fast:free",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "kilo",
       "providerName": "Kilo",
       "type": "added",
@@ -57,12 +112,13 @@
       "modelId": "scaledown/toolcall-fast:free",
       "modelName": "ScaleDown: Toolcall Fast (free)",
       "canonicalId": "scaledown/toolcall-fast",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-nvidia-remove-mistralai/mistral-large-4-1t-a52b",
+      "id": "53fbdb4-nvidia-remove-mistralai/mistral-large-4-1t-a52b",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "nvidia",
       "providerName": "NVIDIA",
       "type": "removed",
@@ -70,12 +126,13 @@
       "modelId": "mistralai/mistral-large-4-1t-a52b",
       "modelName": "Mistral Large 4",
       "canonicalId": "mistralai/mistral-large-4-1t-a52b",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-nvidia-remove-nvidia/cosmos3-nano-reasoner",
+      "id": "53fbdb4-nvidia-remove-nvidia/cosmos3-nano-reasoner",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "nvidia",
       "providerName": "NVIDIA",
       "type": "removed",
@@ -83,12 +140,13 @@
       "modelId": "nvidia/cosmos3-nano-reasoner",
       "modelName": "cosmos3-nano-reasoner",
       "canonicalId": "nvidia/cosmos3-nano-reasoner",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-nvidia-add-nvidia/nemotron-3.5-decision-8b",
+      "id": "53fbdb4-nvidia-add-nvidia/nemotron-3.5-decision-8b",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "nvidia",
       "providerName": "NVIDIA",
       "type": "added",
@@ -96,12 +154,13 @@
       "modelId": "nvidia/nemotron-3.5-decision-8b",
       "modelName": "NVIDIA Nemotron 3.5 Decision 8B",
       "canonicalId": "nvidia/nemotron-3.5-decision-8b",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-nace-ai/drex-max-v2",
+      "id": "53fbdb4-vercel-add-nace-ai/drex-max-v2",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -109,12 +168,13 @@
       "modelId": "nace-ai/drex-max-v2",
       "modelName": "Drex Max v2",
       "canonicalId": "nace-ai/drex-max-v2",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-quiverai/arrow-2.5",
+      "id": "53fbdb4-vercel-add-quiverai/arrow-2.5",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -122,12 +182,13 @@
       "modelId": "quiverai/arrow-2.5",
       "modelName": "Arrow 2.5",
       "canonicalId": "quiverai/arrow-2.5",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-quiverai/arrow-2.5-telos",
+      "id": "53fbdb4-vercel-add-quiverai/arrow-2.5-telos",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -135,12 +196,13 @@
       "modelId": "quiverai/arrow-2.5-telos",
       "modelName": "Arrow 2.5 Telos",
       "canonicalId": "quiverai/arrow-2.5-telos",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-subquadratic/subq-savant-1.4",
+      "id": "53fbdb4-vercel-add-subquadratic/subq-savant-1.4",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -148,12 +210,13 @@
       "modelId": "subquadratic/subq-savant-1.4",
       "modelName": "SubQ Savant 1.4",
       "canonicalId": "subquadratic/subq-savant-1.4",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-subquadratic/subq-snap-1.2",
+      "id": "53fbdb4-vercel-remove-subquadratic/subq-snap-1.2",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -161,12 +224,13 @@
       "modelId": "subquadratic/subq-snap-1.2",
       "modelName": "SubQ Snap 1.2",
       "canonicalId": "subquadratic/subq-snap-1.2",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-subquadratic/subq-snap-1.3",
+      "id": "53fbdb4-vercel-add-subquadratic/subq-snap-1.3",
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T21:49:05.433Z",
+      "timestamp": "2026-12-15T21:49:28Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -174,7 +238,8 @@
       "modelId": "subquadratic/subq-snap-1.3",
       "modelName": "SubQ Snap 1.3",
       "canonicalId": "subquadratic/subq-snap-1.3",
-      "commitMessage": "Working directory changes"
+      "commitHash": "53fbdb4",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "ab06996-cloudflare-add-@cf/cloudflare/clef-2",
@@ -11273,90 +11338,6 @@
       "modelName": "Flint",
       "canonicalId": "recursive/flint-v1.0",
       "commitHash": "9ca6b57",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "5fd4138-nvidia-remove-meta/llama-3.2-90b-vision-instruct",
-      "date": "2026-11-16",
-      "timestamp": "2026-11-16T09:53:18Z",
-      "provider": "nvidia",
-      "providerName": "NVIDIA",
-      "type": "removed",
-      "category": "model",
-      "modelId": "meta/llama-3.2-90b-vision-instruct",
-      "modelName": "llama-3.2-90b-vision-instruct",
-      "canonicalId": "meta-llama/llama-3.2-90b-vision-instruct",
-      "commitHash": "5fd4138",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "5fd4138-nvidia-remove-meta/llama-guard-4-12b",
-      "date": "2026-11-16",
-      "timestamp": "2026-11-16T09:53:18Z",
-      "provider": "nvidia",
-      "providerName": "NVIDIA",
-      "type": "removed",
-      "category": "model",
-      "modelId": "meta/llama-guard-4-12b",
-      "modelName": "llama-guard-4-12b",
-      "canonicalId": "meta-llama/llama-guard-4-12b",
-      "commitHash": "5fd4138",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "5fd4138-nvidia-remove-nvidia/cosmos-transfer2_5-2b",
-      "date": "2026-11-16",
-      "timestamp": "2026-11-16T09:53:18Z",
-      "provider": "nvidia",
-      "providerName": "NVIDIA",
-      "type": "removed",
-      "category": "model",
-      "modelId": "nvidia/cosmos-transfer2_5-2b",
-      "modelName": "cosmos-transfer2.5-2b",
-      "canonicalId": "nvidia/cosmos-transfer2_5-2b",
-      "commitHash": "5fd4138",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "5fd4138-onomeo-add-deepseek-v4.1-flash",
-      "date": "2026-11-16",
-      "timestamp": "2026-11-16T09:53:18Z",
-      "provider": "onomeo",
-      "providerName": "Onomeo",
-      "type": "added",
-      "category": "model",
-      "modelId": "deepseek-v4.1-flash",
-      "modelName": "Deepseek v4.1 flash",
-      "canonicalId": "deepseek/deepseek-v4.1-flash",
-      "commitHash": "5fd4138",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "5fd4138-onomeo-remove-gpt-oss-120b",
-      "date": "2026-11-16",
-      "timestamp": "2026-11-16T09:53:18Z",
-      "provider": "onomeo",
-      "providerName": "Onomeo",
-      "type": "removed",
-      "category": "model",
-      "modelId": "gpt-oss-120b",
-      "modelName": "Gpt oss 120b",
-      "canonicalId": "openai/gpt-oss-120b",
-      "commitHash": "5fd4138",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "5fd4138-vercel-add-tencent/hy4-flash",
-      "date": "2026-11-16",
-      "timestamp": "2026-11-16T09:53:18Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "tencent/hy4-flash",
-      "modelName": "Tencent Hy4 Flash",
-      "canonicalId": "tencent/hy4-flash",
-      "commitHash": "5fd4138",
       "commitMessage": "chore: update free model catalogue"
     }
   ]
