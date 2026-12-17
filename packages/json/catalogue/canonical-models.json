@@ -853,6 +853,10 @@
       "name": "Kolors"
     },
     {
+      "id": "langchain/raven-1",
+      "name": "LangChain: raven-1"
+    },
+    {
       "id": "leonardo/lucid-origin",
       "name": "Leonardo: Lucid Origin"
     },

@@ -1,16 +1,68 @@
 {
-  "generatedAt": "2026-12-16T13:33:43.304Z",
+  "generatedAt": "2026-12-17T08:34:34.332Z",
   "windowDays": 30,
-  "since": "2026-11-16T13:33:43.304Z",
-  "totalAdded": 436,
-  "totalRemoved": 374,
+  "since": "2026-11-17T08:34:34.332Z",
+  "totalAdded": 439,
+  "totalRemoved": 375,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-kilo-remove-meta/muse-ember-1.1:free",
+      "id": "working-commandcode-remove-subquadratic/subq-savant-1.4:free",
+      "date": "2026-12-17",
+      "timestamp": "2026-12-17T08:34:34.332Z",
+      "provider": "commandcode",
+      "providerName": "CommandCode",
+      "type": "removed",
+      "category": "model",
+      "modelId": "subquadratic/subq-savant-1.4:free",
+      "modelName": "SubQ Savant 1.4",
+      "canonicalId": "subquadratic/subq-savant-1.4",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-openrouter-add-langchain/raven-1:free",
+      "date": "2026-12-17",
+      "timestamp": "2026-12-17T08:34:34.332Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "added",
+      "category": "model",
+      "modelId": "langchain/raven-1:free",
+      "modelName": "LangChain: raven-1 (free)",
+      "canonicalId": "langchain/raven-1",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-openrouter-add-nvidia/nemotron-3.5-decision-8b:free",
+      "date": "2026-12-17",
+      "timestamp": "2026-12-17T08:34:34.332Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "added",
+      "category": "model",
+      "modelId": "nvidia/nemotron-3.5-decision-8b:free",
+      "modelName": "NVIDIA: Nemotron 3.5 Decision 8B (free)",
+      "canonicalId": "nvidia/nemotron-3.5-decision-8b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-openrouter-add-scaledown/toolcall-fast:free",
+      "date": "2026-12-17",
+      "timestamp": "2026-12-17T08:34:34.332Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "added",
+      "category": "model",
+      "modelId": "scaledown/toolcall-fast:free",
+      "modelName": "ScaleDown: Toolcall Fast (free)",
+      "canonicalId": "scaledown/toolcall-fast",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "51df387-kilo-remove-meta/muse-ember-1.1:free",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T13:33:43.304Z",
+      "timestamp": "2026-12-16T13:34:02Z",
       "provider": "kilo",
       "providerName": "Kilo",
       "type": "removed",
@@ -18,12 +70,13 @@
       "modelId": "meta/muse-ember-1.1:free",
       "modelName": "Meta: Muse Ember 1.1 (free)",
       "canonicalId": "meta/muse-ember-1.1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "51df387",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-nvidia-remove-nvidia/nemotron-3.5-content-safety",
+      "id": "51df387-nvidia-remove-nvidia/nemotron-3.5-content-safety",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T13:33:43.304Z",
+      "timestamp": "2026-12-16T13:34:02Z",
       "provider": "nvidia",
       "providerName": "NVIDIA",
       "type": "removed",
@@ -31,12 +84,13 @@
       "modelId": "nvidia/nemotron-3.5-content-safety",
       "modelName": "nemotron-3.5-content-safety",
       "canonicalId": "nvidia/nemotron-3.5-content-safety",
-      "commitMessage": "Working directory changes"
+      "commitHash": "51df387",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-openrouter-remove-meta/muse-ember-1.1:free",
+      "id": "51df387-openrouter-remove-meta/muse-ember-1.1:free",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T13:33:43.304Z",
+      "timestamp": "2026-12-16T13:34:02Z",
       "provider": "openrouter",
       "providerName": "OpenRouter",
       "type": "removed",
@@ -44,12 +98,13 @@
       "modelId": "meta/muse-ember-1.1:free",
       "modelName": "Meta: Muse Ember 1.1 (free)",
       "canonicalId": "meta/muse-ember-1.1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "51df387",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-tokenrouter-remove-deepseek/deepseek-v4.1-flash-1017-free",
+      "id": "51df387-tokenrouter-remove-deepseek/deepseek-v4.1-flash-1017-free",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T13:33:43.304Z",
+      "timestamp": "2026-12-16T13:34:02Z",
       "provider": "tokenrouter",
       "providerName": "TokenRouter",
       "type": "removed",
@@ -57,7 +112,8 @@
       "modelId": "deepseek/deepseek-v4.1-flash-1017-free",
       "modelName": "Deepseek: Deepseek v4.1 flash 1017",
       "canonicalId": "deepseek/deepseek-v4.1-flash-1017",
-      "commitMessage": "Working directory changes"
+      "commitHash": "51df387",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "53fbdb4-commandcode-remove-meta/muse-ember-1.1:free",

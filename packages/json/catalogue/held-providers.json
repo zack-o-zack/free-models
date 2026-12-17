@@ -4,13 +4,13 @@
       "since": "2026-12-15",
       "reason": "discovery failed: Provider gemini discovery failed: Gemini API pricing contains no models with free standard-tier inference"
     },
-    "onomeo": {
-      "since": "2026-12-14",
-      "reason": "discovery failed: Provider onomeo discovery failed: Onomeo info request failed with HTTP status 404"
-    },
     "ovhcloud": {
       "since": "2026-12-16",
       "reason": "2 of 2 offers removed"
+    },
+    "tokenrouter": {
+      "since": "2026-12-17",
+      "reason": "discovery failed: Provider tokenrouter discovery failed: TokenRouter active models request failed with HTTP status 401"
     }
   }
 }
