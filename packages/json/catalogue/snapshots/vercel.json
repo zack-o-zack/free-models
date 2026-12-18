@@ -4115,6 +4115,39 @@
       }
     },
     {
+      "model_id": "mistral/mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "connection": {
+        "auth": {
+          "env": [
+            "AI_GATEWAY_API_KEY"
+          ]
+        },
+        "base_url": "https://ai-gateway.vercel.sh/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "Free with $5 monthly credits"
+        ],
+        "funding": "monthly_credits"
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [
+          "EU",
+          "FR"
+        ],
+        "subprocessors": [
+          "mistral"
+        ],
+        "description": "Upstream providers may retain data unless training is disabled",
+        "conditional": true
+      }
+    },
+    {
       "model_id": "mistral/mistral-embed",
       "name": "Mistral Embed",
       "connection": {
@@ -4489,26 +4522,6 @@
         },
         "base_url": "https://ai-gateway.vercel.sh/v1",
         "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "Free with $5 monthly credits"
-        ],
-        "funding": "monthly_credits"
-      }
-    },
-    {
-      "model_id": "nace-ai/drex-max-v1.2",
-      "name": "Drex Max v1.2",
-      "connection": {
-        "auth": {
-          "env": [
-            "AI_GATEWAY_API_KEY"
-          ]
-        },
-        "base_url": "https://ai-gateway.vercel.sh",
-        "model_type": "decision",
-        "protocol": "vercel-ai-gateway"
       },
       "limits": {
         "terms": [

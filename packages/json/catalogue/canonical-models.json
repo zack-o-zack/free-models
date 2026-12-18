@@ -1089,6 +1089,10 @@
       "name": "MiniMax: MiniMax M3.1 Flash"
     },
     {
+      "id": "mistral/mistral-5-nano",
+      "name": "Mistral 5 Nano"
+    },
+    {
       "id": "mistralai/codestral-2508",
       "name": "Mistral: Codestral 2508"
     },

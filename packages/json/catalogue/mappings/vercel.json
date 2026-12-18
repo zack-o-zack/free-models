@@ -170,6 +170,7 @@
     "mistral/ministral-14b": "mistralai/ministral-14b-2512",
     "mistral/ministral-3b": "mistralai/ministral-3b",
     "mistral/ministral-8b": "mistralai/ministral-8b",
+    "mistral/mistral-5-nano": "mistral/mistral-5-nano",
     "mistral/mistral-embed": "mistralai/mistral-embed-2312",
     "mistral/mistral-large-3": "mistralai/mistral-large-2512",
     "mistral/mistral-medium-3.5": "mistralai/mistral-medium-3-5",
