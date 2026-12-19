@@ -1,16 +1,159 @@
 {
-  "generatedAt": "2026-12-18T08:26:26.447Z",
+  "generatedAt": "2026-12-19T08:03:27.019Z",
   "windowDays": 30,
-  "since": "2026-11-18T08:26:26.447Z",
-  "totalAdded": 437,
-  "totalRemoved": 398,
+  "since": "2026-11-19T08:03:27.019Z",
+  "totalAdded": 432,
+  "totalRemoved": 396,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-gemini-remove-gemini-2.5-flash-lite",
+      "id": "working-bazaarlink-remove-deepseek/deepseek-v4-flash-0731free:free",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "bazaarlink",
+      "providerName": "BazaarLink",
+      "type": "removed",
+      "category": "model",
+      "modelId": "deepseek/deepseek-v4-flash-0731free:free",
+      "modelName": "DeepSeek V4 Flash 0731 (Free)",
+      "canonicalId": "deepseek/deepseek-v4-flash-0731",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-kilo-add-liquid/lfm-3-1.7b:free",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "added",
+      "category": "model",
+      "modelId": "liquid/lfm-3-1.7b:free",
+      "modelName": "LiquidAI: LFM3-1.7B (free)",
+      "canonicalId": "liquid/lfm-3-1.7b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-kilo-add-prime-intellect/intellect-4:free",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "added",
+      "category": "model",
+      "modelId": "prime-intellect/intellect-4:free",
+      "modelName": "Prime Intellect: INTELLECT-4 (free)",
+      "canonicalId": "prime-intellect/intellect-4",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-kilo-remove-z-ai/glm-5.3:free",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "removed",
+      "category": "model",
+      "modelId": "z-ai/glm-5.3:free",
+      "modelName": "Z.ai: GLM 5.3 (free)",
+      "canonicalId": "z-ai/glm-5.3",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-nvidia-remove-google/google-paligemma",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "nvidia",
+      "providerName": "NVIDIA",
+      "type": "removed",
+      "category": "model",
+      "modelId": "google/google-paligemma",
+      "modelName": "paligemma",
+      "canonicalId": "google/paligemma",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-nvidia-remove-nvidia/bevformer",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "nvidia",
+      "providerName": "NVIDIA",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/bevformer",
+      "modelName": "bevformer",
+      "canonicalId": "nvidia/bevformer",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-nvidia-remove-nvidia/sparsedrive",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "nvidia",
+      "providerName": "NVIDIA",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/sparsedrive",
+      "modelName": "sparsedrive",
+      "canonicalId": "nvidia/sparsedrive",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-nvidia-remove-nvidia/streampetr",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "nvidia",
+      "providerName": "NVIDIA",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/streampetr",
+      "modelName": "streampetr",
+      "canonicalId": "nvidia/streampetr",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-ovhcloud-remove-Qwen3Guard-Gen-0.6B",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "ovhcloud",
+      "providerName": "OVHcloud AI Endpoints",
+      "type": "removed",
+      "category": "model",
+      "modelId": "Qwen3Guard-Gen-0.6B",
+      "modelName": "Qwen3Guard-Gen-0.6B",
+      "canonicalId": "qwen/qwen3guard-gen-0.6b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-ovhcloud-remove-Qwen3Guard-Gen-8B",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "ovhcloud",
+      "providerName": "OVHcloud AI Endpoints",
+      "type": "removed",
+      "category": "model",
+      "modelId": "Qwen3Guard-Gen-8B",
+      "modelName": "Qwen3Guard-Gen-8B",
+      "canonicalId": "qwen/qwen3guard-gen-8b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-vercel-add-langchain/raven-1",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T08:03:27.019Z",
+      "provider": "vercel",
+      "providerName": "Vercel AI Gateway",
+      "type": "added",
+      "category": "model",
+      "modelId": "langchain/raven-1",
+      "modelName": "raven-1",
+      "canonicalId": "langchain/raven-1",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "72cefba-gemini-remove-gemini-2.5-flash-lite",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -18,12 +161,13 @@
       "modelId": "gemini-2.5-flash-lite",
       "modelName": "Gemini 2.5 Flash-Lite",
       "canonicalId": "google/gemini-2.5-flash-lite",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-2.5-flash-native-audio-preview-12-2025",
+      "id": "72cefba-gemini-remove-gemini-2.5-flash-native-audio-preview-12-2025",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -31,12 +175,13 @@
       "modelId": "gemini-2.5-flash-native-audio-preview-12-2025",
       "modelName": "Gemini 2.5 Flash Native Audio (Live API)",
       "canonicalId": "google/gemini-2.5-flash-native-audio-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-2.5-flash-preview-tts",
+      "id": "72cefba-gemini-remove-gemini-2.5-flash-preview-tts",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -44,12 +189,13 @@
       "modelId": "gemini-2.5-flash-preview-tts",
       "modelName": "Gemini 2.5 Flash Preview TTS",
       "canonicalId": "google/gemini-2.5-flash-preview-tts",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3-flash-preview",
+      "id": "72cefba-gemini-remove-gemini-3-flash-preview",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -57,12 +203,13 @@
       "modelId": "gemini-3-flash-preview",
       "modelName": "Gemini 3 Flash Preview",
       "canonicalId": "google/gemini-3-flash-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.1-flash-lite",
+      "id": "72cefba-gemini-remove-gemini-3.1-flash-lite",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -70,12 +217,13 @@
       "modelId": "gemini-3.1-flash-lite",
       "modelName": "Gemini 3.1 Flash-Lite",
       "canonicalId": "google/gemini-3.1-flash-lite",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.1-flash-live-preview",
+      "id": "72cefba-gemini-remove-gemini-3.1-flash-live-preview",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -83,12 +231,13 @@
       "modelId": "gemini-3.1-flash-live-preview",
       "modelName": "Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview",
       "canonicalId": "google/gemini-3.1-flash-live-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.1-flash-tts-preview",
+      "id": "72cefba-gemini-remove-gemini-3.1-flash-tts-preview",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -96,12 +245,13 @@
       "modelId": "gemini-3.1-flash-tts-preview",
       "modelName": "Gemini 3.1 Flash TTS Preview",
       "canonicalId": "google/gemini-3.1-flash-tts-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.5-flash-lite",
+      "id": "72cefba-gemini-remove-gemini-3.5-flash-lite",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -109,12 +259,13 @@
       "modelId": "gemini-3.5-flash-lite",
       "modelName": "Gemini 3.5 Flash-Lite",
       "canonicalId": "google/gemini-3.5-flash-lite",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.5-live-translate-preview",
+      "id": "72cefba-gemini-remove-gemini-3.5-live-translate-preview",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -122,12 +273,13 @@
       "modelId": "gemini-3.5-live-translate-preview",
       "modelName": "Gemini 3.5 Live Translate",
       "canonicalId": "google/gemini-3.5-live-translate-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.5-transcribe",
+      "id": "72cefba-gemini-remove-gemini-3.5-transcribe",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -135,12 +287,13 @@
       "modelId": "gemini-3.5-transcribe",
       "modelName": "Gemini 3.5 Transcribe",
       "canonicalId": "google/gemini-3.5-transcribe",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.5-transcribe-live",
+      "id": "72cefba-gemini-remove-gemini-3.5-transcribe-live",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -148,12 +301,13 @@
       "modelId": "gemini-3.5-transcribe-live",
       "modelName": "Gemini 3.5 Transcribe Live",
       "canonicalId": "google/gemini-3.5-transcribe-live",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.6-flash",
+      "id": "72cefba-gemini-remove-gemini-3.6-flash",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -161,12 +315,13 @@
       "modelId": "gemini-3.6-flash",
       "modelName": "Gemini 3.6 Flash",
       "canonicalId": "google/gemini-3.6-flash",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.8-flash",
+      "id": "72cefba-gemini-remove-gemini-3.8-flash",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -174,12 +329,13 @@
       "modelId": "gemini-3.8-flash",
       "modelName": "Gemini 3.8 Flash",
       "canonicalId": "google/gemini-3.8-flash",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.8-flash-lite-tts",
+      "id": "72cefba-gemini-remove-gemini-3.8-flash-lite-tts",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -187,12 +343,13 @@
       "modelId": "gemini-3.8-flash-lite-tts",
       "modelName": "Gemini 3.8 Flash-Lite TTS",
       "canonicalId": "google/gemini-3.8-flash-lite-tts",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.8-flash-tts",
+      "id": "72cefba-gemini-remove-gemini-3.8-flash-tts",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -200,12 +357,13 @@
       "modelId": "gemini-3.8-flash-tts",
       "modelName": "Gemini 3.8 Flash TTS",
       "canonicalId": "google/gemini-3.8-flash-tts",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.8-live",
+      "id": "72cefba-gemini-remove-gemini-3.8-live",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -213,12 +371,13 @@
       "modelId": "gemini-3.8-live",
       "modelName": "Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview",
       "canonicalId": "google/gemini-3.8-live",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-3.8-live-extended-thinking",
+      "id": "72cefba-gemini-remove-gemini-3.8-live-extended-thinking",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -226,12 +385,13 @@
       "modelId": "gemini-3.8-live-extended-thinking",
       "modelName": "Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview",
       "canonicalId": "google/gemini-3.8-live-extended-thinking",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-4-hydrogen",
+      "id": "72cefba-gemini-remove-gemini-4-hydrogen",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -239,12 +399,13 @@
       "modelId": "gemini-4-hydrogen",
       "modelName": "Gemini 4 Hydrogen",
       "canonicalId": "google/gemini-4-hydrogen",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-4-live",
+      "id": "72cefba-gemini-remove-gemini-4-live",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -252,12 +413,13 @@
       "modelId": "gemini-4-live",
       "modelName": "Gemini 4 Live",
       "canonicalId": "google/gemini-4-live",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-4-live-translate",
+      "id": "72cefba-gemini-remove-gemini-4-live-translate",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -265,12 +427,13 @@
       "modelId": "gemini-4-live-translate",
       "modelName": "Gemini 4 Live Translate",
       "canonicalId": "google/gemini-4-live-translate",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-decision-1",
+      "id": "72cefba-gemini-remove-gemini-decision-1",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -278,12 +441,13 @@
       "modelId": "gemini-decision-1",
       "modelName": "Gemini Decision 1",
       "canonicalId": "google/gemini-decision-1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-embedding-001",
+      "id": "72cefba-gemini-remove-gemini-embedding-001",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -291,12 +455,13 @@
       "modelId": "gemini-embedding-001",
       "modelName": "Gemini Embedding",
       "canonicalId": "google/gemini-embedding-001",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-embedding-2",
+      "id": "72cefba-gemini-remove-gemini-embedding-2",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -304,12 +469,13 @@
       "modelId": "gemini-embedding-2",
       "modelName": "Gemini Embedding 2",
       "canonicalId": "google/gemini-embedding-2",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-robotics-er-2-preview",
+      "id": "72cefba-gemini-remove-gemini-robotics-er-2-preview",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -317,12 +483,13 @@
       "modelId": "gemini-robotics-er-2-preview",
       "modelName": "Gemini Robotics ER 2 Preview",
       "canonicalId": "google/gemini-robotics-er-2-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-robotics-er-2-streaming-preview",
+      "id": "72cefba-gemini-remove-gemini-robotics-er-2-streaming-preview",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -330,12 +497,13 @@
       "modelId": "gemini-robotics-er-2-streaming-preview",
       "modelName": "Gemini Robotics ER 2 Streaming Preview",
       "canonicalId": "google/gemini-robotics-er-2-streaming-preview",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-transcribe-1",
+      "id": "72cefba-gemini-remove-gemini-transcribe-1",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -343,12 +511,13 @@
       "modelId": "gemini-transcribe-1",
       "modelName": "Gemini Transcribe 1",
       "canonicalId": "google/gemini-transcribe-1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-gemini-remove-gemini-transcribe-live-1",
+      "id": "72cefba-gemini-remove-gemini-transcribe-live-1",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "gemini",
       "providerName": "Gemini",
       "type": "removed",
@@ -356,12 +525,13 @@
       "modelId": "gemini-transcribe-live-1",
       "modelName": "Gemini Transcribe Live 1",
       "canonicalId": "google/gemini-transcribe-live-1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-mistral/mistral-5-nano",
+      "id": "72cefba-vercel-add-mistral/mistral-5-nano",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -369,12 +539,13 @@
       "modelId": "mistral/mistral-5-nano",
       "modelName": "Mistral 5 Nano",
       "canonicalId": "mistral/mistral-5-nano",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-nace-ai/drex-max-v1.2",
+      "id": "72cefba-vercel-remove-nace-ai/drex-max-v1.2",
       "date": "2026-12-18",
-      "timestamp": "2026-12-18T08:26:26.447Z",
+      "timestamp": "2026-12-18T08:26:46Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -382,7 +553,8 @@
       "modelId": "nace-ai/drex-max-v1.2",
       "modelName": "Drex Max v1.2",
       "canonicalId": "nace-ai/drex-max-v1.2",
-      "commitMessage": "Working directory changes"
+      "commitHash": "72cefba",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "4e476a5-commandcode-remove-subquadratic/subq-savant-1.4:free",
@@ -11411,258 +11583,6 @@
       "modelName": "gpt-oss-20b",
       "canonicalId": "openai/gpt-oss-20b",
       "commitHash": "90329b1",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-llm7-add-kimi-k2.7-code",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "llm7",
-      "providerName": "LLM7",
-      "type": "added",
-      "category": "model",
-      "modelId": "kimi-k2.7-code",
-      "modelName": "Kimi k2.7 code",
-      "canonicalId": "moonshotai/kimi-k2.7-code",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-llm7-add-mimo-v2.6-flash",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "llm7",
-      "providerName": "LLM7",
-      "type": "added",
-      "category": "model",
-      "modelId": "mimo-v2.6-flash",
-      "modelName": "Mimo v2.6 flash",
-      "canonicalId": "xiaomi/mimo-v2.6-flash",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-mistral-remove-labs-leanstral-1-5",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "mistral",
-      "providerName": "Mistral",
-      "type": "removed",
-      "category": "model",
-      "modelId": "labs-leanstral-1-5",
-      "modelName": "labs-leanstral-1-5-1",
-      "canonicalId": "mistralai/leanstral-1-5",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-mistral-remove-labs-leanstral-1-5-1",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "mistral",
-      "providerName": "Mistral",
-      "type": "removed",
-      "category": "model",
-      "modelId": "labs-leanstral-1-5-1",
-      "modelName": "labs-leanstral-1-5-1",
-      "canonicalId": "mistralai/leanstral-1-5",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-nvidia-add-deepseek-ai/deepseek-v4.1-flash",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "nvidia",
-      "providerName": "NVIDIA",
-      "type": "added",
-      "category": "model",
-      "modelId": "deepseek-ai/deepseek-v4.1-flash",
-      "modelName": "deepseek-v4.1-flash",
-      "canonicalId": "deepseek/deepseek-v4.1-flash",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-opencode-remove-glm-5.3-flash-free",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "opencode",
-      "providerName": "OpenCode",
-      "type": "removed",
-      "category": "model",
-      "modelId": "glm-5.3-flash-free",
-      "modelName": "GLM-5.3-Flash Free",
-      "canonicalId": "z-ai/glm-5.3-flash",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-alibaba/qwen-3-235b",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "alibaba/qwen-3-235b",
-      "modelName": "Qwen3 235B A22B",
-      "canonicalId": "qwen/qwen3-235b-a22b",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-alibaba/qwen3-coder",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "alibaba/qwen3-coder",
-      "modelName": "Qwen3 Coder 480B A35B Instruct",
-      "canonicalId": "qwen/qwen3-coder",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-alibaba/qwen3-next-80b-a3b-thinking",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "alibaba/qwen3-next-80b-a3b-thinking",
-      "modelName": "Qwen3 Next 80B A3B Thinking",
-      "canonicalId": "qwen/qwen3-next-80b-a3b-thinking",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-add-liquid/d1.2",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "liquid/d1.2",
-      "modelName": "Liquid d1.2",
-      "canonicalId": "liquid/d1.2",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-add-liquid/d1.2-ultra",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "liquid/d1.2-ultra",
-      "modelName": "Liquid d1.2 Ultra",
-      "canonicalId": "liquid/d1.2-ultra",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-add-microsoft/decision-1.1",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "microsoft/decision-1.1",
-      "modelName": "Decision-1.1",
-      "canonicalId": "microsoft/decision-1.1",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-add-microsoft/mai-image-2.7",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "microsoft/mai-image-2.7",
-      "modelName": "MAI-Image-2.7",
-      "canonicalId": "microsoft/mai-image-2.7",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-add-microsoft/mai-image-2.7-flash",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "added",
-      "category": "model",
-      "modelId": "microsoft/mai-image-2.7-flash",
-      "modelName": "MAI-Image-2.7-Flash",
-      "canonicalId": "microsoft/mai-image-2.7-flash",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-minimax/minimax-m2",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "minimax/minimax-m2",
-      "modelName": "MiniMax M2",
-      "canonicalId": "minimax/minimax-m2",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-minimax/minimax-m2.1-lightning",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "minimax/minimax-m2.1-lightning",
-      "modelName": "MiniMax M2.1 Lightning",
-      "canonicalId": "minimax/minimax-m2.1-lightning",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-minimax/minimax-m2.5-highspeed",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "minimax/minimax-m2.5-highspeed",
-      "modelName": "MiniMax M2.5 High Speed",
-      "canonicalId": "minimax/minimax-m2.5-highspeed",
-      "commitHash": "16b3e01",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "16b3e01-vercel-remove-minimax/minimax-m2.7-highspeed",
-      "date": "2026-11-18",
-      "timestamp": "2026-11-18T10:18:58Z",
-      "provider": "vercel",
-      "providerName": "Vercel AI Gateway",
-      "type": "removed",
-      "category": "model",
-      "modelId": "minimax/minimax-m2.7-highspeed",
-      "modelName": "MiniMax M2.7 High Speed",
-      "canonicalId": "minimax/minimax-m2.7-highspeed",
-      "commitHash": "16b3e01",
       "commitMessage": "chore: update free model catalogue"
     }
   ]

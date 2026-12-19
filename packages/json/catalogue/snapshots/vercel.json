@@ -3055,6 +3055,26 @@
       }
     },
     {
+      "model_id": "langchain/raven-1",
+      "name": "raven-1",
+      "connection": {
+        "auth": {
+          "env": [
+            "AI_GATEWAY_API_KEY"
+          ]
+        },
+        "base_url": "https://ai-gateway.vercel.sh",
+        "model_type": "decision",
+        "protocol": "vercel-ai-gateway"
+      },
+      "limits": {
+        "terms": [
+          "Free — no credits used"
+        ],
+        "funding": "no_credits"
+      }
+    },
+    {
       "model_id": "liquid/d1.2",
       "name": "Liquid d1.2",
       "connection": {
@@ -6330,9 +6350,9 @@
       },
       "limits": {
         "terms": [
-          "Free — no credits used"
+          "Free with $5 monthly credits"
         ],
-        "funding": "no_credits"
+        "funding": "monthly_credits"
       }
     },
     {
