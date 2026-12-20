@@ -981,6 +981,10 @@
       "name": "Meta: Muse Ember 1.1"
     },
     {
+      "id": "meta/muse-glimmer-1.5",
+      "name": "Muse Glimmer 1.5"
+    },
+    {
       "id": "meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B"
     },

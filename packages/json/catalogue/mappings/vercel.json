@@ -145,6 +145,7 @@
     "meta/llama-4-scout": "meta-llama/llama-4-scout",
     "meta/llama-guard-4-12b": "meta-llama/llama-guard-4-12b",
     "meta/muse-ember": "meta/muse-ember",
+    "meta/muse-glimmer-1.5": "meta/muse-glimmer-1.5",
     "meta/muse-spark-open": "meta/muse-spark-open",
     "microsoft/decision-1.1": "microsoft/decision-1.1",
     "microsoft/mai-image-2.6": "microsoft/mai-image-2.6",

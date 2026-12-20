@@ -11,10 +11,6 @@
     "onomeo": {
       "since": "2026-12-18",
       "reason": "discovery failed: Provider onomeo discovery failed: Onomeo info request failed with HTTP status 404"
-    },
-    "tokenrouter": {
-      "since": "2026-12-17",
-      "reason": "discovery failed: Provider tokenrouter discovery failed: TokenRouter active models request failed with HTTP status 401"
     }
   }
 }
