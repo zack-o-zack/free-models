@@ -1,16 +1,42 @@
 {
-  "generatedAt": "2026-12-20T08:20:23.465Z",
+  "generatedAt": "2026-12-21T09:06:34.519Z",
   "windowDays": 30,
-  "since": "2026-11-20T08:20:23.465Z",
-  "totalAdded": 432,
-  "totalRemoved": 399,
+  "since": "2026-11-21T09:06:34.519Z",
+  "totalAdded": 430,
+  "totalRemoved": 398,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-openrouter-add-prime-intellect/intellect-4:free",
+      "id": "working-llm7-remove-minimax-m2.7",
+      "date": "2026-12-21",
+      "timestamp": "2026-12-21T09:06:34.519Z",
+      "provider": "llm7",
+      "providerName": "LLM7",
+      "type": "removed",
+      "category": "model",
+      "modelId": "minimax-m2.7",
+      "modelName": "Minimax m2.7",
+      "canonicalId": "minimax/minimax-m2.7",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-vercel-remove-subquadratic/subq-savant-1.4",
+      "date": "2026-12-21",
+      "timestamp": "2026-12-21T09:06:34.519Z",
+      "provider": "vercel",
+      "providerName": "Vercel AI Gateway",
+      "type": "removed",
+      "category": "model",
+      "modelId": "subquadratic/subq-savant-1.4",
+      "modelName": "SubQ Savant 1.4",
+      "canonicalId": "subquadratic/subq-savant-1.4",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "329a90b-openrouter-add-prime-intellect/intellect-4:free",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "openrouter",
       "providerName": "OpenRouter",
       "type": "added",
@@ -18,12 +44,13 @@
       "modelId": "prime-intellect/intellect-4:free",
       "modelName": "Prime Intellect: INTELLECT-4 (free)",
       "canonicalId": "prime-intellect/intellect-4",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-meta/muse-glimmer-1.5",
+      "id": "329a90b-vercel-add-meta/muse-glimmer-1.5",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -31,12 +58,13 @@
       "modelId": "meta/muse-glimmer-1.5",
       "modelName": "Muse Glimmer 1.5",
       "canonicalId": "meta/muse-glimmer-1.5",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-minimax/minimax-m2.7",
+      "id": "329a90b-vercel-remove-minimax/minimax-m2.7",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -44,12 +72,13 @@
       "modelId": "minimax/minimax-m2.7",
       "modelName": "MiniMax M2.7",
       "canonicalId": "minimax/minimax-m2.7",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-moonshotai/kimi-k2",
+      "id": "329a90b-vercel-remove-moonshotai/kimi-k2",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -57,12 +86,13 @@
       "modelId": "moonshotai/kimi-k2",
       "modelName": "Kimi K2 Instruct",
       "canonicalId": "moonshotai/kimi-k2",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-openai/o1",
+      "id": "329a90b-vercel-remove-openai/o1",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -70,12 +100,13 @@
       "modelId": "openai/o1",
       "modelName": "o1",
       "canonicalId": "openai/o1",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-openai/o4-mini",
+      "id": "329a90b-vercel-remove-openai/o4-mini",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -83,12 +114,13 @@
       "modelId": "openai/o4-mini",
       "modelName": "o4-mini",
       "canonicalId": "openai/o4-mini",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-thinkingmachines/inkling",
+      "id": "329a90b-vercel-remove-thinkingmachines/inkling",
       "date": "2026-12-20",
-      "timestamp": "2026-12-20T08:20:23.465Z",
+      "timestamp": "2026-12-20T08:20:41Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -96,7 +128,8 @@
       "modelId": "thinkingmachines/inkling",
       "modelName": "Inkling",
       "canonicalId": "thinkingmachines/inkling",
-      "commitMessage": "Working directory changes"
+      "commitHash": "329a90b",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "afd8676-bazaarlink-remove-deepseek/deepseek-v4-flash-0731free:free",
@@ -11559,76 +11592,6 @@
       "modelName": "Dots Studio: Dots3-Note Preview (free)",
       "canonicalId": "dots-studio/dots-3-note-preview",
       "commitHash": "69cfc9c",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "256e02d-kilo-remove-cohere/north-mini-code:free",
-      "date": "2026-11-20",
-      "timestamp": "2026-11-20T10:09:15Z",
-      "provider": "kilo",
-      "providerName": "Kilo",
-      "type": "removed",
-      "category": "model",
-      "modelId": "cohere/north-mini-code:free",
-      "modelName": "Cohere: North Mini Code (free)",
-      "canonicalId": "cohere/north-mini-code",
-      "commitHash": "256e02d",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "256e02d-nvidia-add-fastino/gliner2-pii",
-      "date": "2026-11-20",
-      "timestamp": "2026-11-20T10:09:15Z",
-      "provider": "nvidia",
-      "providerName": "NVIDIA",
-      "type": "added",
-      "category": "model",
-      "modelId": "fastino/gliner2-pii",
-      "modelName": "gliner2-pii",
-      "canonicalId": "fastino/gliner2-pii",
-      "commitHash": "256e02d",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "256e02d-opencode-remove-inkling-2-small-free",
-      "date": "2026-11-20",
-      "timestamp": "2026-11-20T10:09:15Z",
-      "provider": "opencode",
-      "providerName": "OpenCode",
-      "type": "removed",
-      "category": "model",
-      "modelId": "inkling-2-small-free",
-      "modelName": "Inkling 2 Small Free",
-      "canonicalId": "thinkingmachines/inkling-2-small",
-      "commitHash": "256e02d",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "256e02d-opencode-add-jev-1.13-free",
-      "date": "2026-11-20",
-      "timestamp": "2026-11-20T10:09:15Z",
-      "provider": "opencode",
-      "providerName": "OpenCode",
-      "type": "added",
-      "category": "model",
-      "modelId": "jev-1.13-free",
-      "modelName": "Jev 1.13 Free",
-      "canonicalId": "typesafe/jev-1.13",
-      "commitHash": "256e02d",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "256e02d-openrouter-remove-cohere/north-mini-code:free",
-      "date": "2026-11-20",
-      "timestamp": "2026-11-20T10:09:15Z",
-      "provider": "openrouter",
-      "providerName": "OpenRouter",
-      "type": "removed",
-      "category": "model",
-      "modelId": "cohere/north-mini-code:free",
-      "modelName": "Cohere: North Mini Code (free)",
-      "canonicalId": "cohere/north-mini-code",
-      "commitHash": "256e02d",
       "commitMessage": "chore: update free model catalogue"
     }
   ]

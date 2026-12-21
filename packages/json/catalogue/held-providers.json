@@ -4,13 +4,9 @@
       "since": "2026-12-19",
       "reason": "discovery failed: Provider gemini discovery failed: Gemini API pricing contains no models with free standard-tier inference"
     },
-    "llm7": {
-      "since": "2026-12-18",
-      "reason": "1 of 3 offers removed"
-    },
-    "onomeo": {
-      "since": "2026-12-18",
-      "reason": "discovery failed: Provider onomeo discovery failed: Onomeo info request failed with HTTP status 404"
+    "tokenrouter": {
+      "since": "2026-12-21",
+      "reason": "discovery failed: Provider tokenrouter discovery failed: TokenRouter active models request failed with HTTP status 401"
     }
   }
 }

@@ -6665,25 +6665,6 @@
       }
     },
     {
-      "model_id": "subquadratic/subq-savant-1.4",
-      "name": "SubQ Savant 1.4",
-      "connection": {
-        "auth": {
-          "env": [
-            "AI_GATEWAY_API_KEY"
-          ]
-        },
-        "base_url": "https://ai-gateway.vercel.sh/v1",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "Free — no credits used"
-        ],
-        "funding": "no_credits"
-      }
-    },
-    {
       "model_id": "subquadratic/subq-snap-1.3",
       "name": "SubQ Snap 1.3",
       "connection": {
@@ -6698,9 +6679,9 @@
       },
       "limits": {
         "terms": [
-          "Free — no credits used"
+          "Free with $5 monthly credits"
         ],
-        "funding": "no_credits"
+        "funding": "monthly_credits"
       }
     },
     {
