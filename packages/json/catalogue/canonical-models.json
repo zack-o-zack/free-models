@@ -1097,6 +1097,10 @@
       "name": "Mistral 5 Nano"
     },
     {
+      "id": "mistral/voxtral-mini-tts-3.1",
+      "name": "Voxtral Mini TTS 3.1"
+    },
+    {
       "id": "mistralai/codestral-2508",
       "name": "Mistral: Codestral 2508"
     },
@@ -1559,6 +1563,10 @@
     {
       "id": "openai/gpt-live-1.1",
       "name": "GPT-Live 1.1"
+    },
+    {
+      "id": "openai/gpt-live-1.2",
+      "name": "GPT-Live 1.2"
     },
     {
       "id": "openai/gpt-live-transcribe",

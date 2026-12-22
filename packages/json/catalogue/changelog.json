@@ -1,16 +1,55 @@
 {
-  "generatedAt": "2026-12-21T09:06:34.519Z",
+  "generatedAt": "2026-12-22T09:07:16.469Z",
   "windowDays": 30,
-  "since": "2026-11-21T09:06:34.519Z",
-  "totalAdded": 430,
-  "totalRemoved": 398,
+  "since": "2026-11-22T09:07:16.469Z",
+  "totalAdded": 433,
+  "totalRemoved": 395,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-llm7-remove-minimax-m2.7",
+      "id": "working-kilo-add-reflection/beam-contributor",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T09:07:16.469Z",
+      "provider": "kilo",
+      "providerName": "Kilo",
+      "type": "added",
+      "category": "model",
+      "modelId": "reflection/beam-contributor",
+      "modelName": "Reflection: Beam 1.0 Contributor",
+      "canonicalId": "reflection/beam-contributor",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-vercel-add-mistral/voxtral-mini-tts-3.1",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T09:07:16.469Z",
+      "provider": "vercel",
+      "providerName": "Vercel AI Gateway",
+      "type": "added",
+      "category": "model",
+      "modelId": "mistral/voxtral-mini-tts-3.1",
+      "modelName": "Voxtral Mini TTS 3.1",
+      "canonicalId": "mistral/voxtral-mini-tts-3.1",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-vercel-add-openai/gpt-live-1.2",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T09:07:16.469Z",
+      "provider": "vercel",
+      "providerName": "Vercel AI Gateway",
+      "type": "added",
+      "category": "model",
+      "modelId": "openai/gpt-live-1.2",
+      "modelName": "GPT-Live 1.2",
+      "canonicalId": "openai/gpt-live-1.2",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "eb84ea7-llm7-remove-minimax-m2.7",
       "date": "2026-12-21",
-      "timestamp": "2026-12-21T09:06:34.519Z",
+      "timestamp": "2026-12-21T09:07:00Z",
       "provider": "llm7",
       "providerName": "LLM7",
       "type": "removed",
@@ -18,12 +57,13 @@
       "modelId": "minimax-m2.7",
       "modelName": "Minimax m2.7",
       "canonicalId": "minimax/minimax-m2.7",
-      "commitMessage": "Working directory changes"
+      "commitHash": "eb84ea7",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-remove-subquadratic/subq-savant-1.4",
+      "id": "eb84ea7-vercel-remove-subquadratic/subq-savant-1.4",
       "date": "2026-12-21",
-      "timestamp": "2026-12-21T09:06:34.519Z",
+      "timestamp": "2026-12-21T09:07:00Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "removed",
@@ -31,7 +71,8 @@
       "modelId": "subquadratic/subq-savant-1.4",
       "modelName": "SubQ Savant 1.4",
       "canonicalId": "subquadratic/subq-savant-1.4",
-      "commitMessage": "Working directory changes"
+      "commitHash": "eb84ea7",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "329a90b-openrouter-add-prime-intellect/intellect-4:free",
@@ -11550,48 +11591,6 @@
       "modelName": "GLM 5V Turbo",
       "canonicalId": "z-ai/glm-5v-turbo",
       "commitHash": "b60ecf7",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "69cfc9c-kilo-remove-dots-studio/dots-3-note-preview:free",
-      "date": "2026-11-21",
-      "timestamp": "2026-11-21T09:56:53Z",
-      "provider": "kilo",
-      "providerName": "Kilo",
-      "type": "removed",
-      "category": "model",
-      "modelId": "dots-studio/dots-3-note-preview:free",
-      "modelName": "Dots Studio: Dots3-Note Preview (free)",
-      "canonicalId": "dots-studio/dots-3-note-preview",
-      "commitHash": "69cfc9c",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "69cfc9c-novita-remove-apodex/apodex-1.1-mini",
-      "date": "2026-11-21",
-      "timestamp": "2026-11-21T09:56:53Z",
-      "provider": "novita",
-      "providerName": "Novita AI",
-      "type": "removed",
-      "category": "model",
-      "modelId": "apodex/apodex-1.1-mini",
-      "modelName": "Apodex 1.1 Mini",
-      "canonicalId": "apodex/apodex-1.1-mini",
-      "commitHash": "69cfc9c",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "69cfc9c-openrouter-remove-dots-studio/dots-3-note-preview:free",
-      "date": "2026-11-21",
-      "timestamp": "2026-11-21T09:56:53Z",
-      "provider": "openrouter",
-      "providerName": "OpenRouter",
-      "type": "removed",
-      "category": "model",
-      "modelId": "dots-studio/dots-3-note-preview:free",
-      "modelName": "Dots Studio: Dots3-Note Preview (free)",
-      "canonicalId": "dots-studio/dots-3-note-preview",
-      "commitHash": "69cfc9c",
       "commitMessage": "chore: update free model catalogue"
     }
   ]
