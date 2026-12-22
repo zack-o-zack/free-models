@@ -57,7 +57,16 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border py-4 text-xs">
           <p className="leading-5 text-muted-foreground">
-            © {new Date().getFullYear()} {siteConfig.name}.
+            © {new Date().getFullYear()} {siteConfig.name}. Built by{" "}
+            <a
+              href={siteConfig.author.url}
+              rel="author noopener"
+              target="_blank"
+              className="rounded-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              {siteConfig.author.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link
