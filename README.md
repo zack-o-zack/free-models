@@ -10,6 +10,8 @@
 
 Free Models is a catalogue and web explorer for free AI models, API providers, rate limits, and capabilities.
 
+Built by [Ayush Kumar Yadav](https://zackozack.com/).
+
 ## Overview
 
 - **Free AI Models**: Catalogue covering models across reasoning, coding, conversational chat, embeddings, and multimodal tasks.
