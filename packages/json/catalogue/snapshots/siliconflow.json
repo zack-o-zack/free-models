@@ -691,6 +691,36 @@
       }
     },
     {
+      "model_id": "sensenova/SenseNova-U1.6-8B-MoT",
+      "name": "SenseNova-U1.6-8B-MoT",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "Rate limits vary by model and account; check the SiliconFlow console"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
       "model_id": "tencent/Hunyuan-MT-7B",
       "name": "Hunyuan-MT-7B",
       "connection": {

@@ -465,6 +465,10 @@
       "name": "DeepSeek V4.1 Flash 1017 Fast"
     },
     {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214"
+    },
+    {
       "id": "deepseek/fetch",
       "name": "DeepSeek Fetch"
     },
@@ -823,6 +827,10 @@
     {
       "id": "inworld/inworld-stt-1",
       "name": "STT-1"
+    },
+    {
+      "id": "inworld/inworld-stt-1.5",
+      "name": "STT-1.5"
     },
     {
       "id": "inworld/inworld-tts-2",
@@ -2003,6 +2011,10 @@
     {
       "id": "scaledown/toolcall-fast",
       "name": "ScaleDown: Toolcall Fast"
+    },
+    {
+      "id": "sensenova/sensenova-u1.6-8b-mot",
+      "name": "SenseNova-U1.6-8B-MoT"
     },
     {
       "id": "stealth:big-pickle",

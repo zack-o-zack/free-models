@@ -159,6 +159,36 @@
       }
     },
     {
+      "model_id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "connection": {
+        "auth": {
+          "env": [
+            "KILO_API_KEY"
+          ]
+        },
+        "base_url": "https://api.kilo.ai/api/gateway",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "200 req / hour"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": false,
+        "data_retention": true,
+        "countries": [],
+        "subprocessors": [
+          "kilo",
+          "openrouter"
+        ],
+        "description": "Free models may log prompts and outputs",
+        "conditional": true
+      }
+    },
+    {
       "model_id": "prime-intellect/intellect-4:free",
       "name": "Prime Intellect: INTELLECT-4 (free)",
       "connection": {
@@ -221,36 +251,6 @@
     {
       "model_id": "reflection/beam-contributor",
       "name": "Reflection: Beam 1.0 Contributor",
-      "connection": {
-        "auth": {
-          "env": [
-            "KILO_API_KEY"
-          ]
-        },
-        "base_url": "https://api.kilo.ai/api/gateway",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "200 req / hour"
-        ]
-      },
-      "compliance": {
-        "zdr": false,
-        "no_training": false,
-        "data_retention": true,
-        "countries": [],
-        "subprocessors": [
-          "kilo",
-          "openrouter"
-        ],
-        "description": "Free models may log prompts and outputs",
-        "conditional": true
-      }
-    },
-    {
-      "model_id": "scaledown/toolcall-fast:free",
-      "name": "ScaleDown: Toolcall Fast (free)",
       "connection": {
         "auth": {
           "env": [

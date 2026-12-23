@@ -1,8 +1,8 @@
 {
   "providers": {
-    "commandcode": {
-      "since": "2026-12-22",
-      "reason": "1 of 4 offers removed"
+    "gemini": {
+      "since": "2026-12-23",
+      "reason": "discovery failed: Provider gemini discovery failed: Gemini API pricing contains no models with free standard-tier inference"
     },
     "onomeo": {
       "since": "2026-12-22",

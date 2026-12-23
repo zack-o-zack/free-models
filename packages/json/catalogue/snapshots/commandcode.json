@@ -74,7 +74,7 @@
       },
       "limits": {
         "terms": [
-          "500 req / day"
+          "1k req / day"
         ]
       },
       "compliance": {
