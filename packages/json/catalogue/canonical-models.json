@@ -2117,6 +2117,10 @@
       "name": "Tencent: Hy4 preview"
     },
     {
+      "id": "tencent/hy4.1-flash",
+      "name": "Tencent Hy4.1 Flash"
+    },
+    {
       "id": "thinkingmachines/inkling",
       "name": "Thinking Machines: Inkling"
     },

@@ -6986,6 +6986,25 @@
       }
     },
     {
+      "model_id": "tencent/hy4.1-flash",
+      "name": "Tencent Hy4.1 Flash",
+      "connection": {
+        "auth": {
+          "env": [
+            "AI_GATEWAY_API_KEY"
+          ]
+        },
+        "base_url": "https://ai-gateway.vercel.sh/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "Free with $5 monthly credits"
+        ],
+        "funding": "monthly_credits"
+      }
+    },
+    {
       "model_id": "thinkingmachines/inkling-2-mini",
       "name": "Inkling 2 Mini",
       "connection": {
