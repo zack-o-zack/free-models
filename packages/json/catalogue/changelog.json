@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-24T08:58:48.166Z",
+  "generatedAt": "2026-12-25T09:09:54.946Z",
   "windowDays": 30,
-  "since": "2026-11-24T08:58:48.166Z",
-  "totalAdded": 425,
-  "totalRemoved": 128,
+  "since": "2026-11-25T09:09:54.946Z",
+  "totalAdded": 424,
+  "totalRemoved": 127,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-opencode-remove-subq-savant-1.4-free",
+      "id": "6c47530-opencode-remove-subq-savant-1.4-free",
       "date": "2026-12-24",
-      "timestamp": "2026-12-24T08:58:48.166Z",
+      "timestamp": "2026-12-24T08:59:05Z",
       "provider": "opencode",
       "providerName": "OpenCode",
       "type": "removed",
@@ -18,12 +18,13 @@
       "modelId": "subq-savant-1.4-free",
       "modelName": "SubQ Savant 1.4 Free",
       "canonicalId": "subquadratic/subq-savant-1.4",
-      "commitMessage": "Working directory changes"
+      "commitHash": "6c47530",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
-      "id": "working-vercel-add-tencent/hy4.1-flash",
+      "id": "6c47530-vercel-add-tencent/hy4.1-flash",
       "date": "2026-12-24",
-      "timestamp": "2026-12-24T08:58:48.166Z",
+      "timestamp": "2026-12-24T08:59:05Z",
       "provider": "vercel",
       "providerName": "Vercel AI Gateway",
       "type": "added",
@@ -31,7 +32,8 @@
       "modelId": "tencent/hy4.1-flash",
       "modelName": "Tencent Hy4.1 Flash",
       "canonicalId": "tencent/hy4.1-flash",
-      "commitMessage": "Working directory changes"
+      "commitHash": "6c47530",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "88f59b7-kilo-add-particle-ai/particle-1:free",
@@ -7714,34 +7716,6 @@
       "modelName": "Meta: Glimmer 30B (Free)",
       "canonicalId": "meta/muse-glimmer-30b",
       "commitHash": "581b598",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "34f41c8-nous-remove-qwen/qwen4-max:free",
-      "date": "2026-11-24",
-      "timestamp": "2026-11-24T12:37:14Z",
-      "provider": "nous",
-      "providerName": "Nous Portal",
-      "type": "removed",
-      "category": "model",
-      "modelId": "qwen/qwen4-max:free",
-      "modelName": "Qwen: Qwen4 Max (free)",
-      "canonicalId": "qwen/qwen4-max",
-      "commitHash": "34f41c8",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "34f41c8-onomeo-add-llama-4-scout",
-      "date": "2026-11-24",
-      "timestamp": "2026-11-24T12:37:14Z",
-      "provider": "onomeo",
-      "providerName": "Onomeo",
-      "type": "added",
-      "category": "model",
-      "modelId": "llama-4-scout",
-      "modelName": "Llama 4 scout",
-      "canonicalId": "meta-llama/llama-4-scout",
-      "commitHash": "34f41c8",
       "commitMessage": "chore: update free model catalogue"
     }
   ]
