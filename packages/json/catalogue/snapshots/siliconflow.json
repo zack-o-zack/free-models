@@ -598,37 +598,6 @@
       }
     },
     {
-      "model_id": "XingChenAGI/XingChenGSR-V1.0",
-      "name": "XingChenGSR V1.0",
-      "connection": {
-        "auth": {
-          "env": [
-            "SILICONFLOW_API_KEY"
-          ]
-        },
-        "base_url": "https://api.siliconflow.cn/v1",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "1k req / min",
-          "50k tok / min"
-        ]
-      },
-      "compliance": {
-        "zdr": false,
-        "no_training": true,
-        "data_retention": true,
-        "countries": [
-          "CN"
-        ],
-        "subprocessors": [
-          "siliconflow"
-        ],
-        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
-      }
-    },
-    {
       "model_id": "deepseek-ai/DeepSeek-OCR",
       "name": "DeepSeek-OCR",
       "connection": {

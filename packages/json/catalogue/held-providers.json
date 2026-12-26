@@ -1,8 +1,8 @@
 {
   "providers": {
-    "gemini": {
-      "since": "2026-12-23",
-      "reason": "discovery failed: Provider gemini discovery failed: Gemini API pricing contains no models with free standard-tier inference"
+    "onomeo": {
+      "since": "2026-12-26",
+      "reason": "discovery failed: Provider onomeo discovery failed: Onomeo info request failed with HTTP status 404"
     },
     "tokenrouter": {
       "since": "2026-12-25",
@@ -10,7 +10,7 @@
     },
     "vercel": {
       "since": "2026-12-25",
-      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"expected\": \"boolean\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      537,\n      \"availableToFreeTier\"\n    ],\n    \"message\": \"Invalid input: expected boolean, received undefined\"\n  }\n]"
+      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"expected\": \"boolean\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      538,\n      \"availableToFreeTier\"\n    ],\n    \"message\": \"Invalid input: expected boolean, received undefined\"\n  }\n]"
     }
   }
 }
