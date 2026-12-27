@@ -1,16 +1,55 @@
 {
-  "generatedAt": "2026-12-26T08:46:37.530Z",
+  "generatedAt": "2026-12-27T08:58:19.409Z",
   "windowDays": 30,
-  "since": "2026-11-26T08:46:37.530Z",
-  "totalAdded": 424,
-  "totalRemoved": 123,
+  "since": "2026-11-27T08:58:19.409Z",
+  "totalAdded": 423,
+  "totalRemoved": 126,
   "totalProvidersAdded": 3,
   "totalProvidersRemoved": 0,
   "entries": [
     {
-      "id": "working-siliconflow-remove-XingChenAGI/XingChenGSR-V1.0",
+      "id": "working-openrouter-remove-nvidia/nemotron-3.5-decision-8b:free",
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27T08:58:19.409Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/nemotron-3.5-decision-8b:free",
+      "modelName": "NVIDIA: Nemotron 3.5 Decision 8B (free)",
+      "canonicalId": "nvidia/nemotron-3.5-decision-8b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-openrouter-remove-nvidia/nemotron-3.5-embed-1b:free",
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27T08:58:19.409Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/nemotron-3.5-embed-1b:free",
+      "modelName": "NVIDIA: Nemotron 3.5 Embed 1B (free)",
+      "canonicalId": "nvidia/nemotron-3_5-embed-1b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "working-openrouter-remove-nvidia/nemotron-3.5-rerank-8b:free",
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27T08:58:19.409Z",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "type": "removed",
+      "category": "model",
+      "modelId": "nvidia/nemotron-3.5-rerank-8b:free",
+      "modelName": "NVIDIA: Nemotron 3.5 Rerank 8B (free)",
+      "canonicalId": "nvidia/nemotron-3_5-rerank-8b",
+      "commitMessage": "Working directory changes"
+    },
+    {
+      "id": "3a17c71-siliconflow-remove-XingChenAGI/XingChenGSR-V1.0",
       "date": "2026-12-26",
-      "timestamp": "2026-12-26T08:46:37.530Z",
+      "timestamp": "2026-12-26T08:46:56Z",
       "provider": "siliconflow",
       "providerName": "SiliconFlow",
       "type": "removed",
@@ -18,7 +57,8 @@
       "modelId": "XingChenAGI/XingChenGSR-V1.0",
       "modelName": "XingChenGSR V1.0",
       "canonicalId": "xingchen-agi/xingchengsr-v1.0",
-      "commitMessage": "Working directory changes"
+      "commitHash": "3a17c71",
+      "commitMessage": "chore: update free model catalogue"
     },
     {
       "id": "6c47530-opencode-remove-subq-savant-1.4-free",
@@ -7645,20 +7685,6 @@
       "modelName": "Mistral nemo instruct 2407",
       "canonicalId": "mistralai/mistral-nemo",
       "commitHash": "7137d68",
-      "commitMessage": "chore: update free model catalogue"
-    },
-    {
-      "id": "efe79d4-bazaarlink-add-reflection/beam-free:free",
-      "date": "2026-11-26",
-      "timestamp": "2026-11-26T11:01:59Z",
-      "provider": "bazaarlink",
-      "providerName": "BazaarLink",
-      "type": "added",
-      "category": "model",
-      "modelId": "reflection/beam-free:free",
-      "modelName": "Beam Free (free)",
-      "canonicalId": "reflection/beam-1.0-501b-a23b",
-      "commitHash": "efe79d4",
       "commitMessage": "chore: update free model catalogue"
     }
   ]
