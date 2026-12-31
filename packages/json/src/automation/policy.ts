@@ -251,7 +251,7 @@ export function metadataChanges(
 }
 
 // Splits a git diff into parts no larger than limit, keeping whole files together where possible
-// and repeating the file header when one file's hunks must be split.
+// and repeating the file and hunk headers when a large hunk must be split at line boundaries.
 export function diffParts(diff: string, limit: number): string[] {
   const parts: string[] = [];
   let current = "";
@@ -269,9 +269,27 @@ export function diffParts(diff: string, limit: number): string[] {
     }
     const [header = "", ...hunks] = file.split(/(?=^@@ )/m);
     for (const hunk of hunks) {
-      if (header.length + hunk.length > limit)
+      if (header.length + hunk.length <= limit) {
+        push(header + hunk);
+        continue;
+      }
+      const [hunkHeader = "", ...lines] = hunk.split(/(?<=\n)/);
+      const prefix = header + hunkHeader;
+      if (prefix.length > limit)
         throw new Error("A single catalogue diff hunk exceeds the review context budget");
-      push(header + hunk);
+      let piece = prefix;
+      for (const line of lines) {
+        if (piece.length + line.length > limit) {
+          if (piece === prefix)
+            throw new Error("A single catalogue diff line exceeds the review context budget");
+          push(piece);
+          piece = prefix;
+        }
+        if (piece.length + line.length > limit)
+          throw new Error("A single catalogue diff line exceeds the review context budget");
+        piece += line;
+      }
+      if (piece !== prefix) push(piece);
     }
   }
   if (current) parts.push(current);
