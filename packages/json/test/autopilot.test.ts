@@ -525,3 +525,20 @@ test("splits large diffs by file, then by hunk with the file header repeated", (
   expect(diffParts("", 200)).toEqual([]);
   expect(() => diffParts(big, 60)).toThrow("single catalogue diff hunk");
 });
+
+test("splits an oversized diff hunk at line boundaries", () => {
+  const header = "diff --git a/large.json b/large.json\n--- a/large.json\n+++ b/large.json\n";
+  const hunkHeader = "@@ -1,20 +1,0 @@\n";
+  const lines = Array.from(
+    { length: 20 },
+    (_, index) => `-${index.toString().padStart(2, "0")} ${"x".repeat(32)}\n`,
+  );
+  const parts = diffParts(`${header}${hunkHeader}${lines.join("")}`, 180);
+
+  expect(parts.length).toBeGreaterThan(1);
+  expect(parts.every((part) => part.length <= 180)).toBe(true);
+  expect(parts.every((part) => part.startsWith(header + hunkHeader))).toBe(true);
+  expect(
+    parts.map((part) => part.slice(part.indexOf(hunkHeader) + hunkHeader.length)).join(""),
+  ).toBe(lines.join(""));
+});
