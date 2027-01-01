@@ -221,26 +221,6 @@
       }
     },
     {
-      "model_id": "langchain/raven-1:free",
-      "name": "LangChain: raven-1 (free)",
-      "connection": {
-        "auth": {
-          "env": [
-            "OPENROUTER_API_KEY"
-          ]
-        },
-        "base_url": "https://openrouter.ai/api/v1",
-        "protocol": "openai"
-      },
-      "limits": {
-        "terms": [
-          "20 req / min",
-          "50 req / day (< $10 credits)",
-          "1k req / day (>= $10 credits)"
-        ]
-      }
-    },
-    {
       "model_id": "liquid/lfm-3-1.7b:free",
       "name": "LiquidAI: LFM3-1.7B (free)",
       "connection": {

@@ -721,6 +721,37 @@
       }
     },
     {
+      "model_id": "tencent/Hy4.1-flash",
+      "name": "Hy4.1-flash",
+      "connection": {
+        "auth": {
+          "env": [
+            "SILICONFLOW_API_KEY"
+          ]
+        },
+        "base_url": "https://api.siliconflow.cn/v1",
+        "protocol": "openai"
+      },
+      "limits": {
+        "terms": [
+          "500 req / min",
+          "2m tok / min"
+        ]
+      },
+      "compliance": {
+        "zdr": false,
+        "no_training": true,
+        "data_retention": true,
+        "countries": [
+          "CN"
+        ],
+        "subprocessors": [
+          "siliconflow"
+        ],
+        "description": "Not stored long term, but prompts pass automated safety review; not used for training"
+      }
+    },
+    {
       "model_id": "zai-org/GLM-5.3-Flash",
       "name": "GLM-5.3-Flash",
       "connection": {
