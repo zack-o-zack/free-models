@@ -8,17 +8,13 @@
       "since": "2026-12-31",
       "reason": "discovery failed: Provider onomeo discovery failed: Onomeo info request failed with HTTP status 404"
     },
-    "sambanova": {
-      "since": "2026-12-30",
-      "reason": "discovery failed: Provider sambanova discovery failed: SambaNova rate limits request failed with HTTP status 403"
-    },
     "tokenrouter": {
       "since": "2026-12-31",
       "reason": "discovery failed: Provider tokenrouter discovery failed: TokenRouter active models request failed with HTTP status 401"
     },
     "vercel": {
       "since": "2026-12-31",
-      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"expected\": \"boolean\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      535,\n      \"availableToFreeTier\"\n    ],\n    \"message\": \"Invalid input: expected boolean, received undefined\"\n  }\n]"
+      "reason": "discovery failed: Provider vercel discovery failed: [\n  {\n    \"expected\": \"boolean\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      536,\n      \"availableToFreeTier\"\n    ],\n    \"message\": \"Invalid input: expected boolean, received undefined\"\n  }\n]"
     }
   }
 }
